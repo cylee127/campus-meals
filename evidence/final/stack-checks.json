@@ -1,0 +1,936 @@
+{
+  "date": "2026-12-13",
+  "scope": "Local evidence. No changes to live Solid Cloud resources.",
+  "local_checks": {
+    "ruff_lint": 11,
+    "ruff_format": 11,
+    "mypy_strict": 11,
+    "shell": 2,
+    "unittest": 23,
+    "legacy_cases": 5,
+    "local_stack_cases": 18,
+    "rejected_altered_receipts": 11,
+    "actual_deleted_generations": 2,
+    "hashes": [
+      {
+        "path": "reproduction/local_stack/.terraform.lock.hcl",
+        "sha256": "b5f55b20251e0fd11f820ee6980e060f3244c98871e09a15c3cbb8ff3396f9eb"
+      },
+      {
+        "path": "reproduction/local_stack/edge.conf",
+        "sha256": "74fa3bdf5f745f694409c8e908fc5ab430ad1f0274096abe16912f5a3becb8a5"
+      },
+      {
+        "path": "reproduction/local_stack/experiment.py",
+        "sha256": "d8a9406214204a96e529831c7e77fd6fcffc1a2bf65a367746a2940ab0dcc993"
+      },
+      {
+        "path": "reproduction/local_stack/guest.py",
+        "sha256": "a0330661428b214f14538f3e66912b7ce44057d2381af9fdae9ac811d0a532b8"
+      },
+      {
+        "path": "reproduction/local_stack/incidents.py",
+        "sha256": "b81164f84ce31e8d9719dc4be74bf74cb08d5c7e14c7afa0db5ac982a4a6c8d5"
+      },
+      {
+        "path": "reproduction/local_stack/lifecycle.py",
+        "sha256": "23a0bc991f985f4d9322644b8492c643fb373cd89591d7d483bcda886910a25d"
+      },
+      {
+        "path": "reproduction/local_stack/main.tf",
+        "sha256": "edd26c94b136108e7a66484b17f7d1afc5ec2d7c4db35b56afae7b09db7bd75b"
+      },
+      {
+        "path": "reproduction/local_stack/test_local.py",
+        "sha256": "2c51963fa0d6740df14610c2d82ca2b640d5ac37938ef970a2af119d70439fc9"
+      },
+      {
+        "path": "reproduction/local_stack/verify_result.py",
+        "sha256": "b4a2dc5dc8877e440bd28b98b7b38291523e1e95884487e73b01ef5b7bcbaebb"
+      },
+      {
+        "path": "reproduction/promotion.py",
+        "sha256": "162e7a59b293fada3748628936d3875aa6228ac7fb888edfe2125e7945f86f85"
+      },
+      {
+        "path": "reproduction/terraform/.terraform.lock.hcl",
+        "sha256": "f0d8a761294ca1e56867c575bbc57e53d5345efef94a1dbc9fc7f146670df66d"
+      },
+      {
+        "path": "reproduction/terraform/credentials.tf",
+        "sha256": "2b763c65676c886465d26b7fb9065a43f640b20dc272b176308ffe2676659994"
+      },
+      {
+        "path": "reproduction/terraform/guest/probe.py",
+        "sha256": "e5ccb6a1787e8ea878bd83ec32375d72c1039b6d892520aa0ce1bfce0d5275d6"
+      },
+      {
+        "path": "reproduction/terraform/guest/report.py",
+        "sha256": "c6a9ca36ee8edf08a83ac543d201e0e34b917b1cae92e709dd579b20b9994e37"
+      },
+      {
+        "path": "reproduction/terraform/guest/repro-check.service",
+        "sha256": "bee0ad0b81934d99ec1a67244eea8766b4ccdd3eff80c99a80a74373adb371da"
+      },
+      {
+        "path": "reproduction/terraform/guest/repro.service",
+        "sha256": "18536e9c9659de47f7d52d62951dda699df2ef00b4a09a4241d6e1b0065d8348"
+      },
+      {
+        "path": "reproduction/terraform/main.tf",
+        "sha256": "801c616f9f880a8268ef254977184145bf0f0aa0cd41b0ef7d05dbad4113cd42"
+      },
+      {
+        "path": "reproduction/terraform/terraform.tfvars.example",
+        "sha256": "c59a80cbe18535e39d3a30ea8db81c5686cd9a93b10ad6e9ca7050b3847cd386"
+      },
+      {
+        "path": "reproduction/terraform/tests/repro.tftest.hcl",
+        "sha256": "05c5c465ee53bf6dfbd3c2fbe48aca6520ac79c06e1c1981e1e94fb8d1242e2c"
+      },
+      {
+        "path": "reproduction/test_verify.py",
+        "sha256": "93230159ea5a72e221aae60d28f1831629a7fe758c30b9cb6dfb8b6c774b3279"
+      },
+      {
+        "path": "reproduction/verify-guest.sh",
+        "sha256": "7d471f14095307011fe7e7ed0214a92a236b1d454e9fadf6ef3450422c1c2f55"
+      },
+      {
+        "path": "reproduction/verify-promotion.sh",
+        "sha256": "01fdfbb461ff48a21e2695573605911ee8497d7055d7c95fe88ca7e4e43bcf1f"
+      },
+      {
+        "path": "reproduction/verify.py",
+        "sha256": "7edd05248a534445ce752be65fac15d8ffaa737e2501ef346a1ad05120aa6b34"
+      }
+    ]
+  },
+  "recovery": {
+    "archive_decryption_each_database": true,
+    "invalid_recipient_rejected": true,
+    "wrong_key_rejected": true,
+    "replica_ledger_equal": true,
+    "checksum_corruption_rejected": true,
+    "duplicate_restore_rejected": true,
+    "replica_transition": true
+  },
+  "license_review": {
+    "dependencies": 23,
+    "host": 22,
+    "linux": 22,
+    "rows": [
+      {
+        "name": "blinker",
+        "version": "1.9.0",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "9eb73a1f38597a4aa17025d2ae1be3839624c795e985d4f0e9769ce29faca467"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "9eb73a1f38597a4aa17025d2ae1be3839624c795e985d4f0e9769ce29faca467"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "declared": "BSD-3-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6",
+        "declared": "BSD-3-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "flask",
+        "version": "3.1.3",
+        "declared": "BSD-3-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "gunicorn",
+        "version": "23.0.0",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "linux",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "6646cdbba2e99e3421dd18c22173579a1fde347e831dae6adee80eefe331e951"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "itsdangerous",
+        "version": "2.2.0",
+        "declared": "BSD-3-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "63af09891b6be8ad1a4252ed43af0f4efba7fc948e228367bed7f3c5ae0b09d7"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "63af09891b6be8ad1a4252ed43af0f4efba7fc948e228367bed7f3c5ae0b09d7"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "jinja2",
+        "version": "3.1.6",
+        "declared": "BSD-3-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "librt",
+        "version": "0.17.0",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "81b7ac7e5dc9410dd4aa4c8f8c5884b43cb821137904dc247b381132389b6aa8"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "88f9e379c684580053c58e75e296ca2eb243b6edcc6e5357f247310e96eeef8a"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "markupsafe",
+        "version": "3.0.4",
+        "declared": "BSD-3-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "mypy",
+        "version": "1.20.2",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "13c71e0962836d8850762bda0f6234ff213034871fa66b6c42962549d73517a4"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "mypy-extensions",
+        "version": "1.2.0",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "a50450da1d53cd777b80ced77c58ff96abe0ccd879706bd142c3ec20e245f0b4"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "a50450da1d53cd777b80ced77c58ff96abe0ccd879706bd142c3ec20e245f0b4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "declared": "Apache-2.0 OR BSD-2-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+              },
+              {
+                "file": "LICENSE.APACHE",
+                "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+              },
+              {
+                "file": "LICENSE.BSD",
+                "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+              },
+              {
+                "file": "LICENSE.APACHE",
+                "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+              },
+              {
+                "file": "LICENSE.BSD",
+                "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pathspec",
+        "version": "1.1.1",
+        "declared": "MPL-2.0",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pygments",
+        "version": "2.21.0",
+        "declared": "BSD-2-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pymysql",
+        "version": "1.2.4",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "314120dc65f0800f738a4b31400c76ee14decd1fbe77ce9c3540a421b86ea7b6"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "314120dc65f0800f738a4b31400c76ee14decd1fbe77ce9c3540a421b86ea7b6"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pytest",
+        "version": "9.0.3",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "redis",
+        "version": "6.4.0",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "a57b250a5bf03d7afe55b74063313f2adb7b00d546c0ab149a89398333fe3cc8"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "a57b250a5bf03d7afe55b74063313f2adb7b00d546c0ab149a89398333fe3cc8"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ruff",
+        "version": "0.15.1",
+        "declared": "MIT",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "2597d854122b77ddc71971564ca2350a37608575ce324adc5650a2b2051c8f18"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": false,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "2597d854122b77ddc71971564ca2350a37608575ce324adc5650a2b2051c8f18"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "types-pymysql",
+        "version": "1.2.4.20261116",
+        "declared": "Apache-2.0",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "declared": "PSF-2.0",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE",
+                "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "werkzeug",
+        "version": "3.1.9",
+        "declared": "BSD-3-Clause",
+        "packages": [
+          {
+            "platform": "windows",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+              }
+            ]
+          },
+          {
+            "platform": "linux",
+            "metadata_license_match": true,
+            "license_files": [
+              {
+                "file": "LICENSE.txt",
+                "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source_conditions": "THIRD_PARTY.md"
+  },
+  "gitleaks_history": {
+    "commits": 5,
+    "findings": 1,
+    "rule": "generic-api-key",
+    "file": "tests/test_contention.py",
+    "line": 82,
+    "classification": "pytest parameter IDs",
+    "exit": 1
+  },
+  "submission_source_interim": {
+    "stage": "pre-document source ZIP",
+    "files": 515,
+    "gitleaks": [
+      {
+        "rule": "generic-api-key",
+        "file": "tests/test_contention.py",
+        "line": 82
+      }
+    ],
+    "known_credential_hits": 0
+  },
+  "document": {
+    "page_count": 30,
+    "checked_text_items": 876,
+    "hwpx_tables": 33,
+    "hwpx_pictures": 14,
+    "pdf_toc_entries": 41,
+    "pdf_chapter_links": 13,
+    "pdf_external_links": 6,
+    "changed_earlier_pages": [
+      2,
+      6,
+      8,
+      21
+    ],
+    "earlier_review_limit": 27
+  },
+  "terraform": {
+    "local_docker": {
+      "fmt": true,
+      "validate": true,
+      "tflint": true,
+      "provider": "kreuzwerker/docker 3.6.2",
+      "actual_targets": 12
+    },
+    "cloud_isolated": {
+      "fmt": true,
+      "validate": true,
+      "tflint": true,
+      "mocked": 6
+    },
+    "cli": "1.13.5",
+    "real_cloud_changes_in_this_run": 0
+  },
+  "existing_suite": {
+    "shell_scripts": 51,
+    "ruff_checked_and_formatted": 194,
+    "mypy_source_groups": [
+      24,
+      17,
+      14,
+      10,
+      16,
+      3,
+      9,
+      13,
+      4
+    ],
+    "pytest": {
+      "passed": 2674,
+      "skipped_by_default": 4,
+      "mariadb_separately_passed": 4,
+      "redis_separately_passed": 1
+    },
+    "local_integration_checks": [
+      "local_ab_gate=PASS",
+      "local_abc_gate=PASS",
+      "local_abcd_gate=PASS",
+      "local_abcde_gate=PASS",
+      "local_remote_gate=PASS"
+    ],
+    "guards_offline": 60,
+    "terraform": {
+      "static": [
+        "fmt",
+        "validate",
+        "TFLint"
+      ],
+      "mock_passed": 23,
+      "mock_failed": 0,
+      "synthetic_nat": 4,
+      "real_plan_in_suite": false
+    },
+    "notes": [
+      "Seven past-date guards used their recorded clock. The actual day rejection was also checked.",
+      "The separate report validator includes the final disclosure of retained synthetic archives. It was tested separately against the extracted submission."
+    ],
+    "unchanged_tested_sources": 327,
+    "current_revalidated": [
+      "reproduction/local_stack/verify_result.py"
+    ]
+  },
+  "release_candidate": {
+    "scope": "519 files before this receipt and the last security note. No source or report changes after this check.",
+    "files": 519,
+    "links_before_last_note": 599,
+    "gitleaks": [
+      {
+        "rule": "generic-api-key",
+        "file": "tests/test_contention.py",
+        "line": 82
+      }
+    ],
+    "gitleaks_exit": 1,
+    "disposition": "pytest parameter IDs, not credentials",
+    "checks": {
+      "gz": 37,
+      "png_unchanged": 14,
+      "pdf_pages": 30,
+      "hwpx_checked": true,
+      "added_synthetic_markers": 13,
+      "known_credential_hits": 0
+    },
+    "first_ruff_attempt": "tool missing in copied venv",
+    "rerun": "use installed ruff executable, no source changes",
+    "verified_sources": true
+  },
+  "protected_inventory": {
+    "scope": "list only, no guest access",
+    "project": 7,
+    "observed_utc": [
+      "2026-12-13T07:27:35.212777+00:00",
+      "2026-12-13T07:51:42.268149+00:00",
+      "2026-12-13T08:11:37.667560+00:00"
+    ],
+    "diffs": {
+      "networks": {
+        "before": 3,
+        "after": 3,
+        "unchanged": 3,
+        "changed": 0,
+        "missing": 0,
+        "new": 0
+      },
+      "vms": {
+        "changed": 0,
+        "missing": 0,
+        "new": 0,
+        "inventory_preserved": true
+      },
+      "volumes": {
+        "before": 14,
+        "after": 14,
+        "unchanged": 14,
+        "changed": 0,
+        "missing": 0,
+        "new": 0
+      },
+      "public_ips": {
+        "before": 2,
+        "after": 2,
+        "unchanged": 2,
+        "changed": 0,
+        "missing": 0,
+        "new": 0
+      },
+      "rules": {
+        "before": 8,
+        "after": 8,
+        "unchanged": 8,
+        "changed": 0,
+        "missing": 0,
+        "new": 0
+      },
+      "egress": {
+        "before": 7,
+        "after": 7,
+        "unchanged": 7,
+        "changed": 0,
+        "missing": 0,
+        "new": 0
+      }
+    }
+  },
+  "submission_recheck": {
+    "scanner": "Gitleaks 8.24.2",
+    "mode": "dir",
+    "rules": "default",
+    "previous_result": "tests/test_contention.py:82 matched only pytest case labels. The historical scans above are retained.",
+    "change": "Shortened both labels. Workloads, expected outcomes and scanner rules are unchanged.",
+    "findings": 0,
+    "exit": 0
+  }
+}

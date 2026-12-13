@@ -1,0 +1,9 @@
+[Unit]
+Description=Encrypted campus meals InnoDB backup
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/bash /opt/campus-meals/p7/ops-backup.sh

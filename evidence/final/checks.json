@@ -1,0 +1,1585 @@
+{
+  "scope": "local Docker + provider mirror only",
+  "successful_gates": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "remote-adapters-on-local-Docker"
+  ],
+  "shell_files": 51,
+  "ruff_files": 186,
+  "mypy_files_per_invocation": [
+    20,
+    17,
+    14,
+    10,
+    16,
+    3,
+    9,
+    13,
+    4
+  ],
+  "pytest": {
+    "passed": 2566,
+    "skipped_by_default": 4,
+    "mariadb_opt_in_passed": 4,
+    "redis_unavailable_passed_separately": 1
+  },
+  "vip_tests": 10,
+  "sample_records": [
+    {
+      "step": "inflight_request_drained",
+      "request_completed": true,
+      "drain_seconds": 2.116,
+      "old_workers_exited": true
+    },
+    {
+      "step": "data_preserved",
+      "tables": 8,
+      "orders": 1,
+      "inventory_mismatches": 0,
+      "data_sha256": "2fb8f6e4e7f83da0b2da2083993ab0c3becc12c4a3967735ab1764d93e0c67d0",
+      "session_reused": true,
+      "idempotent_retries": 2
+    },
+    {
+      "step": "data_preserved",
+      "tables": 8,
+      "orders": 1,
+      "inventory_mismatches": 0,
+      "data_sha256": "2fb8f6e4e7f83da0b2da2083993ab0c3becc12c4a3967735ab1764d93e0c67d0",
+      "session_reused": true,
+      "idempotent_retries": 2
+    },
+    {
+      "step": "actual_rollback",
+      "image_id": "sha256:6c1155de8555cf8074a8592bc4e11e86d3bfef887df8ffaa77adda765b242d49",
+      "apps": 2
+    },
+    {
+      "step": "data_preserved",
+      "tables": 8,
+      "orders": 1,
+      "inventory_mismatches": 0,
+      "data_sha256": "2fb8f6e4e7f83da0b2da2083993ab0c3becc12c4a3967735ab1764d93e0c67d0",
+      "session_reused": true,
+      "idempotent_retries": 2
+    },
+    {
+      "step": "cleanup",
+      "containers_remaining": 0
+    },
+    {
+      "step": "dashboard_verified",
+      "panels": 14,
+      "queries": 14,
+      "anonymous_status": 401
+    },
+    {
+      "step": "dashboard_verified",
+      "panels": 14,
+      "queries": 14,
+      "anonymous_status": 401
+    },
+    {
+      "step": "dashboard_verified",
+      "panels": 14,
+      "queries": 14,
+      "anonymous_status": 401
+    },
+    {
+      "step": "real_alert_transitions_passed",
+      "alerts": [
+        "CampusBusinessHttpErrors",
+        "CampusMenuLatency",
+        "CampusOrderCreateLatency"
+      ],
+      "original_for_seconds": {
+        "page": 60,
+        "ticket": 180
+      },
+      "recovery_method": "monotonic synthetic normal counters; no rule or threshold shortening"
+    },
+    {
+      "step": "collector_coverage_restored",
+      "complete": 1
+    },
+    {
+      "step": "collector_quality_gate",
+      "invalid_node": "edge-app-01",
+      "legacy_node": "edge-app-02",
+      "exporters_up": 2,
+      "complete": 0,
+      "business_ratio": "no data",
+      "alert_state": "firing",
+      "clean_window_recovery": "verified separately by the five-minute promtool regression"
+    },
+    {
+      "step": "named_volume_restart",
+      "prometheus_historical_series": 2,
+      "grafana_database_preserved": true,
+      "volumes_preserved": 2
+    },
+    {
+      "step": "named_volume_recreate",
+      "prometheus_historical_series": 2,
+      "grafana_database_preserved": true,
+      "volumes_preserved": 2
+    },
+    {
+      "step": "cleanup",
+      "containers_remaining": 0,
+      "volumes_remaining": 0
+    },
+    {
+      "step": "initial_replication",
+      "schemas": [
+        "campus_meals",
+        "campus_meals_bench"
+      ],
+      "repeated_bootstrap_verified": true
+    },
+    {
+      "step": "database_privilege_allowlist",
+      "accounts": 4,
+      "denied_cross_schema_reads": 12
+    },
+    {
+      "step": "independent_restore",
+      "profile": "work",
+      "database": "campus_meals_restore_work",
+      "seconds": 1.604,
+      "tables": 8,
+      "ledger_sha256": "f64cd743d63f08899bd593b623d5c8c955d94d9c2b9cd8240551561b7f35f9c8",
+      "source_comparison": "same-snapshot"
+    },
+    {
+      "step": "independent_restore",
+      "profile": "benchmark",
+      "database": "campus_meals_restore_benchmark",
+      "seconds": 10.05,
+      "tables": 8,
+      "ledger_sha256": "60e4dd70b9149fdf3605dd96cfc8d43ee5b9f8f2a372dce3d98b747190f8bcad",
+      "source_comparison": "same-snapshot"
+    },
+    {
+      "step": "restore_rejected",
+      "case": "wrong-profile",
+      "target_schema_created": false
+    },
+    {
+      "step": "restore_rejected",
+      "case": "corrupt",
+      "target_schema_created": false
+    },
+    {
+      "step": "restore_rejected",
+      "case": "relabel",
+      "target_schema_created": false
+    },
+    {
+      "step": "profile_failure_restored",
+      "both_apps": "work",
+      "work_data_preserved": true
+    },
+    {
+      "step": "reset_rejected",
+      "case": "work-target",
+      "work_data_preserved": true
+    },
+    {
+      "step": "reset_rejected",
+      "case": "concurrent",
+      "work_data_preserved": true
+    },
+    {
+      "step": "reset_rejected",
+      "case": "active-writer",
+      "traffic_kept_blocked": true
+    },
+    {
+      "step": "database_write_fence",
+      "direct_benchmark_write_denied": true
+    },
+    {
+      "step": "repeat_baseline_verified",
+      "repeat": 1,
+      "benchmark_ledger_sha256": "60e4dd70b9149fdf3605dd96cfc8d43ee5b9f8f2a372dce3d98b747190f8bcad",
+      "work_ledger_sha256": "f64cd743d63f08899bd593b623d5c8c955d94d9c2b9cd8240551561b7f35f9c8",
+      "condition_differences": 0,
+      "cache_scope": "benchmark-only"
+    },
+    {
+      "step": "repeat_baseline_verified",
+      "repeat": 2,
+      "benchmark_ledger_sha256": "60e4dd70b9149fdf3605dd96cfc8d43ee5b9f8f2a372dce3d98b747190f8bcad",
+      "work_ledger_sha256": "f64cd743d63f08899bd593b623d5c8c955d94d9c2b9cd8240551561b7f35f9c8",
+      "condition_differences": 0,
+      "cache_scope": "benchmark-only"
+    },
+    {
+      "step": "independent_restore",
+      "profile": "benchmark",
+      "database": "campus_meals_restore_concurrent",
+      "seconds": 10.078,
+      "tables": 8,
+      "ledger_sha256": "15e7ab0eb467dc66b9fc060bc13a9a41e0f8df027b11e20bf5956c35fd5b0e51",
+      "source_comparison": "snapshot-ledger-invariants-only"
+    },
+    {
+      "step": "backup_overlapped_controlled_writes",
+      "written_orders": 10,
+      "restored_orders": 100005,
+      "live_database_hash_not_used": true,
+      "policy_interval_seconds": 300,
+      "simulated_due_times": [
+        0,
+        300,
+        600
+      ]
+    },
+    {
+      "step": "cleanup",
+      "containers_remaining": 0
+    },
+    {
+      "passed": true,
+      "ssh_calls": 0,
+      "cloud_api_calls": 0,
+      "actual_apps_upgraded_and_rolled_back": 2,
+      "actual_ingresses": 2,
+      "accepted_orders_during_exclusion": 4,
+      "candidate_business_orders_created_retried_cancelled": 4,
+      "guest_private_settings_references": true,
+      "guest_private_data_checkpoints": true,
+      "prior_order_and_session_preserved": true,
+      "inventory_mismatches": 0,
+      "protected_local_services_unchanged": 3,
+      "rpc_calls": 270,
+      "production_guest_ingress_and_sql_handlers": true,
+      "boundary": "Remote adapter, guest ingress/SQL handlers and owned local Docker effects; production SSH/sudo/filesystem/host-network Compose pending."
+    },
+    {
+      "step": "cleanup",
+      "containers_remaining": 0
+    },
+    {
+      "step": "initial_replication",
+      "schemas": [
+        "campus_meals",
+        "campus_meals_bench"
+      ],
+      "repeated_bootstrap_verified": true
+    },
+    {
+      "step": "database_privilege_allowlist",
+      "accounts": 4,
+      "denied_cross_schema_reads": 12
+    },
+    {
+      "step": "independent_restore",
+      "profile": "work",
+      "database": "campus_meals_restore_work",
+      "seconds": 1.597,
+      "tables": 8,
+      "ledger_sha256": "9fcc669881692f0f65e697a1b32110802c49b056c8dc9f290d85182ddf3d7683",
+      "source_comparison": "same-snapshot"
+    },
+    {
+      "step": "independent_restore",
+      "profile": "benchmark",
+      "database": "campus_meals_restore_benchmark",
+      "seconds": 9.995,
+      "tables": 8,
+      "ledger_sha256": "81219c851bcb99db7fd1aa3ca6e78412da28ce025b708a52bc63b6a566ac7475",
+      "source_comparison": "same-snapshot"
+    },
+    {
+      "step": "remote_profile",
+      "profile": "benchmark",
+      "ingresses": 2,
+      "applications": 3,
+      "timer_model_restored": true
+    },
+    {
+      "step": "remote_reset",
+      "iteration": 1,
+      "both_databases_replicated": true,
+      "protected_work_preserved": true
+    },
+    {
+      "step": "remote_reset",
+      "iteration": 2,
+      "both_databases_replicated": true,
+      "protected_work_preserved": true
+    },
+    {
+      "step": "remote_last_app_rejected",
+      "rejected_role": "app-03",
+      "original_profiles_restored": 3,
+      "shared_lock_retained_for_review": true
+    },
+    {
+      "step": "remote_e_verified",
+      "gateways_and_guest_dispatch": true,
+      "ssh_calls": 0,
+      "cloud_api_calls": 0,
+      "actual_docker_ingresses": 2,
+      "actual_docker_apps": 3,
+      "independent_caches": 3,
+      "profile_round_trip": true,
+      "repeated_resets": 2,
+      "production_systemd_validated": false,
+      "production_compose_validated": false,
+      "guest_actions": [
+        "e.approved",
+        "e.backup-pause",
+        "e.backup-restore",
+        "e.benchmark-digest",
+        "e.block",
+        "e.cache-clear",
+        "e.cache-verify",
+        "e.drain",
+        "e.idle",
+        "e.preflight",
+        "e.replica",
+        "e.restore",
+        "e.resume",
+        "e.snapshot",
+        "e.switch",
+        "e.verify",
+        "e.work-digest",
+        "e.writer-fence",
+        "e.writer-unfence",
+        "identity",
+        "lock.acquire",
+        "lock.assert",
+        "lock.release"
+      ]
+    },
+    {
+      "step": "cleanup",
+      "containers_remaining": 0
+    }
+  ],
+  "alert_transitions": [
+    {
+      "elapsed_seconds": 24.397,
+      "states": {
+        "CampusBusinessHttpErrors": "inactive",
+        "CampusMenuLatency": "inactive",
+        "CampusOrderCreateLatency": "inactive"
+      }
+    },
+    {
+      "elapsed_seconds": 64.491,
+      "states": {
+        "CampusBusinessHttpErrors": "inactive",
+        "CampusMenuLatency": "pending",
+        "CampusOrderCreateLatency": "pending"
+      }
+    },
+    {
+      "elapsed_seconds": 67.8,
+      "states": {
+        "CampusBusinessHttpErrors": "pending",
+        "CampusMenuLatency": "pending",
+        "CampusOrderCreateLatency": "pending"
+      }
+    },
+    {
+      "elapsed_seconds": 127.754,
+      "states": {
+        "CampusBusinessHttpErrors": "firing",
+        "CampusMenuLatency": "pending",
+        "CampusOrderCreateLatency": "pending"
+      }
+    },
+    {
+      "elapsed_seconds": 244.497,
+      "states": {
+        "CampusBusinessHttpErrors": "firing",
+        "CampusMenuLatency": "firing",
+        "CampusOrderCreateLatency": "firing"
+      }
+    },
+    {
+      "elapsed_seconds": 252.885,
+      "states": {
+        "CampusBusinessHttpErrors": "inactive",
+        "CampusMenuLatency": "inactive",
+        "CampusOrderCreateLatency": "inactive"
+      }
+    }
+  ],
+  "infra": {
+    "steps": {
+      "terraform-version": "0",
+      "tflint-version": "0",
+      "fmt": "0",
+      "init": "0",
+      "validate": "0",
+      "tflint": "0",
+      "mock-tests": "0",
+      "source-nat-tests": "0"
+    },
+    "mock_tests_passed": 23,
+    "source_nat_tests_passed": 4,
+    "real_cloud_plan_commands": 0,
+    "source_hash_matches": 18,
+    "original_and_copy_unchanged": true,
+    "real_input_or_state_files": 0,
+    "mock_runs": 23,
+    "provider": "cloudstack/cloudstack 0.5.0",
+    "terraform": "1.13.5",
+    "tflint": "0.59.1",
+    "tflint_diagnostics": 0,
+    "mock_cases": [
+      "five_new_nodes_on_one_guest_network",
+      "reject_overlap_with_larger_network",
+      "ntp_egress_is_opt_in_and_limited_to_observers",
+      "db_ntp_opt_in_adds_only_primary_and_replica_sources",
+      "reject_db_ntp_without_base_ntp",
+      "reject_example_api_key",
+      "reject_blank_secret_key",
+      "reject_overlap_with_smaller_network",
+      "reject_shared_network_offering",
+      "verified_ingress_targets_only_project_nodes",
+      "reject_open_management_port",
+      "reject_unexpected_data_volume_size",
+      "reject_unexpected_root_volume_size",
+      "growth_profile",
+      "independent_restore",
+      "loadgen_ntp_is_disabled_by_default",
+      "loadgen_has_separate_ntp_and_preserves_base_sources",
+      "reject_loadgen_ntp_without_generator",
+      "reject_loadgen_ntp_for_restore_vm",
+      "invalid_auxiliary",
+      "reject_app03_ntp_without_third_app",
+      "app03_ntp_does_not_enable_other_rules",
+      "growth_preserves_base_and_generator_ntp"
+    ]
+  },
+  "history": [
+    {
+      "scope": "Before adding the 16 comparison tests",
+      "tests": 2550,
+      "status": "PASS"
+    },
+    {
+      "scope": "New local comparison tool, strict mypy",
+      "status": "FAIL",
+      "error": "attr-defined: APPS re-export",
+      "correction": "Import APPS directly from timing_manifest."
+    },
+    {
+      "scope": "Cross-midnight integration run",
+      "tests": 2566,
+      "passed_before_stop": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "REFUSED",
+      "reason": "previous business day baseline rejected at E reset"
+    },
+    {
+      "scope": "Docker candidate roundtrip after dependency layer resolution",
+      "original": "offline uncached dependency step failed",
+      "retry": "PASS",
+      "files_checked": 19
+    }
+  ],
+  "recovery_local": {
+    "ordered_requests": 100002,
+    "orders": 100002,
+    "events": 100005,
+    "backup_seconds": 1,
+    "restore_seconds": 3,
+    "crypto_two_profiles": true,
+    "corrupt_and_wrong_key_rejected": true,
+    "replica_transition": true
+  },
+  "commands": [
+    "bash scripts/check-abcde.sh",
+    "bash scripts/check-remote-local.sh",
+    "CAMPUS_TRIAL_INTEGRATION=1 python -B -m pytest -q tests/test_trial_inventory.py -k test_mariadb_",
+    "bash scripts/check-infra-local.sh",
+    "bash scripts/check-recovery-crypto.sh",
+    "bash recovery/test-drill.sh",
+    "bash scripts/check-replica-transition-integration.sh",
+    "bash evidence/final/guards-offline.sh",
+    "python -B evidence/final/verify.py"
+  ],
+  "additional_checks": {
+    "historical_guards": {
+      "first_collection": "driver missing in historical working layout",
+      "after_layout_reconstruction": {
+        "failed": 4,
+        "passed": 56
+      },
+      "after_restricting_tmpfs_permissions": {
+        "failed": 1,
+        "passed": 59,
+        "rejection": "actual date differs from required 2026-12-11"
+      },
+      "original_tests_unmodified": true,
+      "actual_day_rejected": true,
+      "recorded_day_simulation": {
+        "passed": 60,
+        "clock_mock_only_in_date_tests": 7,
+        "network": "none",
+        "live_calls": 0
+      }
+    },
+    "local_corners": {
+      "first_capture": "failed on internal #main link after business checks",
+      "repeat_on_new_data": "PASS",
+      "orders": 10,
+      "ledger_violations": 0
+    },
+    "portable_recalculation": {
+      "s1_rows": 900,
+      "cloud_rows": 630000,
+      "local_rows": 476100,
+      "status": "PASS"
+    }
+  },
+  "latest_review": {
+    "project_day_kst": "2026-12-13",
+    "scope": "local Docker + provider mirror only",
+    "successful_gates": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "remote-adapters-on-local-Docker"
+    ],
+    "shell_files": 51,
+    "ruff_files": 188,
+    "mypy_files_per_invocation": [
+      21,
+      17,
+      14,
+      10,
+      16,
+      3,
+      9,
+      13,
+      4
+    ],
+    "pytest": {
+      "passed": 2601,
+      "skipped_by_default": 4,
+      "mariadb_opt_in_passed": 4,
+      "redis_unavailable_passed_separately": 1
+    },
+    "vip_tests": 10,
+    "sample_records": [
+      {
+        "step": "inflight_request_drained",
+        "request_completed": true,
+        "drain_seconds": 2.089,
+        "old_workers_exited": true
+      },
+      {
+        "step": "data_preserved",
+        "tables": 8,
+        "orders": 1,
+        "inventory_mismatches": 0,
+        "session_reused": true,
+        "idempotent_retries": 2
+      },
+      {
+        "step": "data_preserved",
+        "tables": 8,
+        "orders": 1,
+        "inventory_mismatches": 0,
+        "session_reused": true,
+        "idempotent_retries": 2
+      },
+      {
+        "step": "actual_rollback",
+        "apps": 2
+      },
+      {
+        "step": "data_preserved",
+        "tables": 8,
+        "orders": 1,
+        "inventory_mismatches": 0,
+        "session_reused": true,
+        "idempotent_retries": 2
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      },
+      {
+        "step": "dashboard_verified",
+        "panels": 14,
+        "queries": 14
+      },
+      {
+        "step": "dashboard_verified",
+        "panels": 14,
+        "queries": 14
+      },
+      {
+        "step": "dashboard_verified",
+        "panels": 14,
+        "queries": 14
+      },
+      {
+        "step": "real_alert_transitions_passed",
+        "recovery_method": "monotonic synthetic normal counters; no rule or threshold shortening"
+      },
+      {
+        "step": "collector_coverage_restored",
+        "complete": 1
+      },
+      {
+        "step": "collector_quality_gate",
+        "complete": 0,
+        "business_ratio": "no data",
+        "alert_state": "firing"
+      },
+      {
+        "step": "named_volume_restart",
+        "prometheus_historical_series": 2,
+        "grafana_database_preserved": true,
+        "volumes_preserved": 2
+      },
+      {
+        "step": "named_volume_recreate",
+        "prometheus_historical_series": 2,
+        "grafana_database_preserved": true,
+        "volumes_preserved": 2
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0,
+        "volumes_remaining": 0
+      },
+      {
+        "step": "initial_replication"
+      },
+      {
+        "step": "database_privilege_allowlist",
+        "denied_cross_schema_reads": 12
+      },
+      {
+        "step": "independent_restore",
+        "profile": "work",
+        "seconds": 1.568,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "independent_restore",
+        "profile": "benchmark",
+        "seconds": 10.255,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "restore_rejected",
+        "case": "wrong-profile",
+        "target_schema_created": false
+      },
+      {
+        "step": "restore_rejected",
+        "case": "corrupt",
+        "target_schema_created": false
+      },
+      {
+        "step": "restore_rejected",
+        "case": "relabel",
+        "target_schema_created": false
+      },
+      {
+        "step": "profile_failure_restored",
+        "work_data_preserved": true
+      },
+      {
+        "step": "reset_rejected",
+        "case": "work-target",
+        "work_data_preserved": true
+      },
+      {
+        "step": "reset_rejected",
+        "case": "concurrent",
+        "work_data_preserved": true
+      },
+      {
+        "step": "reset_rejected",
+        "case": "active-writer",
+        "traffic_kept_blocked": true
+      },
+      {
+        "step": "database_write_fence",
+        "direct_benchmark_write_denied": true
+      },
+      {
+        "step": "repeat_baseline_verified",
+        "repeat": 1,
+        "condition_differences": 0
+      },
+      {
+        "step": "repeat_baseline_verified",
+        "repeat": 2,
+        "condition_differences": 0
+      },
+      {
+        "step": "independent_restore",
+        "profile": "benchmark",
+        "seconds": 10.129,
+        "tables": 8,
+        "source_comparison": "snapshot-ledger-invariants-only"
+      },
+      {
+        "step": "backup_overlapped_controlled_writes",
+        "written_orders": 9,
+        "restored_orders": 100004,
+        "live_database_hash_not_used": true
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      },
+      {
+        "ssh_calls": 0,
+        "cloud_api_calls": 0,
+        "accepted_orders_during_exclusion": 4,
+        "inventory_mismatches": 0
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      },
+      {
+        "step": "initial_replication"
+      },
+      {
+        "step": "database_privilege_allowlist",
+        "denied_cross_schema_reads": 12
+      },
+      {
+        "step": "independent_restore",
+        "profile": "work",
+        "seconds": 2.229,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "independent_restore",
+        "profile": "benchmark",
+        "seconds": 12.549,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "remote_profile",
+        "profile": "benchmark"
+      },
+      {
+        "step": "remote_reset",
+        "iteration": 1,
+        "both_databases_replicated": true,
+        "protected_work_preserved": true
+      },
+      {
+        "step": "remote_reset",
+        "iteration": 2,
+        "both_databases_replicated": true,
+        "protected_work_preserved": true
+      },
+      {
+        "step": "remote_last_app_rejected",
+        "original_profiles_restored": 3
+      },
+      {
+        "step": "remote_e_verified",
+        "ssh_calls": 0,
+        "cloud_api_calls": 0,
+        "actual_docker_ingresses": 2,
+        "actual_docker_apps": 3,
+        "independent_caches": 3,
+        "profile_round_trip": true,
+        "repeated_resets": 2,
+        "production_systemd_validated": false,
+        "production_compose_validated": false
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      }
+    ],
+    "alert_transitions": [
+      {
+        "elapsed_seconds": 24.821,
+        "states": {
+          "CampusBusinessHttpErrors": "inactive",
+          "CampusMenuLatency": "inactive",
+          "CampusOrderCreateLatency": "inactive"
+        }
+      },
+      {
+        "elapsed_seconds": 64.6,
+        "states": {
+          "CampusBusinessHttpErrors": "inactive",
+          "CampusMenuLatency": "pending",
+          "CampusOrderCreateLatency": "pending"
+        }
+      },
+      {
+        "elapsed_seconds": 67.917,
+        "states": {
+          "CampusBusinessHttpErrors": "pending",
+          "CampusMenuLatency": "pending",
+          "CampusOrderCreateLatency": "pending"
+        }
+      },
+      {
+        "elapsed_seconds": 127.644,
+        "states": {
+          "CampusBusinessHttpErrors": "firing",
+          "CampusMenuLatency": "pending",
+          "CampusOrderCreateLatency": "pending"
+        }
+      },
+      {
+        "elapsed_seconds": 243.872,
+        "states": {
+          "CampusBusinessHttpErrors": "firing",
+          "CampusMenuLatency": "firing",
+          "CampusOrderCreateLatency": "firing"
+        }
+      },
+      {
+        "elapsed_seconds": 252.343,
+        "states": {
+          "CampusBusinessHttpErrors": "inactive",
+          "CampusMenuLatency": "inactive",
+          "CampusOrderCreateLatency": "inactive"
+        }
+      }
+    ],
+    "infra": {
+      "steps": {
+        "terraform-version": "0",
+        "tflint-version": "0",
+        "fmt": "0",
+        "init": "0",
+        "validate": "0",
+        "tflint": "0",
+        "mock-tests": "0",
+        "source-nat-tests": "0"
+      },
+      "mock_tests_passed": 23,
+      "source_nat_tests_passed": 4,
+      "real_cloud_plan_commands": 0,
+      "source_hash_matches": 18,
+      "original_and_copy_unchanged": true,
+      "real_input_or_state_files": 0,
+      "mock_runs": 23,
+      "provider": "cloudstack/cloudstack 0.5.0",
+      "terraform": "1.13.5",
+      "tflint": "0.59.1",
+      "tflint_diagnostics": 0,
+      "mock_cases": [
+        "five_new_nodes_on_one_guest_network",
+        "reject_overlap_with_larger_network",
+        "ntp_egress_is_opt_in_and_limited_to_observers",
+        "db_ntp_opt_in_adds_only_primary_and_replica_sources",
+        "reject_db_ntp_without_base_ntp",
+        "reject_example_api_key",
+        "reject_blank_secret_key",
+        "reject_overlap_with_smaller_network",
+        "reject_shared_network_offering",
+        "verified_ingress_targets_only_project_nodes",
+        "reject_open_management_port",
+        "reject_unexpected_data_volume_size",
+        "reject_unexpected_root_volume_size",
+        "growth_profile",
+        "independent_restore",
+        "loadgen_ntp_is_disabled_by_default",
+        "loadgen_has_separate_ntp_and_preserves_base_sources",
+        "reject_loadgen_ntp_without_generator",
+        "reject_loadgen_ntp_for_restore_vm",
+        "invalid_auxiliary",
+        "reject_app03_ntp_without_third_app",
+        "app03_ntp_does_not_enable_other_rules",
+        "growth_preserves_base_and_generator_ntp"
+      ]
+    },
+    "alerts": [
+      "CampusBusinessHttpErrors",
+      "CampusMenuLatency",
+      "CampusOrderCreateLatency"
+    ],
+    "offline_peak": {
+      "new_tests": 35,
+      "focused_tests": 170,
+      "simulated_rates": [
+        25,
+        50
+      ],
+      "live_requests": 0,
+      "execution_enabled": false,
+      "cloud_peak_claimed": false
+    },
+    "previous_attempts": [
+      {
+        "step": "Initial Ruff",
+        "result": "E701 in ten match branches and one import-order fix",
+        "resolution": "format, check, format --check"
+      },
+      {
+        "step": "Initial mypy",
+        "result": "attr-defined: implicit verify_endpoint re-export",
+        "resolution": "direct import from endpoint module"
+      },
+      {
+        "step": "Host selection including database tests",
+        "result": "179 passed, 3 setup errors",
+        "resolution": "Separate non-database selection, then complete Docker suite with isolated database."
+      },
+      {
+        "step": "First unpacked secret check",
+        "result": "Ruff cache created during concurrent verification on extracted copy only",
+        "resolution": "Verify original ZIP inventory, move cache out, run with --no-cache and rescan sequentially."
+      }
+    ],
+    "other_checks": {
+      "recovery_orders": 100002,
+      "request_keys": 100002,
+      "order_events": 100005,
+      "backup_seconds": 1,
+      "isolated_restore_seconds": 3,
+      "business_rto_measured": false,
+      "profiles_verified": 2,
+      "wrong_key_rejected": true,
+      "corrupt_copy_rejected": true,
+      "replica_transition_passed": true,
+      "historical_tests": 60,
+      "real_date_rejected": true,
+      "simulated_dates": 7,
+      "network": "none for historical tests"
+    },
+    "image": {
+      "scope": "local Docker only",
+      "application_matches_zip": true,
+      "checked_files": 19,
+      "candidate": "p4-10cf68007c35b191",
+      "comparison": "p4-45e9989d649629f4",
+      "both_local_images_available": true,
+      "remote_enabled": false
+    },
+    "image_roundtrip": {
+      "status": "PASS",
+      "sequence": [
+        [
+          "app-03",
+          "off"
+        ],
+        [
+          "edge-app-02",
+          "off"
+        ],
+        [
+          "edge-app-01",
+          "off"
+        ],
+        [
+          "app-03",
+          "on"
+        ],
+        [
+          "edge-app-02",
+          "on"
+        ],
+        [
+          "edge-app-01",
+          "on"
+        ],
+        [
+          "edge-app-01",
+          "original"
+        ],
+        [
+          "edge-app-02",
+          "original"
+        ],
+        [
+          "app-03",
+          "original"
+        ]
+      ],
+      "unchanged_support": 7,
+      "original": "p4-3ab24cba1bff709e",
+      "candidate": "p4-10cf68007c35b191",
+      "off_records": 0,
+      "on_records": 6,
+      "created_connections": {
+        "opened": 3,
+        "reused": 3
+      },
+      "on_workers": 6,
+      "stages": 19,
+      "sql_calls": 45,
+      "on_created": 3,
+      "on_replays": 3,
+      "total_created": 6,
+      "total_replays": 6,
+      "orders": 6,
+      "events": 6,
+      "idempotency": 6,
+      "stock_used": 6,
+      "inventory_mismatches": 0,
+      "work_tables_unchanged": true,
+      "benchmark_preserved_across_each_change": true,
+      "restored": true,
+      "removed": true,
+      "session_reused": true
+    },
+    "dependencies": {
+      "requirements": 23,
+      "documented": 23,
+      "windows_versions_verified": 22,
+      "linux_versions_verified": 22,
+      "platform_specific": {
+        "gunicorn": "Linux container",
+        "colorama": "Windows"
+      }
+    },
+    "git_history_scan": {
+      "commits": 5,
+      "findings": 1,
+      "rule": "generic-api-key",
+      "file": "tests/test_contention.py",
+      "line": 82,
+      "classification": "pytest parameter IDs",
+      "exit": 1
+    },
+    "commands": [
+      "bash scripts/check-abcde.sh",
+      "bash scripts/check-remote-local.sh",
+      "CAMPUS_TRIAL_INTEGRATION=1 python -B -m pytest -q tests/test_trial_inventory.py -k test_mariadb_",
+      "bash scripts/check-infra-local.sh",
+      "bash scripts/check-recovery-crypto.sh",
+      "bash recovery/test-drill.sh",
+      "bash scripts/check-replica-transition-integration.sh",
+      "bash evidence/final/guards-offline.sh",
+      "python -B evidence/final/verify.py",
+      "bash evidence/final/guards-offline.sh",
+      "python -B evidence/final/verify.py",
+      "python -B evidence/final/intervals.py"
+    ]
+  },
+  "rehearsal_review": {
+    "project_day_kst": "2026-12-13",
+    "scope": "Extracted code in an isolated local project. No operational traffic or profile change.",
+    "successful_gates": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "remote-adapters-on-local-Docker"
+    ],
+    "shell_files": 51,
+    "ruff_files": 191,
+    "mypy_files_per_invocation": [
+      23,
+      17,
+      14,
+      10,
+      16,
+      3,
+      9,
+      13,
+      4
+    ],
+    "pytest": {
+      "passed": 2633,
+      "skipped_by_default": 4,
+      "mariadb_opt_in_passed": 4,
+      "redis_unavailable_passed_separately": 1
+    },
+    "vip_tests": 10,
+    "sample_records": [
+      {
+        "step": "inflight_request_drained",
+        "request_completed": true,
+        "drain_seconds": 2.093,
+        "old_workers_exited": true
+      },
+      {
+        "step": "data_preserved",
+        "tables": 8,
+        "orders": 1,
+        "inventory_mismatches": 0,
+        "session_reused": true,
+        "idempotent_retries": 2
+      },
+      {
+        "step": "data_preserved",
+        "tables": 8,
+        "orders": 1,
+        "inventory_mismatches": 0,
+        "session_reused": true,
+        "idempotent_retries": 2
+      },
+      {
+        "step": "actual_rollback",
+        "apps": 2
+      },
+      {
+        "step": "data_preserved",
+        "tables": 8,
+        "orders": 1,
+        "inventory_mismatches": 0,
+        "session_reused": true,
+        "idempotent_retries": 2
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      },
+      {
+        "step": "dashboard_verified",
+        "panels": 14,
+        "queries": 14
+      },
+      {
+        "step": "dashboard_verified",
+        "panels": 14,
+        "queries": 14
+      },
+      {
+        "step": "dashboard_verified",
+        "panels": 14,
+        "queries": 14
+      },
+      {
+        "step": "real_alert_transitions_passed",
+        "recovery_method": "monotonic synthetic normal counters; no rule or threshold shortening"
+      },
+      {
+        "step": "collector_coverage_restored",
+        "complete": 1
+      },
+      {
+        "step": "collector_quality_gate",
+        "complete": 0,
+        "business_ratio": "no data",
+        "alert_state": "firing"
+      },
+      {
+        "step": "named_volume_restart",
+        "prometheus_historical_series": 2,
+        "grafana_database_preserved": true,
+        "volumes_preserved": 2
+      },
+      {
+        "step": "named_volume_recreate",
+        "prometheus_historical_series": 2,
+        "grafana_database_preserved": true,
+        "volumes_preserved": 2
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0,
+        "volumes_remaining": 0
+      },
+      {
+        "step": "initial_replication"
+      },
+      {
+        "step": "database_privilege_allowlist",
+        "denied_cross_schema_reads": 12
+      },
+      {
+        "step": "independent_restore",
+        "profile": "work",
+        "seconds": 1.851,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "independent_restore",
+        "profile": "benchmark",
+        "seconds": 10.495,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "restore_rejected",
+        "case": "wrong-profile",
+        "target_schema_created": false
+      },
+      {
+        "step": "restore_rejected",
+        "case": "corrupt",
+        "target_schema_created": false
+      },
+      {
+        "step": "restore_rejected",
+        "case": "relabel",
+        "target_schema_created": false
+      },
+      {
+        "step": "profile_failure_restored",
+        "work_data_preserved": true
+      },
+      {
+        "step": "reset_rejected",
+        "case": "work-target",
+        "work_data_preserved": true
+      },
+      {
+        "step": "reset_rejected",
+        "case": "concurrent",
+        "work_data_preserved": true
+      },
+      {
+        "step": "reset_rejected",
+        "case": "active-writer",
+        "traffic_kept_blocked": true
+      },
+      {
+        "step": "database_write_fence",
+        "direct_benchmark_write_denied": true
+      },
+      {
+        "step": "repeat_baseline_verified",
+        "repeat": 1,
+        "condition_differences": 0
+      },
+      {
+        "step": "repeat_baseline_verified",
+        "repeat": 2,
+        "condition_differences": 0
+      },
+      {
+        "step": "independent_restore",
+        "profile": "benchmark",
+        "seconds": 10.577,
+        "tables": 8,
+        "source_comparison": "snapshot-ledger-invariants-only"
+      },
+      {
+        "step": "backup_overlapped_controlled_writes",
+        "written_orders": 9,
+        "restored_orders": 100004,
+        "live_database_hash_not_used": true
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      },
+      {
+        "ssh_calls": 0,
+        "cloud_api_calls": 0,
+        "accepted_orders_during_exclusion": 4,
+        "inventory_mismatches": 0,
+        "passed": true,
+        "actual_apps_upgraded_and_rolled_back": 2,
+        "actual_ingresses": 2,
+        "candidate_business_orders_created_retried_cancelled": 4,
+        "guest_private_settings_references": true,
+        "guest_private_data_checkpoints": true,
+        "prior_order_and_session_preserved": true,
+        "protected_local_services_unchanged": 3,
+        "rpc_calls": 270,
+        "production_guest_ingress_and_sql_handlers": true,
+        "step": "remote_release_local_integration"
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      },
+      {
+        "step": "initial_replication"
+      },
+      {
+        "step": "database_privilege_allowlist",
+        "denied_cross_schema_reads": 12
+      },
+      {
+        "step": "independent_restore",
+        "profile": "work",
+        "seconds": 1.8,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "independent_restore",
+        "profile": "benchmark",
+        "seconds": 10.492,
+        "tables": 8,
+        "source_comparison": "same-snapshot"
+      },
+      {
+        "step": "remote_profile",
+        "profile": "benchmark"
+      },
+      {
+        "step": "remote_reset",
+        "iteration": 1,
+        "both_databases_replicated": true,
+        "protected_work_preserved": true
+      },
+      {
+        "step": "remote_reset",
+        "iteration": 2,
+        "both_databases_replicated": true,
+        "protected_work_preserved": true
+      },
+      {
+        "step": "remote_last_app_rejected",
+        "original_profiles_restored": 3
+      },
+      {
+        "step": "remote_e_verified",
+        "ssh_calls": 0,
+        "cloud_api_calls": 0,
+        "actual_docker_ingresses": 2,
+        "actual_docker_apps": 3,
+        "independent_caches": 3,
+        "profile_round_trip": true,
+        "repeated_resets": 2,
+        "production_systemd_validated": false,
+        "production_compose_validated": false
+      },
+      {
+        "step": "cleanup",
+        "containers_remaining": 0
+      }
+    ],
+    "alert_transitions": [
+      {
+        "elapsed_seconds": 27.263,
+        "states": {
+          "CampusBusinessHttpErrors": "inactive",
+          "CampusMenuLatency": "inactive",
+          "CampusOrderCreateLatency": "inactive"
+        }
+      },
+      {
+        "elapsed_seconds": 69.621,
+        "states": {
+          "CampusBusinessHttpErrors": "inactive",
+          "CampusMenuLatency": "pending",
+          "CampusOrderCreateLatency": "pending"
+        }
+      },
+      {
+        "elapsed_seconds": 72.975,
+        "states": {
+          "CampusBusinessHttpErrors": "pending",
+          "CampusMenuLatency": "pending",
+          "CampusOrderCreateLatency": "pending"
+        }
+      },
+      {
+        "elapsed_seconds": 131.483,
+        "states": {
+          "CampusBusinessHttpErrors": "firing",
+          "CampusMenuLatency": "pending",
+          "CampusOrderCreateLatency": "pending"
+        }
+      },
+      {
+        "elapsed_seconds": 249.453,
+        "states": {
+          "CampusBusinessHttpErrors": "firing",
+          "CampusMenuLatency": "firing",
+          "CampusOrderCreateLatency": "firing"
+        }
+      },
+      {
+        "elapsed_seconds": 258.738,
+        "states": {
+          "CampusBusinessHttpErrors": "inactive",
+          "CampusMenuLatency": "firing",
+          "CampusOrderCreateLatency": "firing"
+        }
+      },
+      {
+        "elapsed_seconds": 262.186,
+        "states": {
+          "CampusBusinessHttpErrors": "inactive",
+          "CampusMenuLatency": "inactive",
+          "CampusOrderCreateLatency": "inactive"
+        }
+      }
+    ],
+    "infra": {
+      "steps": {
+        "terraform-version": "0",
+        "tflint-version": "0",
+        "fmt": "0",
+        "init": "0",
+        "validate": "0",
+        "tflint": "0",
+        "mock-tests": "0",
+        "source-nat-tests": "0"
+      },
+      "mock_tests_passed": 23,
+      "source_nat_tests_passed": 4,
+      "real_cloud_plan_commands": 0,
+      "source_hash_matches": 18,
+      "original_and_copy_unchanged": true,
+      "real_input_or_state_files": 0,
+      "mock_runs": 23,
+      "provider": "cloudstack/cloudstack 0.5.0",
+      "terraform": "1.13.5",
+      "tflint": "0.59.1",
+      "tflint_diagnostics": 0,
+      "mock_cases": [
+        "five_new_nodes_on_one_guest_network",
+        "reject_overlap_with_larger_network",
+        "ntp_egress_is_opt_in_and_limited_to_observers",
+        "db_ntp_opt_in_adds_only_primary_and_replica_sources",
+        "reject_db_ntp_without_base_ntp",
+        "reject_example_api_key",
+        "reject_blank_secret_key",
+        "reject_overlap_with_smaller_network",
+        "reject_shared_network_offering",
+        "verified_ingress_targets_only_project_nodes",
+        "reject_open_management_port",
+        "reject_unexpected_data_volume_size",
+        "reject_unexpected_root_volume_size",
+        "growth_profile",
+        "independent_restore",
+        "loadgen_ntp_is_disabled_by_default",
+        "loadgen_has_separate_ntp_and_preserves_base_sources",
+        "reject_loadgen_ntp_without_generator",
+        "reject_loadgen_ntp_for_restore_vm",
+        "invalid_auxiliary",
+        "reject_app03_ntp_without_third_app",
+        "app03_ntp_does_not_enable_other_rules",
+        "growth_preserves_base_and_generator_ntp"
+      ]
+    },
+    "alerts": [
+      "CampusBusinessHttpErrors",
+      "CampusMenuLatency",
+      "CampusOrderCreateLatency"
+    ],
+    "other_checks": {
+      "recovery_orders": 100002,
+      "request_keys": 100002,
+      "order_events": 100005,
+      "backup_seconds": 1,
+      "isolated_restore_seconds": 3,
+      "business_rto_measured": false,
+      "profiles_verified": 2,
+      "wrong_key_rejected": true,
+      "corrupt_copy_rejected": true,
+      "replica_transition_passed": true,
+      "historical_tests": 60,
+      "real_date_rejected": true,
+      "simulated_dates": 7,
+      "network": "none for historical tests",
+      "summary_name": "business_rto_measured denotes live business only"
+    },
+    "dependencies": {
+      "requirements": 23,
+      "documented": 23,
+      "windows_versions_verified": 22,
+      "linux_versions_verified": 22,
+      "platform_specific": {
+        "gunicorn": "Linux container",
+        "colorama": "Windows"
+      }
+    },
+    "git_history_scan": {
+      "commits": 5,
+      "findings": 1,
+      "rule": "generic-api-key",
+      "file": "tests/test_contention.py",
+      "line": 82,
+      "classification": "pytest parameter IDs",
+      "exit": 1
+    },
+    "commands": [
+      "bash scripts/check-abcde.sh",
+      "bash scripts/check-remote-local.sh",
+      "CAMPUS_TRIAL_INTEGRATION=1 python -B -m pytest -q tests/test_trial_inventory.py -k test_mariadb_",
+      "bash scripts/check-infra-local.sh",
+      "bash scripts/check-recovery-crypto.sh",
+      "bash recovery/test-drill.sh",
+      "bash scripts/check-replica-transition-integration.sh",
+      "bash evidence/final/guards-offline.sh",
+      "python -B evidence/final/verify.py",
+      "bash evidence/final/guards-offline.sh",
+      "python -B evidence/final/verify.py",
+      "python -B evidence/final/intervals.py",
+      "python -B evidence/final/capacity.py",
+      "python -B -m scenarios.local_drill --verify evidence/final/drill-e.json",
+      "python -B -m scenarios.local_drill --verify evidence/final/drill-f.json",
+      "python -B -m pytest -q tests/test_local_drill.py"
+    ],
+    "image_source_check": {
+      "application_files_and_requirements": 19,
+      "source_version": "p4-10cf68007c35b191",
+      "contents_match_both_images": true,
+      "runs_as_unprivileged": true,
+      "host_ports": 0,
+      "run_network": "none",
+      "existing_tag_unchanged": true
+    },
+    "mock_repeat": {
+      "fresh_copies": 2,
+      "expected_rejections_per_copy": 13,
+      "comparable_configurations_per_copy": 10
+    },
+    "threshold_tests": {
+      "cases": 6,
+      "deadline_equality": true,
+      "error_limit_strict": true,
+      "nearest_rank": true
+    },
+    "prior_run": {
+      "passed": 2629,
+      "before_gate_coverage_tests": true,
+      "failed_drill": "The separately launched recovery client stopped after reopening; see drill-history.json, case d."
+    },
+    "failure_review": [
+      "Three strict type diagnostics in the new script, fixed by separating the status count name.",
+      "Incorrect replication status table and missing output labels. Fixed by named vertical fields.",
+      "One isolated client failed after reopening. Root cause unconfirmed. Added multi-node readiness and classified errors; both fresh runs passed.",
+      "Syntax and import-order errors while adding the readiness checks, formatting drift in the new aggregate script. Corrected and rechecked.",
+      "Raw mock outputs differ by provider-generated fields. Compared configured inputs and planned changes on two independently initialized copies."
+    ],
+    "isolated_drills": [
+      {
+        "rpo_ms": 2318,
+        "rto_ms": 19819,
+        "missing_orders": 2,
+        "violations": 0,
+        "work_unchanged": true,
+        "primary_replica_match": true,
+        "cleanup": true
+      },
+      {
+        "rpo_ms": 2828,
+        "rto_ms": 20465,
+        "missing_orders": 2,
+        "violations": 0,
+        "work_unchanged": true,
+        "primary_replica_match": true,
+        "cleanup": true
+      }
+    ]
+  }
+}

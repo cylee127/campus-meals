@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="516" viewBox="0 0 1260 516" role="img" aria-labelledby="name"><title id="name">공용 접속 지점과 내부 VIP 전환 경로</title>
+<defs><marker id="arr" markerWidth="9" markerHeight="8" refX="8.4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="#222" d="M0,0 L9,4 L0,8 Z"/></marker></defs>
+<rect width="1260" height="516" fill="#fff"/>
+<g font-family="Malgun Gothic, Noto Sans KR, sans-serif">
+<text x="7" y="29" font-size="24" font-weight="700" fill="#161616" text-anchor="start">학교 클라우드의 주문 경로</text>
+<text x="1251" y="29" font-size="22" font-weight="400" fill="#161616" text-anchor="end">두꺼운 선은 여러 요청이 함께 의존하는 지점을 표시한다.</text>
+<rect x="7" y="126" width="149" height="86" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="81.5" y="165.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">외부 요청</text>
+<text x="81.5" y="190.0" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">시험 단말</text>
+<rect x="202" y="126" width="223" height="86" stroke="#161616" stroke-width="2.8" fill="#eeeeee"/>
+<text x="313.5" y="165.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">공용 IP 1개</text>
+<text x="313.5" y="190.0" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">공통 가상 라우터</text>
+<polyline points="156,169 202,169" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="482" y="63" width="176" height="82" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="570.0" y="100.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">기본 443</text>
+<text x="570.0" y="125.0" font-size="21" font-weight="400" fill="#161616" text-anchor="middle">Nginx 01</text>
+<rect x="482" y="194" width="176" height="82" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="570.0" y="231.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">예비 8443</text>
+<text x="570.0" y="256.0" font-size="21" font-weight="400" fill="#161616" text-anchor="middle">Nginx 02</text>
+<polyline points="425,169 451,169 451,104 482,104" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<polyline points="451,169 451,235 482,235" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="715" y="126" width="236" height="86" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="833.0" y="165.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">앱 01·02·03</text>
+<text x="833.0" y="190.0" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">각 앱의 Redis</text>
+<polyline points="658,104 685,104 685,169 715,169" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<polyline points="658,235 685,235 685,169" stroke="#161616" stroke-width="2" fill="none"/>
+<rect x="1024" y="126" width="226" height="86" stroke="#161616" stroke-width="2.8" fill="#eeeeee"/>
+<text x="1137.0" y="165.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">주 DB</text>
+<text x="1137.0" y="190.0" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">주문 쓰기</text>
+<polyline points="951,169 1024,169" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="1024" y="299" width="226" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="1137.0" y="335.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">복제 DB</text>
+<text x="1137.0" y="360.0" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">읽기 전용</text>
+<polyline points="1137,212 1137,299" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<text x="1150" y="264" font-size="21" font-weight="400" fill="#161616" text-anchor="start">복제</text>
+<rect x="7" y="299" width="149" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="81.5" y="335.0" font-size="22" font-weight="700" fill="#161616" text-anchor="middle">내부 요청</text>
+<text x="81.5" y="360.0" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">시험 발생기</text>
+<rect x="202" y="299" width="223" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="313.5" y="335.0" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">내부 VIP</text>
+<text x="313.5" y="360.0" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">보유 노드로 연결</text>
+<polyline points="156,339 202,339" stroke="#161616" stroke-width="2" fill="none" stroke-dasharray="7 4" marker-end="url(#arr)"/>
+<polyline points="425,339 570,339 570,276" stroke="#161616" stroke-width="2" fill="none" stroke-dasharray="7 4" marker-end="url(#arr)"/>
+<text x="594" y="345" font-size="20" font-weight="400" fill="#161616" text-anchor="start">예시  02가 VIP 보유</text>
+<text x="836" y="252" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">캐시가 중단되면</text>
+<text x="836" y="279" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">메뉴는 DB에서 조회</text>
+<polyline points="7,407 1250,407" stroke="#98a2a8" stroke-width="1.8" fill="none"/>
+<text x="10" y="447" font-size="22" font-weight="400" fill="#161616" text-anchor="start">ops 1대는 관측과 정기 백업을 맡는다. 주문 요청은 이 노드를 통과하지 않는다.</text>
+<text x="10" y="486" font-size="22" font-weight="400" fill="#161616" text-anchor="start">내부 VIP가 이동해도 외부의 443과 8443 포트는 각각 처음 지정한 Nginx에 연결된다.</text>
+</g></svg>

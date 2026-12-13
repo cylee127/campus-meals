@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "observed_utc": "2026-12-09T05:47:03.653468+00:00",
+  "approved_steps": "1-7",
+  "ops_normal_reboot_requests": 1,
+  "other_project_vms_rebooted": 0,
+  "nonproject_vm_mutations": 0,
+  "external_resource_mutations": 0,
+  "post_checks_passed": 103,
+  "post_checks_total": 103,
+  "stable_seconds": 317.409,
+  "stable_observations": 16,
+  "https_observations": 254,
+  "https_failed_observations": 0,
+  "temporary_authentication_removed": true,
+  "credential_integrity_compared_on_guest_only": true,
+  "related_tests_passed": 207,
+  "full_application_or_af_or_terraform_tests_rerun": false,
+  "api_key_reissue": false,
+  "sensitive_pc_export": false,
+  "manual_service_restart": false,
+  "user_review_and_ai_execution_recorded_separately": true
+}

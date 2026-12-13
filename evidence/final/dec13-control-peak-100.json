@@ -1,0 +1,110 @@
+{
+ "reset": {
+  "result": "committed",
+  "cleared_apps": [
+   "edge-app-01",
+   "edge-app-02",
+   "app-03"
+  ],
+  "baseline_match": true,
+  "work_preserved": true,
+  "replica_match": true,
+  "backup_active": true,
+  "finished": "2026-12-13T04:01:06.202158+00:00"
+ },
+ "transitions": [
+  {
+   "role": "app-03",
+   "at": "2026-12-13T04:02:25.047577+00:00",
+   "image": "p4-10cf68007c35b191",
+   "drained": true,
+   "ready": true,
+   "settings": true
+  },
+  {
+   "role": "edge-app-02",
+   "at": "2026-12-13T04:02:42.848937+00:00",
+   "image": "p4-10cf68007c35b191",
+   "drained": true,
+   "ready": true,
+   "settings": true
+  },
+  {
+   "role": "edge-app-01",
+   "at": "2026-12-13T04:03:00.640885+00:00",
+   "image": "p4-10cf68007c35b191",
+   "drained": true,
+   "ready": true,
+   "settings": true
+  },
+  {
+   "role": "edge-app-01",
+   "at": "2026-12-13T04:16:45.440419+00:00",
+   "image": "p4-3ab24cba1bff709e",
+   "drained": true,
+   "ready": true,
+   "settings": true
+  },
+  {
+   "role": "edge-app-02",
+   "at": "2026-12-13T04:17:06.663915+00:00",
+   "image": "p4-3ab24cba1bff709e",
+   "drained": true,
+   "ready": true,
+   "settings": true
+  },
+  {
+   "role": "app-03",
+   "at": "2026-12-13T04:21:45.175310+00:00",
+   "image": "p4-3ab24cba1bff709e",
+   "drained": true,
+   "ready": true,
+   "settings": true
+  }
+ ],
+ "work_ingress_code_during_trial": 503,
+ "health": {
+  "before": {
+   "active_timers": 2,
+   "monitored_targets": 6,
+   "measured_lag_s": 0,
+   "all_clocks_synchronized": true
+  },
+  "after": {
+   "active_timers": 2,
+   "monitored_targets": 6,
+   "measured_lag_s": 0,
+   "all_clocks_synchronized": true
+  }
+ },
+ "started_once": true,
+ "finished": "2026-12-13T04:22:46.312380+00:00",
+ "limits": {
+  "rps": 100,
+  "minutes": 5,
+  "users": 1000,
+  "orders": 8400,
+  "mixed_requests": 42000,
+  "http": 43001
+ },
+ "raw_verified": true,
+ "db_pair_agrees": true,
+ "ledger": {
+  "committed_orders": 8400,
+  "committed_without_success_response": 0,
+  "acknowledged_orders": 8400,
+  "duplicate_orders": 0,
+  "stock_violations": 0,
+  "benchmark_counts": {
+   "users": 1002,
+   "sessions": 1000,
+   "restaurants": 5,
+   "menus": 66,
+   "daily_inventory": 335,
+   "orders": 108400,
+   "idempotency_requests": 108400,
+   "order_events": 408400
+  },
+  "work_full_rows_preserved": true
+ }
+}

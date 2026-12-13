@@ -1,0 +1,19 @@
+{
+  "zone": "<DKU Zone UUID>",
+  "catalog_ids": {
+    "ubuntu_2404": "<Ubuntu_24.04 template UUID>",
+    "small": "<1 vCPU, 2 GiB service offering UUID>",
+    "medium": "<2 vCPU, 4 GiB service offering UUID>",
+    "isolated_network": "<isolated guest Source NAT network offering UUID>",
+    "data_disk_20gib": "<fixed 20 GiB data disk offering UUID>"
+  },
+  "network_cidr": "<unused private IPv4 /24>",
+  "occupied_ipv4_cidrs": [
+    "<existing shared network CIDR>",
+    "<existing isolated network CIDR>",
+    "<VPN or other routed network CIDR>"
+  ],
+  "ssh_public_key": "<OpenSSH public key>",
+  "access": null,
+  "package_egress_dns_cidrs": []
+}

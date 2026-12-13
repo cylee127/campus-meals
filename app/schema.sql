@@ -1,0 +1,78 @@
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('STUDENT', 'STAFF') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS sessions (
+    token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL,
+    csrf_token VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    expires_at DATETIME(6) NOT NULL,
+    INDEX (expires_at),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS restaurants (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(160) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS menus (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    restaurant_id BIGINT UNSIGNED NOT NULL,
+    name VARCHAR(180) NOT NULL,
+    description VARCHAR(500) NOT NULL DEFAULT '',
+    source_price_won INT UNSIGNED NULL,
+    price_won INT UNSIGNED NOT NULL,
+    is_available BOOLEAN NOT NULL DEFAULT TRUE,
+    UNIQUE (restaurant_id, name),
+    FOREIGN KEY (restaurant_id) REFERENCES restaurants(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS daily_inventory (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    menu_id BIGINT UNSIGNED NOT NULL,
+    service_date DATE NOT NULL,
+    supply INT UNSIGNED NOT NULL,
+    remaining INT UNSIGNED NOT NULL,
+    opens_at TIME NOT NULL DEFAULT '09:00:00',
+    closes_at TIME NOT NULL DEFAULT '20:00:00',
+    CHECK (remaining <= supply),
+    CHECK (opens_at < closes_at),
+    UNIQUE (menu_id, service_date),
+    FOREIGN KEY (menu_id) REFERENCES menus(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS orders (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL,
+    inventory_id BIGINT UNSIGNED NOT NULL,
+    quantity TINYINT UNSIGNED NOT NULL CHECK (quantity BETWEEN 1 AND 3),
+    unit_price_won INT UNSIGNED NOT NULL,
+    status ENUM('PLACED', 'PREPARING', 'READY', 'PICKED_UP', 'CANCELLED') NOT NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    INDEX (user_id, id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (inventory_id) REFERENCES daily_inventory(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS idempotency_requests (
+    user_id BIGINT UNSIGNED NOT NULL,
+    request_key VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    inventory_id BIGINT UNSIGNED NOT NULL,
+    quantity TINYINT UNSIGNED NOT NULL,
+    order_id BIGINT UNSIGNED NULL UNIQUE,
+    PRIMARY KEY (user_id, request_key),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (order_id) REFERENCES orders(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS order_events (
+    order_id BIGINT UNSIGNED NOT NULL,
+    status ENUM('PLACED', 'PREPARING', 'READY', 'PICKED_UP', 'CANCELLED') NOT NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (order_id, status),
+    FOREIGN KEY (order_id) REFERENCES orders(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

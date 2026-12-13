@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}오늘의 메뉴{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">죽전캠퍼스 · 푸드 코트</p><h1>오늘의 메뉴</h1></div>
+  <time datetime="{{ business_date }}">{{ business_date.strftime('%Y. %m. %d.') }}</time>
+</div>
+{% include '_restaurants.html' %}
+{% if selected %}
+  <h2>{{ places[selected] }} <small>{{ items|length }}개 메뉴</small></h2>
+{% endif %}
+<section class="menu-grid" aria-label="메뉴 목록">
+  {% for menu in items %}
+  {% set stock = inventory.get(menu.id) %}
+  {% set active = stock and stock.is_available and stock.remaining > 0 and stock.opens_at <= clock < stock.closes_at %}
+  <article class="dish">
+    <div class="dish-body">
+      <h3>{{ menu.name }}</h3>
+      {% if menu.description %}<p class="muted">{{ menu.description }}</p>{% endif %}
+      {% if menu.source_sold_out %}<p class="muted">11월 18일 원본에 품절로 표시된 메뉴</p>{% endif %}
+      <p class="price">{% if menu.source_price_won == 0 and menu.price_won == 0 %}가격 미확인{% else %}{{ "{:,}".format(menu.price_won) }}<small>원</small>{% endif %}</p>
+    </div>
+    <div class="sale">
+      {% if not menu.is_available or (stock and not stock.is_available) %}
+        <span class="availability closed">판매 중지</span>
+      {% elif not stock %}
+        <span class="availability closed">오늘 공급 미등록</span>
+      {% elif stock.remaining == 0 %}
+        <span class="availability closed">품절</span>
+      {% elif not active %}
+        <span class="availability closed">주문 시간 {{ stock.opens_at[:5] }}–{{ stock.closes_at[:5] }}</span>
+      {% else %}
+        <span class="availability">남은 수량 {{ stock.remaining }}개</span>
+      {% endif %}
+      {% if active and user and user.role == 'STUDENT' %}
+      <form method="post" action="{{ url_for('meals.submit_order') }}" class="order-form">
+        <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
+        <input type="hidden" name="inventory_id" value="{{ stock.id }}">
+        <input type="hidden" name="request_key" value="{{ order_keys[menu.id] }}">
+        <select name="quantity" aria-label="{{ menu.name }} 주문 수량">
+          {% for n in range(1, [stock.remaining, 3]|min + 1) %}<option value="{{ n }}">{{ n }}개</option>{% endfor %}
+        </select>
+        <button type="submit">주문</button>
+      </form>
+      {% elif active and not user %}
+        <a class="action-link" href="{{ url_for('meals.login_page') }}">로그인 후 주문</a>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+    <p class="empty">등록된 메뉴가 없습니다.</p>
+  {% endfor %}
+</section>
+<footer class="source">
+  식당·메뉴와 표시 가격은 2026년 11월 18일 <a href="https://www.dankook.ac.kr/web/kor/1947_commons">단국대학교 죽전캠퍼스 안내</a>에서 확인했습니다.
+  재고와 주문 시간은 로컬 실습용이며, 주문은 실제 식당에 전달되지 않습니다.
+</footer>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}요청 확인{% endblock %}
+{% block content %}
+<div class="login-box"><h1>요청 확인</h1><p role="alert">{{ message }}</p>
+<a class="button secondary" href="{{ url_for('meals.home') }}">메뉴로 돌아가기</a></div>
+{% endblock %}

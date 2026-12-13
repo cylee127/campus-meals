@@ -1,0 +1,139 @@
+{
+  "scope": "local-only",
+  "attempts": [
+    {
+      "status": "STOP",
+      "stage": "CREATE USER",
+      "reason": "PyMySQL ValueError: literal percent in parameterized statement"
+    },
+    {
+      "confirmed_before": 1,
+      "confirmed_lost": 0,
+      "fence_to_new_201_s": 1.785,
+      "final": {
+        "events": 2,
+        "orders": 2,
+        "remaining": 28,
+        "requests": 2,
+        "sessions": 1,
+        "supply": 30
+      },
+      "http_codes": [
+        201,
+        200,
+        201,
+        200
+      ],
+      "old_primary_denied": 1290,
+      "positions_equal": true,
+      "prior_replica_read_only": true,
+      "scope": "local Docker / controlled switchover / Flask test client",
+      "session_preserved": true,
+      "status": "PASS",
+      "sync_s": 0.034,
+      "utc": "2026-12-13T06:36:09.545155+00:00",
+      "verified_tables": 8,
+      "writer_stopped_and_unreachable": true
+    },
+    {
+      "confirmed_before": 1,
+      "confirmed_lost": 0,
+      "fence_to_new_201_s": 2.03,
+      "final": {
+        "events": 2,
+        "orders": 2,
+        "remaining": 28,
+        "requests": 2,
+        "sessions": 1,
+        "supply": 30
+      },
+      "http_codes": [
+        201,
+        200,
+        201,
+        200
+      ],
+      "old_primary_denied": 1290,
+      "positions_equal": true,
+      "prior_replica_read_only": true,
+      "scope": "local Docker / controlled switchover / Flask test client",
+      "session_preserved": true,
+      "status": "PASS",
+      "sync_s": 0.038,
+      "utc": "2026-12-13T06:36:42.618938+00:00",
+      "verified_tables": 8,
+      "writer_stopped_and_unreachable": true
+    },
+    {
+      "confirmed_before": 1,
+      "confirmed_lost": 0,
+      "fence_to_new_201_s": 2.45,
+      "final": {
+        "events": 2,
+        "orders": 2,
+        "remaining": 28,
+        "requests": 2,
+        "sessions": 1,
+        "supply": 30
+      },
+      "http_codes": [
+        201,
+        200,
+        201,
+        200
+      ],
+      "old_primary_denied": 1290,
+      "positions_equal": true,
+      "prior_replica_read_only": true,
+      "scope": "local Docker / controlled switchover / Flask test client",
+      "session_preserved": true,
+      "status": "PASS",
+      "sync_s": 0.03,
+      "utc": "2026-12-13T06:39:27.781006+00:00",
+      "verified_tables": 8,
+      "writer_stopped_and_unreachable": true
+    },
+    {
+      "confirmed_before": 1,
+      "confirmed_lost": 0,
+      "fence_to_new_201_s": 1.738,
+      "final": {
+        "events": 2,
+        "orders": 2,
+        "remaining": 28,
+        "requests": 2,
+        "sessions": 1,
+        "supply": 30
+      },
+      "http_codes": [
+        201,
+        200,
+        201,
+        200
+      ],
+      "old_primary_denied": 1290,
+      "positions_equal": true,
+      "prior_replica_read_only": true,
+      "scope": "local Docker / controlled switchover / Flask test client",
+      "session_preserved": true,
+      "status": "PASS",
+      "sync_s": 0.027,
+      "utc": "2026-12-13T06:39:47.504550+00:00",
+      "verified_tables": 8,
+      "writer_stopped_and_unreachable": true
+    }
+  ],
+  "code_sha256": {
+    "promotion.py": "162e7a59b293fada3748628936d3875aa6228ac7fb888edfe2125e7945f86f85",
+    "verify-promotion.sh": "01fdfbb461ff48a21e2695573605911ee8497d7055d7c95fe88ca7e4e43bcf1f"
+  },
+  "initial_code_sha256": {
+    "promotion.py": "f41cf470e28e136a51599b3a758dfc5f0d469b1de9ac6ef6993a1b8bd02becde",
+    "verify-promotion.sh": "01fdfbb461ff48a21e2695573605911ee8497d7055d7c95fe88ca7e4e43bcf1f"
+  },
+  "stages": [
+    "1 initial PyMySQL parameter failure",
+    "2-3 parameter fix",
+    "4-5 final harness rejects disabled assertions"
+  ]
+}

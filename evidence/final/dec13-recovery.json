@@ -1,0 +1,161 @@
+{
+ "pre": {
+  "isolated_db": {
+   "ok": true,
+   "details": {
+    "work": {
+     "archive_bytes": 6521,
+     "manifest_verified": true,
+     "encrypted": true,
+     "dump": {
+      "dump_started_utc": "20261213T005001Z",
+      "dump_finished_utc": "20261213T005001Z"
+     },
+     "age_bounds_s": [
+      2.02,
+      2.02
+     ],
+     "restore_and_verify_s": 0.555,
+     "cumulative_seconds_from_start": 6.75,
+     "rows_match": true,
+     "restore_verified": true,
+     "violations": 0
+    },
+    "benchmark": {
+     "archive_bytes": 2672273,
+     "manifest_verified": true,
+     "encrypted": true,
+     "dump": {
+      "dump_started_utc": "20261213T005002Z",
+      "dump_finished_utc": "20261213T005002Z"
+     },
+     "age_bounds_s": [
+      1.02,
+      1.02
+     ],
+     "restore_and_verify_s": 7.105,
+     "cumulative_seconds_from_start": 13.855,
+     "rows_match": true,
+     "restore_verified": true,
+     "violations": 0
+    }
+   },
+   "network": "none",
+   "production_mounts": 0,
+   "archive_export": false,
+   "simulated_loss_reference_utc": "2026-12-13T00:50:03.020221+00:00",
+   "isolated_instance_removed": true,
+   "ephemeral_key_removed": true,
+   "elapsed_s": 18.401,
+   "finished": "2026-12-13T00:50:17.753320+00:00"
+  },
+  "after": {
+   "at": "2026-12-13T00:50:28.288132+00:00",
+   "full_history_and_current_preserved": true,
+   "replica_matches": true,
+   "counts": {
+    "work": {
+     "daily_inventory": 133,
+     "idempotency_requests": 21,
+     "menus": 66,
+     "order_events": 60,
+     "orders": 21,
+     "restaurants": 5,
+     "sessions": 0,
+     "users": 2
+    },
+    "benchmark": {
+     "daily_inventory": 335,
+     "idempotency_requests": 100000,
+     "menus": 66,
+     "order_events": 400000,
+     "orders": 100000,
+     "restaurants": 5,
+     "sessions": 0,
+     "users": 1002
+    }
+   }
+  }
+ },
+ "post": {
+  "isolated_db": {
+   "ok": true,
+   "details": {
+    "work": {
+     "archive_bytes": 6520,
+     "manifest_verified": true,
+     "encrypted": true,
+     "dump": {
+      "dump_started_utc": "20261213T045445Z",
+      "dump_finished_utc": "20261213T045445Z"
+     },
+     "age_bounds_s": [
+      1.709,
+      1.709
+     ],
+     "restore_and_verify_s": 0.534,
+     "cumulative_seconds_from_start": 6.821,
+     "rows_match": true,
+     "restore_verified": true,
+     "violations": 0
+    },
+    "benchmark": {
+     "archive_bytes": 2672272,
+     "manifest_verified": true,
+     "encrypted": true,
+     "dump": {
+      "dump_started_utc": "20261213T045445Z",
+      "dump_finished_utc": "20261213T045446Z"
+     },
+     "age_bounds_s": [
+      0.709,
+      1.709
+     ],
+     "restore_and_verify_s": 8.785,
+     "cumulative_seconds_from_start": 15.606,
+     "rows_match": true,
+     "restore_verified": true,
+     "violations": 0
+    }
+   },
+   "network": "none",
+   "production_mounts": 0,
+   "archive_export": false,
+   "simulated_loss_reference_utc": "2026-12-13T04:54:46.709047+00:00",
+   "isolated_instance_removed": true,
+   "ephemeral_key_removed": true,
+   "elapsed_s": 19.417,
+   "finished": "2026-12-13T04:55:02.748584+00:00"
+  },
+  "after": {
+   "at": "2026-12-13T04:55:12.736806+00:00",
+   "full_history_and_current_preserved": true,
+   "replica_matches": true,
+   "counts": {
+    "work": {
+     "daily_inventory": 133,
+     "idempotency_requests": 21,
+     "menus": 66,
+     "order_events": 60,
+     "orders": 21,
+     "restaurants": 5,
+     "sessions": 0,
+     "users": 2
+    },
+    "benchmark": {
+     "daily_inventory": 335,
+     "idempotency_requests": 100000,
+     "menus": 66,
+     "order_events": 400000,
+     "orders": 100000,
+     "restaurants": 5,
+     "sessions": 0,
+     "users": 1002
+    }
+   }
+  }
+ },
+ "physical_loss": false,
+ "timestamp_precision_s": 1,
+ "actual_work_outage_measured": false
+}

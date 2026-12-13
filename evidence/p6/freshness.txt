@@ -1,0 +1,2 @@
+price revision seen on 4/4 direct port/app paths in 2.251s
+original price restored and observed on 4/4 paths in 2.037s

@@ -1,0 +1,45 @@
+name: campus-meals-observe
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    network_mode: host
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.listen-address=127.0.0.1:9090
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=2GB
+    volumes:
+      - ./config/prometheus:/etc/prometheus:ro
+      - type: volume
+        source: prometheus_data
+        target: /prometheus
+        volume: {nocopy: true}
+    logging:
+      options: {max-size: "2m", max-file: "2"}
+  grafana:
+    image: grafana/grafana:12.3.0
+    network_mode: host
+    environment:
+      GF_SERVER_HTTP_ADDR: "127.0.0.1"
+      GF_SERVER_HTTP_PORT: "3000"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/admin-password
+    volumes:
+      - ./admin-password:/run/secrets/admin-password:ro
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/grafana/dashboards:/etc/grafana/campus-dashboards:ro
+      - type: volume
+        source: grafana_data
+        target: /var/lib/grafana
+        volume: {nocopy: true}
+    logging:
+      options: {max-size: "2m", max-file: "2"}
+volumes:
+  prometheus_data:
+    name: campus-meals-observe-prometheus
+    external: true
+  grafana_data:
+    name: campus-meals-observe-grafana
+    external: true

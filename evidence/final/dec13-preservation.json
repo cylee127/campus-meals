@@ -1,0 +1,61 @@
+{
+  "source_date": "2026-12-06",
+  "current_ops_snapshot_created": false,
+  "raw_file_exported": false,
+  "outside_project_restore_proven": false,
+  "observations": {
+    "ops-01": {
+      "ok": true,
+      "files": {
+        "work": {
+          "hash_size_and_private_mode_match": true
+        },
+        "benchmark": {
+          "hash_size_and_private_mode_match": true
+        },
+        "ops": {
+          "hash_size_and_private_mode_match": true
+        }
+      }
+    },
+    "db-replica": {
+      "ok": true,
+      "files": {
+        "work": {
+          "hash_size_and_private_mode_match": true,
+          "authenticated_decryption_to_null": true
+        },
+        "benchmark": {
+          "hash_size_and_private_mode_match": true,
+          "authenticated_decryption_to_null": true
+        },
+        "ops": {
+          "hash_size_and_private_mode_match": true,
+          "authenticated_decryption_to_null": true
+        }
+      },
+      "ram_key_present_and_private": true,
+      "certificate_restricted": true,
+      "verification_cert_current": false
+    },
+    "edge-app-01": {
+      "ok": true,
+      "original_available": true,
+      "candidate_available": true,
+      "work_running": true
+    },
+    "edge-app-02": {
+      "ok": true,
+      "original_available": true,
+      "candidate_available": true,
+      "work_running": true
+    },
+    "app-03": {
+      "ok": true,
+      "original_available": true,
+      "candidate_available": true,
+      "work_running": true
+    }
+  },
+  "checked_utc": "2026-12-13T05:03:00.134486+00:00"
+}

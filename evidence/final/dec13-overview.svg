@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="412" viewBox="0 0 1100 412" role="img" aria-labelledby="name"><title id="name">100 RPS에서 앱 수와 DB 연결 재사용에 따른 요청 성공률과 신규 주문 p95</title>
+<defs><marker id="arr" markerWidth="9" markerHeight="8" refX="8.4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="#222" d="M0,0 L9,4 L0,8 Z"/></marker></defs>
+<rect width="1100" height="412" fill="#fff"/>
+<g font-family="Malgun Gothic, Noto Sans KR, sans-serif">
+<text x="5" y="31" font-size="22" font-weight="400" fill="#161616" text-anchor="start">100 RPS에서 조건별 18만 건 측정 (세 회차에서 처음 10분씩 합산)</text>
+<polyline points="5,48 1094,48" stroke="#161616" stroke-width="2" fill="none"/>
+<text x="10" y="91" font-size="23" font-weight="700" fill="#161616" text-anchor="start">구성</text>
+<text x="422" y="91" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">전체 요청 성공률 (%)</text>
+<text x="882" y="91" font-size="23" font-weight="700" fill="#161616" text-anchor="middle">신규 주문 p95 (ms)</text>
+<polyline points="235.0,111 235.0,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="235.0" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">0</text>
+<polyline points="303.5,111 303.5,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="303.5" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">25</text>
+<polyline points="372.0,111 372.0,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="372.0" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">50</text>
+<polyline points="440.5,111 440.5,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="440.5" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">75</text>
+<polyline points="509.0,111 509.0,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="509.0" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">100</text>
+<rect x="235" y="130" width="63.157" height="28" stroke="none" stroke-width="1.5" fill="#98a2a8"/>
+<text x="523" y="152" font-size="21" font-weight="400" fill="#161616" text-anchor="start">23.05</text>
+<text x="10" y="152" font-size="21" font-weight="400" fill="#161616" text-anchor="start">앱 2대</text>
+<rect x="235" y="195" width="274.0" height="28" stroke="none" stroke-width="1.5" fill="#5f686d"/>
+<text x="523" y="217" font-size="21" font-weight="400" fill="#161616" text-anchor="start">100.00</text>
+<text x="10" y="217" font-size="21" font-weight="400" fill="#161616" text-anchor="start">앱 3대</text>
+<rect x="235" y="260" width="274.0" height="28" stroke="none" stroke-width="1.5" fill="#284f68"/>
+<text x="523" y="282" font-size="21" font-weight="700" fill="#161616" text-anchor="start">100.00</text>
+<text x="10" y="282" font-size="21" font-weight="700" fill="#161616" text-anchor="start">앱 3대 · 연결 재사용</text>
+<polyline points="235,111 235,306 509,306" stroke="#161616" stroke-width="1.6" fill="none"/>
+<polyline points="506.26,111 506.26,306" stroke="#161616" stroke-width="2" fill="none" stroke-dasharray="7 4"/>
+<polyline points="685.0,111 685.0,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="685.0" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">0</text>
+<polyline points="738.6,111 738.6,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="738.6" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">500</text>
+<polyline points="792.2,111 792.2,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="792.2" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">1,000</text>
+<polyline points="845.8,111 845.8,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="845.8" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">1,500</text>
+<polyline points="899.4,111 899.4,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="899.4" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">2,000</text>
+<polyline points="953.0,111 953.0,306" stroke="#c8c8c8" stroke-width="1.3" fill="none"/>
+<text x="953.0" y="332" font-size="17" font-weight="400" fill="#161616" text-anchor="middle">2,500</text>
+<rect x="685" y="130" width="237.108176" height="28" stroke="none" stroke-width="1.5" fill="#98a2a8"/>
+<text x="967" y="152" font-size="21" font-weight="400" fill="#161616" text-anchor="start">2,211.83</text>
+<rect x="685" y="195" width="82.991024" height="28" stroke="none" stroke-width="1.5" fill="#5f686d"/>
+<text x="967" y="217" font-size="21" font-weight="400" fill="#161616" text-anchor="start">774.17</text>
+<rect x="685" y="260" width="37.094415999999995" height="28" stroke="none" stroke-width="1.5" fill="#284f68"/>
+<text x="967" y="282" font-size="21" font-weight="700" fill="#161616" text-anchor="start">346.03</text>
+<polyline points="685,111 685,306 953,306" stroke="#161616" stroke-width="1.6" fill="none"/>
+<polyline points="760.04,111 760.04,306" stroke="#161616" stroke-width="2" fill="none" stroke-dasharray="7 4"/>
+<polyline points="5,354 1094,354" stroke="#161616" stroke-width="1.3" fill="none"/>
+<polyline points="11,385 57,385" stroke="#161616" stroke-width="2" fill="none" stroke-dasharray="7 4"/>
+<text x="74" y="392" font-size="20" font-weight="400" fill="#161616" text-anchor="start">목표선</text>
+<text x="425" y="392" font-size="21" font-weight="400" fill="#161616" text-anchor="middle">성공률 99% 이상</text>
+<text x="872" y="392" font-size="21" font-weight="400" fill="#161616" text-anchor="middle">주문 p95 700ms 이하</text>
+</g></svg>

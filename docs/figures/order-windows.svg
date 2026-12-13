@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="366" viewBox="0 0 1000 366" role="img" aria-labelledby="name"><title id="name">100 RPS에서 5분 단위 신규 주문 p95 및 700ms 초과 건수</title>
+<defs><marker id="arr" markerWidth="9" markerHeight="8" refX="8.4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="#222" d="M0,0 L9,4 L0,8 Z"/></marker></defs>
+<rect width="1000" height="366" fill="#fff"/>
+<g font-family="Malgun Gothic, Noto Sans KR, sans-serif">
+<text x="8" y="24" font-size="21" font-weight="700" fill="#161616" text-anchor="start">신규 주문 p95 (ms)</text>
+<text x="989" y="24" font-size="19" font-weight="400" fill="#161616" text-anchor="end">100 RPS  /  구간당 주문 6,000건</text>
+<text x="104" y="244.0" font-size="18" font-weight="400" fill="#161616" text-anchor="end">650</text>
+<polyline points="119,238.0 982,238.0" stroke="#c1c1c1" stroke-width="1.2" fill="none"/>
+<text x="104" y="197.5" font-size="18" font-weight="700" fill="#161616" text-anchor="end">700</text>
+<polyline points="119,191.5 982,191.5" stroke="#161616" stroke-width="1.9" fill="none" stroke-dasharray="7 5"/>
+<text x="104" y="151.0" font-size="18" font-weight="400" fill="#161616" text-anchor="end">750</text>
+<polyline points="119,145.0 982,145.0" stroke="#c1c1c1" stroke-width="1.2" fill="none"/>
+<text x="104" y="104.5" font-size="18" font-weight="400" fill="#161616" text-anchor="end">800</text>
+<polyline points="119,98.5 982,98.5" stroke="#c1c1c1" stroke-width="1.2" fill="none"/>
+<text x="104" y="58.0" font-size="18" font-weight="400" fill="#161616" text-anchor="end">850</text>
+<polyline points="119,52.0 982,52.0" stroke="#c1c1c1" stroke-width="1.2" fill="none"/>
+<polyline points="119,51 119,238 982,238" stroke="#161616" stroke-width="1.8" fill="none"/>
+<polyline points="191,130.51989999999995 334,176.4712 477,128.2414 620,89.93469999999996 763,85.99149999999995 906,208.86309999999997" stroke="#284f68" stroke-width="3" fill="none"/>
+<circle cx="191" cy="130.51989999999995" r="6" fill="#284f68"/>
+<text x="191" y="114.51989999999995" font-size="19" font-weight="700" fill="#161616" text-anchor="middle">765.57</text>
+<text x="191" y="271" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">0–5분</text>
+<text x="191" y="330" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">364건</text>
+<circle cx="334" cy="176.4712" r="6" fill="#284f68"/>
+<text x="334" y="160.4712" font-size="19" font-weight="700" fill="#161616" text-anchor="middle">716.16</text>
+<text x="334" y="271" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">5–10분</text>
+<text x="334" y="330" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">322건</text>
+<circle cx="477" cy="128.2414" r="6" fill="#284f68"/>
+<text x="477" y="112.2414" font-size="19" font-weight="700" fill="#161616" text-anchor="middle">768.02</text>
+<text x="477" y="271" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">10–15분</text>
+<text x="477" y="330" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">373건</text>
+<circle cx="620" cy="89.93469999999996" r="6" fill="#284f68"/>
+<text x="620" y="73.93469999999996" font-size="19" font-weight="700" fill="#161616" text-anchor="middle">809.21</text>
+<text x="620" y="271" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">15–20분</text>
+<text x="620" y="330" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">453건</text>
+<circle cx="763" cy="85.99149999999995" r="6" fill="#284f68"/>
+<text x="763" y="69.99149999999995" font-size="19" font-weight="700" fill="#161616" text-anchor="middle">813.45</text>
+<text x="763" y="271" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">20–25분</text>
+<text x="763" y="330" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">495건</text>
+<circle cx="906" cy="208.86309999999997" r="6" fill="#284f68"/>
+<text x="911" y="168.86309999999997" font-size="19" font-weight="700" fill="#161616" text-anchor="middle">681.33</text>
+<text x="906" y="271" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">25–30분</text>
+<text x="906" y="330" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">280건</text>
+<text x="104" y="271" font-size="18" font-weight="400" fill="#161616" text-anchor="end">경과</text>
+<polyline points="6,294 985,294" stroke="#98a2a8" stroke-width="1.8" fill="none"/>
+<polyline points="6,350 985,350" stroke="#161616" stroke-width="1.8" fill="none"/>
+<text x="107" y="330" font-size="18" font-weight="700" fill="#161616" text-anchor="end">기준 초과</text>
+</g></svg>

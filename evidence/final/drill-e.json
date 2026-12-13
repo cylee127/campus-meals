@@ -1,0 +1,207 @@
+{
+  "scope": "internal-docker",
+  "cloud_mutations": 0,
+  "version": "p4-10cf68007c35b191",
+  "utc_start": "2026-12-12T21:55:25.135899+00:00",
+  "utc_end": "2026-12-12T21:56:37.520287+00:00",
+  "elapsed_ms": {
+    "orders_placed": 20182,
+    "backends_2": 38717,
+    "backends_3": 48959,
+    "snapshot_start": 49691,
+    "snapshot_finish": 49972,
+    "impact": 52009,
+    "both_blocked": 52801,
+    "restored": 54613,
+    "replication": 56273,
+    "reopened": 67115,
+    "checked": 71828,
+    "backup_verified": 71971
+  },
+  "source_rows": 66,
+  "work_rows": 66,
+  "seed": {
+    "corners": [
+      "51장국밥",
+      "경성카츠",
+      "포포 420",
+      "광뚝",
+      "비비고고"
+    ],
+    "accepted": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "collected": 5,
+    "cancelled": 5,
+    "replays": 10
+  },
+  "routes": [
+    {
+      "front1": {
+        "app-03": 20,
+        "edge-app-01": 20,
+        "edge-app-02": 20
+      },
+      "front2": {
+        "edge-app-02": 20,
+        "app-03": 20,
+        "edge-app-01": 20
+      }
+    },
+    {
+      "front1": {
+        "edge-app-01": 30,
+        "edge-app-02": 30
+      },
+      "front2": {
+        "edge-app-01": 30,
+        "edge-app-02": 30
+      }
+    },
+    {
+      "front1": {
+        "edge-app-01": 20,
+        "edge-app-02": 20,
+        "app-03": 20
+      },
+      "front2": {
+        "edge-app-02": 20,
+        "app-03": 20,
+        "edge-app-01": 20
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "front1": 7,
+      "front2": 6
+    },
+    {
+      "front1": 7,
+      "front2": 6
+    }
+  ],
+  "readiness": [
+    {
+      "front1": {
+        "app-03": 4,
+        "edge-app-02": 4,
+        "edge-app-01": 4
+      },
+      "front2": {
+        "app-03": 4,
+        "edge-app-02": 4,
+        "edge-app-01": 4
+      }
+    },
+    {
+      "front1": {
+        "app-03": 4,
+        "edge-app-02": 4,
+        "edge-app-01": 4
+      },
+      "front2": {
+        "app-03": 4,
+        "edge-app-02": 4,
+        "edge-app-01": 4
+      }
+    }
+  ],
+  "after": {
+    "accepted": [
+      11,
+      12
+    ],
+    "cancelled": 2,
+    "replays": 2
+  },
+  "recover": {
+    "accepted": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "cancelled": 10,
+    "replays": 10
+  },
+  "restored_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "omitted": [
+    11,
+    12
+  ],
+  "final_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "db_counts": [
+    20,
+    20,
+    50,
+    5,
+    15
+  ],
+  "source_counts": [
+    12,
+    12,
+    34,
+    5,
+    7
+  ],
+  "violations": 0,
+  "missing_orders": 2,
+  "rpo_ms": 2318,
+  "rto_ms": 19819,
+  "work_unchanged": true,
+  "preserved_source": true,
+  "primary_replica_match": true,
+  "post_backup_verified": true,
+  "first_digest_matches": true,
+  "source_detached": true,
+  "replica_io_sql": true,
+  "cleanup": true
+}

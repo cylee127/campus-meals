@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="353" viewBox="0 0 1100 353" role="img" aria-labelledby="name"><title id="name">쓰기 중단에서 복구 확인까지 상대 시간과 RPO</title>
+<defs><marker id="arr" markerWidth="9" markerHeight="8" refX="8.4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="#222" d="M0,0 L9,4 L0,8 Z"/></marker></defs>
+<rect width="1100" height="353" fill="#fff"/>
+<g font-family="Malgun Gothic, Noto Sans KR, sans-serif">
+<text x="8" y="26" font-size="22" font-weight="700" fill="#161616" text-anchor="start">로컬 격리 복원 시험</text>
+<text x="1091" y="26" font-size="19" font-weight="400" fill="#161616" text-anchor="end">원본 쓰기 중단을 0초로 설정</text>
+<polyline points="20,153 1087,153" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<polyline points="70.759,153 70.759,118" stroke="#555555" stroke-width="1.7" fill="none"/>
+<circle cx="70.759" cy="153" r="6" fill="#161616"/>
+<text x="70.759" y="77" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">백업</text>
+<text x="70.759" y="104" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">-2.828초</text>
+<polyline points="186.0,153 186.0,188" stroke="#555555" stroke-width="1.7" fill="none"/>
+<circle cx="186.0" cy="153" r="6" fill="#161616"/>
+<text x="186.0" y="209" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">쓰기 중단</text>
+<text x="186.0" y="236" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">0초</text>
+<polyline points="289.21975,153 289.21975,118" stroke="#555555" stroke-width="1.7" fill="none"/>
+<circle cx="289.21975" cy="153" r="6" fill="#284f68"/>
+<text x="289.21975" y="77" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">원장 10건 확인</text>
+<text x="289.21975" y="104" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">+2.533초</text>
+<polyline points="366.93,153 366.93,188" stroke="#555555" stroke-width="1.7" fill="none"/>
+<circle cx="366.93" cy="153" r="6" fill="#284f68"/>
+<text x="366.93" y="209" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">복제 연결</text>
+<text x="366.93" y="236" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">+4.440초</text>
+<polyline points="822.47425,153 822.47425,118" stroke="#555555" stroke-width="1.7" fill="none"/>
+<circle cx="822.47425" cy="153" r="6" fill="#284f68"/>
+<text x="822.47425" y="77" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">접수 재개</text>
+<text x="822.47425" y="104" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">+15.619초</text>
+<polyline points="1019.94875,153 1019.94875,188" stroke="#555555" stroke-width="1.7" fill="none"/>
+<circle cx="1019.94875" cy="153" r="6" fill="#284f68"/>
+<text x="1019.94875" y="209" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">검증 완료</text>
+<text x="1019.94875" y="236" font-size="19" font-weight="400" fill="#161616" text-anchor="middle">+20.465초</text>
+<polyline points="6,261 1094,261" stroke="#98a2a8" stroke-width="1.8" fill="none"/>
+<text x="10" y="300" font-size="21" font-weight="700" fill="#161616" text-anchor="start">RPO 상한  2.828초</text>
+<text x="340" y="300" font-size="20" font-weight="400" fill="#161616" text-anchor="start">백업 이후 주문 2건은 복원본에 없다.</text>
+<text x="10" y="335" font-size="21" font-weight="700" fill="#161616" text-anchor="start">RTO  20.465초</text>
+<text x="340" y="335" font-size="20" font-weight="400" fill="#161616" text-anchor="start">서비스를 다시 열고 마지막 원장 20건의 일치를 확인했다.</text>
+</g></svg>

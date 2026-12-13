@@ -1,0 +1,13 @@
+[Unit]
+Description=Private campus-meals service source restrictions
+After=network-online.target
+Wants=network-online.target
+Before=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/campus-meals/p4/service-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

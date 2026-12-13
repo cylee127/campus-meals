@@ -1,0 +1,244 @@
+{
+ "before_verifier_correction": {
+  "suite": "Step 8, fresh copy of verified priority archive",
+  "shell_scripts": 51,
+  "ruff_checked_and_formatted": 193,
+  "mypy_source_groups": [
+   24,
+   17,
+   14,
+   10,
+   16,
+   3,
+   9,
+   13,
+   4
+  ],
+  "pytest": {
+   "passed": 2655,
+   "skipped_by_default": 4,
+   "mariadb_separately_passed": 4,
+   "redis_separately_passed": 1
+  },
+  "new_service_day_tests_in_suite": 22,
+  "isolated_day_double_insert_rows": [
+   66,
+   66
+  ],
+  "second_insert_failure_rollback": [
+   0,
+   0
+  ],
+  "duplicate_date_rejected": true,
+  "guards_offline": 60,
+  "local_integration_checks": [
+   "local_ab_gate=PASS",
+   "local_abc_gate=PASS",
+   "local_abcd_gate=PASS",
+   "local_abcde_gate=PASS",
+   "local_remote_gate=PASS"
+  ],
+  "terraform": {
+   "static": [
+    "fmt",
+    "validate",
+    "TFLint"
+   ],
+   "mock_passed": 23,
+   "mock_failed": 0,
+   "real_plan": false
+  },
+  "source_copy_unchanged": true
+ },
+ "after": {
+  "suite": "13 December. Checked standalone source tree with the signed-time correction.",
+  "shell_scripts": 51,
+  "ruff_checked_and_formatted": 194,
+  "mypy_source_groups": [
+   24,
+   17,
+   14,
+   10,
+   16,
+   3,
+   9,
+   13,
+   4
+  ],
+  "pytest": {
+   "passed": 2674,
+   "skipped_by_default": 4,
+   "mariadb_separately_passed": 4,
+   "redis_separately_passed": 1
+  },
+  "new_service_day_tests_in_suite": 22,
+  "isolated_day_double_insert_rows": [
+   66,
+   66
+  ],
+  "second_insert_failure_rollback": [
+   0,
+   0
+  ],
+  "duplicate_date_rejected": true,
+  "guards_offline": 60,
+  "local_integration_checks": [
+   "local_ab_gate=PASS",
+   "local_abc_gate=PASS",
+   "local_abcd_gate=PASS",
+   "local_abcde_gate=PASS",
+   "local_remote_gate=PASS"
+  ],
+  "terraform": {
+   "static": [
+    "fmt",
+    "validate",
+    "TFLint"
+   ],
+   "mock_passed": 23,
+   "mock_failed": 0,
+   "synthetic_nat": 4,
+   "real_plan_in_suite": false
+  },
+  "source_copy_unchanged": true,
+  "new_peak_completion_tests": 19,
+  "peak_test_subset": 152,
+  "verification_notes": [
+   "Only the local controller verifier and its tests changed. No HTTP replay.",
+   "Results for the 60 offline guards use a fixed clock for 7 historical tests."
+  ],
+  "source_hashes": {
+   "scenarios/growth_run.py": "e9cd7f6fba2192cf5b4a4397cce13d3c193300a97ca91d15177bce7e42da4b54",
+   "tests/test_peak_completion.py": "9c5ab8faf23dc15813d66c39f868ebcc4a56cf3fcfca7013bbd4ced45a417aeb"
+  },
+  "isolated_candidate_smoke": {
+   "case": "smoke",
+   "users": 100,
+   "rate": 10,
+   "minutes": 1,
+   "verified": true,
+   "version": "p4-10cf68007c35b191",
+   "ledger_match": true,
+   "inventory_mismatches": 0,
+   "committed": 240,
+   "work_rows_unchanged": true,
+   "sample_successes": {
+    "warmup": 600,
+    "measurement": 600
+   }
+  }
+ },
+ "license_review": {
+  "requirements": 23,
+  "documented": 23,
+  "windows_versions_verified": 22,
+  "linux_versions_verified": 22,
+  "platform_specific": {
+   "gunicorn": "Linux container",
+   "colorama": "Windows"
+  },
+  "versions_and_declared_licenses": {
+   "flask": [
+    "3.1.3",
+    "BSD-3-Clause"
+   ],
+   "gunicorn": [
+    "23.0.0",
+    "MIT"
+   ],
+   "packaging": [
+    "26.4",
+    "Apache-2.0 또는 BSD-2-Clause"
+   ],
+   "pymysql": [
+    "1.2.4",
+    "MIT"
+   ],
+   "redis": [
+    "6.4.0",
+    "MIT"
+   ],
+   "blinker": [
+    "1.9.0",
+    "MIT"
+   ],
+   "click": [
+    "8.5.1",
+    "BSD-3-Clause"
+   ],
+   "itsdangerous": [
+    "2.2.0",
+    "BSD-3-Clause"
+   ],
+   "jinja2": [
+    "3.1.6",
+    "BSD-3-Clause"
+   ],
+   "markupsafe": [
+    "3.0.4",
+    "BSD-3-Clause"
+   ],
+   "werkzeug": [
+    "3.1.9",
+    "BSD-3-Clause"
+   ],
+   "mypy": [
+    "1.20.2",
+    "MIT"
+   ],
+   "pytest": [
+    "9.0.3",
+    "MIT"
+   ],
+   "ruff": [
+    "0.15.1",
+    "MIT"
+   ],
+   "types-pymysql": [
+    "1.2.4.20261116",
+    "Apache-2.0"
+   ],
+   "colorama": [
+    "0.4.6",
+    "BSD-3-Clause"
+   ],
+   "iniconfig": [
+    "2.3.1",
+    "MIT"
+   ],
+   "librt": [
+    "0.17.0",
+    "MIT"
+   ],
+   "mypy-extensions": [
+    "1.2.0",
+    "MIT"
+   ],
+   "pathspec": [
+    "1.1.1",
+    "MPL-2.0"
+   ],
+   "pluggy": [
+    "1.7.0",
+    "MIT"
+   ],
+   "pygments": [
+    "2.21.0",
+    "BSD-2-Clause"
+   ],
+   "typing-extensions": [
+    "4.16.0",
+    "PSF-2.0"
+   ]
+  }
+ },
+ "gitleaks_history": {
+  "commits": 5,
+  "findings": 1,
+  "rule": "generic-api-key",
+  "file": "tests/test_contention.py",
+  "line": 82,
+  "classification": "pytest parameter IDs",
+  "exit": 1
+ }
+}

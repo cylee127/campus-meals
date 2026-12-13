@@ -1,0 +1,11 @@
+SELECT (SELECT COUNT(*) FROM users) AS users,
+       (SELECT COUNT(*) FROM sessions) AS sessions,
+       (SELECT COUNT(*) FROM restaurants) AS restaurants,
+       (SELECT COUNT(*) FROM menus) AS menus,
+       (SELECT COUNT(*) FROM daily_inventory) AS stock_rows,
+       (SELECT COUNT(*) FROM orders) AS orders,
+       (SELECT COUNT(*) FROM idempotency_requests) AS request_keys,
+       (SELECT COUNT(*) FROM order_events) AS events,
+       (SELECT COUNT(*) FROM orders WHERE status='PICKED_UP') AS picked_up,
+       (SELECT SUM(supply) FROM daily_inventory) AS total_supply,
+       (SELECT SUM(remaining) FROM daily_inventory) AS total_remaining;

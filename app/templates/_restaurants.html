@@ -1,0 +1,6 @@
+<nav class="places" aria-label="식당 선택">
+  {% for rid, name in places.items() %}
+    <a href="{{ url_for(request.endpoint, restaurant=rid) }}"
+       {% if selected == rid %}aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+</nav>

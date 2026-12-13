@@ -1,0 +1,91 @@
+{
+  "checked": "2026-12-13T02:34:48.862828+09:00",
+  "corners": [
+    {
+      "corner": "51장국밥",
+      "menu": "고기만국밥",
+      "supply": 30,
+      "observed_remaining": [
+        30,
+        28,
+        30,
+        29,
+        29
+      ],
+      "cancelled_order": 1,
+      "collected_order": 2
+    },
+    {
+      "corner": "경성카츠",
+      "menu": "고구마치즈돈카츠",
+      "supply": 30,
+      "observed_remaining": [
+        30,
+        28,
+        30,
+        29,
+        29
+      ],
+      "cancelled_order": 3,
+      "collected_order": 4
+    },
+    {
+      "corner": "포포 420",
+      "menu": "고수",
+      "supply": 30,
+      "observed_remaining": [
+        30,
+        28,
+        30,
+        29,
+        29
+      ],
+      "cancelled_order": 5,
+      "collected_order": 6
+    },
+    {
+      "corner": "광뚝",
+      "menu": "간장 불고기",
+      "supply": 30,
+      "observed_remaining": [
+        30,
+        28,
+        30,
+        29,
+        29
+      ],
+      "cancelled_order": 7,
+      "collected_order": 8
+    },
+    {
+      "corner": "비비고고",
+      "menu": "기본카레",
+      "supply": 30,
+      "observed_remaining": [
+        30,
+        28,
+        30,
+        29,
+        29
+      ],
+      "cancelled_order": 9,
+      "collected_order": 10
+    }
+  ],
+  "totals": {
+    "orders": 10,
+    "idempotency_requests": 10,
+    "order_events": 30
+  },
+  "events_in_order": true,
+  "repeated_request_http_200": 10,
+  "new_http_201": 10,
+  "double_cancel_no_extra_credit": 5,
+  "inventory_checked": 66,
+  "inventory_mismatches": 0,
+  "terminal_status_checked_in_both_views": true,
+  "verified_local_only": true,
+  "app_version": "p4-10cf68007c35b191",
+  "cleanup_verified": true,
+  "live_changes": 0
+}

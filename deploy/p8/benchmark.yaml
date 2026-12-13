@@ -1,0 +1,8 @@
+services:
+  web:
+    environment:
+      DB_NAME: campus_meals_bench
+      DB_USER: meals_bench
+      DB_PASSWORD_FILE: /run/secrets/bench-db
+    volumes:
+      - /etc/campus-meals/benchmark/db-password:/run/secrets/bench-db:ro

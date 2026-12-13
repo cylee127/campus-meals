@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "operation": "release",
+  "run_id": "c-release-20261210-r3",
+  "release_status": "committed",
+  "transport_status": "complete",
+  "rpc_calls": 133,
+  "confirmed_calls": 133,
+  "automatic_retries": 0
+}

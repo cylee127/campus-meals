@@ -1,0 +1,81 @@
+# Each ingress uses both applications. Non-idempotent requests are never retried after forwarding.
+worker_processes 1;
+pid /tmp/nginx.pid;
+error_log stderr warn;
+events { worker_connections 1024; }
+http {
+    include /etc/nginx/mime.types;
+    server_tokens off;
+    map "$request_method:$uri" $operation {
+        default other;
+        "GET:/" menu_page;
+        "GET:/api/menus" menu_api;
+        "POST:/api/orders" order_create;
+        "GET:/api/orders" order_history;
+        ~^GET:/api/orders/[0-9]+$ order_detail;
+        ~^POST:/api/orders/[0-9]+/cancel$ order_cancel;
+        "POST:/orders" order_create_html;
+        "GET:/orders" orders_page;
+        ~^POST:/orders/[0-9]+/cancel$ order_cancel_html;
+        ~^(GET|HEAD):/(healthz|readyz)$ health;
+        ~^(GET|HEAD):/static/ assets;
+        ~^[A-Z]+:/(api/)?(staff|manage)(/|$) staff;
+        ~^[A-Z]+:/(api/session|login|logout)$ authentication;
+    }
+    log_format meals escape=json '{"schema":2,"ingress":"@NODE@","app":"$upstream_http_x_app_node","operation":"$operation","method":"$request_method","status":$status,"seconds":$request_time,"cache":"$upstream_http_x_menu_cache"}';
+    access_log syslog:server=unix:/dev/log,nohostname,tag=campus_edge,severity=info meals;
+    upstream meals_apps {
+        zone app_pool 64k;
+        server @EDGE1@:15050 max_fails=2 fail_timeout=5s;
+        server @EDGE2@:15050 max_fails=2 fail_timeout=5s;
+        @EXTRA_SERVER@
+        keepalive 8;
+    }
+    server {
+        listen 127.0.0.1:18081;
+        access_log off;
+        location = /ingress-healthz {
+            default_type application/json;
+            return 200 '{"status":"ok","component":"nginx"}';
+        }
+        location = /readyz { proxy_pass http://meals_apps/readyz; }
+        location / { return 404; }
+    }
+    server {
+        listen 443 ssl default_server;
+        ssl_reject_handshake on;
+    }
+    server {
+        listen 443 ssl;
+        server_name campus-meals.test;
+        ssl_certificate /run/tls/edge.crt;
+        ssl_certificate_key /run/tls/edge.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        add_header X-Meals-Ingress @NODE@ always;
+        location = /ingress-healthz { return 404; }
+        location ^~ /ingress-healthz/ { return 404; }
+        location = /metrics { return 403; }
+        location ^~ /metrics/ { return 403; }
+        location = /static/meals.@ASSET@.css {
+            alias /srv/static/meals.css;
+            expires 30d;
+        }
+        location = /static/meals.css {
+            alias /srv/static/meals.css;
+            expires -1;
+        }
+        location / {
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Forwarded-Host "";
+            proxy_set_header Forwarded "";
+            proxy_connect_timeout 2s;
+            proxy_read_timeout 20s;
+            proxy_next_upstream error timeout http_502 http_503 http_504;
+            proxy_pass http://meals_apps;
+        }
+    }
+}

@@ -1,0 +1,52 @@
+{
+  "suite": "B / Git Bash, separate allowlisted source copy",
+  "shell_scripts": 51,
+  "ruff_checked_and_formatted": 193,
+  "mypy_source_groups": [
+    24,
+    17,
+    14,
+    10,
+    16,
+    3,
+    9,
+    13,
+    4
+  ],
+  "pytest": {
+    "passed": 2655,
+    "skipped_by_default": 4,
+    "mariadb_separately_passed": 4,
+    "redis_separately_passed": 1
+  },
+  "new_service_day_tests_in_suite": 22,
+  "isolated_day_double_insert_rows": [
+    66,
+    66
+  ],
+  "second_insert_failure_rollback": [
+    0,
+    0
+  ],
+  "duplicate_date_rejected": true,
+  "guards_offline": 60,
+  "local_integration_checks": [
+    "local_ab_gate=PASS",
+    "local_abc_gate=PASS",
+    "local_abcd_gate=PASS",
+    "local_abcde_gate=PASS",
+    "local_remote_gate=PASS"
+  ],
+  "terraform": {
+    "static": [
+      "fmt",
+      "validate",
+      "TFLint"
+    ],
+    "mock_passed": 23,
+    "mock_failed": 0,
+    "real_plan": false,
+    "source_nat_tests_passed": 4
+  },
+  "source_copy_unchanged": true
+}

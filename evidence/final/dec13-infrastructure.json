@@ -1,0 +1,131 @@
+{
+  "targets": {
+    "cloudstack_disk.ops_data": "ops-01 20GiB data",
+    "cloudstack_egress_firewall.app03_ntp[0]": "UDP 123",
+    "cloudstack_egress_firewall.loadgen_ntp[0]": "UDP 123",
+    "cloudstack_egress_firewall.project_ntp[0]": "UDP 123",
+    "cloudstack_firewall.project[0]": "3 inbound rules",
+    "cloudstack_instance.node[\"app-03\"]": "app-03",
+    "cloudstack_instance.node[\"db-primary\"]": "db-primary",
+    "cloudstack_instance.node[\"db-replica\"]": "db-replica",
+    "cloudstack_instance.node[\"edge-app-01\"]": "edge-app-01",
+    "cloudstack_instance.node[\"edge-app-02\"]": "edge-app-02",
+    "cloudstack_instance.node[\"loadgen-01\"]": "loadgen-01",
+    "cloudstack_instance.node[\"ops-01\"]": "ops-01",
+    "cloudstack_network.project": "project isolated network",
+    "cloudstack_port_forward.project[0]": "3 forwarding rules"
+  },
+  "resource_demand": {
+    "cpu": 10,
+    "memory": 20480,
+    "volume": 8,
+    "primarystorage": 160,
+    "vm": 7
+  },
+  "expunge": false,
+  "protected_overlap": 0,
+  "resources_excluded": [
+    "networks",
+    "public_ips",
+    "rules",
+    "vms",
+    "volumes"
+  ],
+  "quota": {
+    "cpu": {
+      "used": 20.0,
+      "limit": 24.0,
+      "available": 4.0,
+      "need": 10,
+      "parallel_possible": false,
+      "projected_after_return": 10.0,
+      "after_full_return": true
+    },
+    "memory": {
+      "used": 40960.0,
+      "limit": 49152.0,
+      "available": 8192.0,
+      "need": 20480,
+      "parallel_possible": false,
+      "projected_after_return": 20480.0,
+      "after_full_return": true
+    },
+    "volume": {
+      "used": 15.0,
+      "limit": 24.0,
+      "available": 9.0,
+      "need": 8,
+      "parallel_possible": true,
+      "projected_after_return": 7.0,
+      "after_full_return": true
+    },
+    "primarystorage": {
+      "used": 300.0,
+      "limit": 360.0,
+      "available": 60.0,
+      "need": 160,
+      "parallel_possible": false,
+      "projected_after_return": 140.0,
+      "after_full_return": true
+    },
+    "vm": {
+      "limit": 24.0,
+      "need": 7,
+      "parallel_possible": true,
+      "after_full_return": true
+    }
+  },
+  "catalog_checks": {
+    "small_1v2": true,
+    "medium_2v4": true,
+    "template_ubuntu_2404_ready": true,
+    "physical_capacity_reserved": false
+  },
+  "ordinary": {
+    "summary": {
+      "add": 0,
+      "change": 0,
+      "import": 0,
+      "remove": 0,
+      "operation": "plan"
+    },
+    "drift": 0,
+    "exit": 0,
+    "addresses": [],
+    "state_unchanged": true,
+    "raw_plan_saved": false
+  },
+  "review": {
+    "summary": {
+      "add": 0,
+      "change": 0,
+      "import": 0,
+      "remove": 14,
+      "operation": "plan"
+    },
+    "drift": 0,
+    "exit": 2,
+    "addresses": [
+      "cloudstack_disk.ops_data",
+      "cloudstack_egress_firewall.app03_ntp[0]",
+      "cloudstack_egress_firewall.loadgen_ntp[0]",
+      "cloudstack_egress_firewall.project_ntp[0]",
+      "cloudstack_firewall.project[0]",
+      "cloudstack_instance.node[\"app-03\"]",
+      "cloudstack_instance.node[\"db-primary\"]",
+      "cloudstack_instance.node[\"db-replica\"]",
+      "cloudstack_instance.node[\"edge-app-01\"]",
+      "cloudstack_instance.node[\"edge-app-02\"]",
+      "cloudstack_instance.node[\"loadgen-01\"]",
+      "cloudstack_instance.node[\"ops-01\"]",
+      "cloudstack_network.project",
+      "cloudstack_port_forward.project[0]"
+    ],
+    "state_unchanged": true,
+    "raw_plan_saved": false
+  },
+  "verified": "2026-12-13T04:57:59.715646+00:00",
+  "apply": false,
+  "recreation": false,
+  "real_deletion": false
+}

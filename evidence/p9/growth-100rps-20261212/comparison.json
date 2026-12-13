@@ -1,0 +1,212 @@
+{
+  "control": {
+    "format": 1,
+    "profile": "benchmark",
+    "database": "campus_meals_bench",
+    "image_id": "sha256:4082d0c310fe08a0837b80b76c2c3ab9e59de4ed2a49ffa1c1732e56096ab4a6",
+    "schema_sha256": "83a57f4c81481aa2509e7777bdd19f2fb64ba0ee80346b08614f8b257af3bae2",
+    "baseline": {
+      "format": 1,
+      "profile": "benchmark",
+      "database": "campus_meals_bench",
+      "service_date": "2026-12-12",
+      "snapshot_sha256": "e8c8899ae7c2b7b2de22737e83c2bcf12aa1e91ebefa1a57cbf191915c91cfd9",
+      "ledger_sha256": "331ab1b9eb9b1c7967ec05df1bd78ef694fdb04b3bfb3d806a73a0cf91854bd0",
+      "schema_sha256": "83a57f4c81481aa2509e7777bdd19f2fb64ba0ee80346b08614f8b257af3bae2",
+      "students": 1000,
+      "historical_orders": 100000,
+      "historical_events": 400000,
+      "snapshot_id": "snapshot-20261211T150245Z-S5eEf5"
+    },
+    "selected_corners": [
+      "51\uc7a5\uad6d\ubc25",
+      "\uacbd\uc131\uce74\uce20",
+      "\ud3ec\ud3ec420",
+      "\uad11\ub69d",
+      "\ube44\ube44\uace0\uace0"
+    ],
+    "app_count": 3,
+    "cache": {
+      "enabled": true,
+      "ttl_ms": 2000,
+      "reset": "benchmark-namespace-only"
+    },
+    "replication": {
+      "schemas": [
+        "campus_meals",
+        "campus_meals_bench"
+      ],
+      "binlog_format": "ROW",
+      "required": true
+    },
+    "backup": {
+      "required": true,
+      "interval_seconds": 300,
+      "phase_seconds": 0,
+      "retain_latest": 3,
+      "retain_days": 2
+    },
+    "workload": {
+      "seed": 731,
+      "target_rps": 100,
+      "active_students": 1000,
+      "mix_percent": {
+        "menu": 70,
+        "order": 20,
+        "history": 10
+      },
+      "warmup_seconds": 120,
+      "measurement_seconds": 600
+    },
+    "comparison_boundary": "before-login-and-warmup"
+  },
+  "common_windows": {
+    "apps_2": {
+      "trials": 3,
+      "common_seconds_each": 600,
+      "started": 180000,
+      "successful": 41498,
+      "success_ratio": 0.23054444444444444,
+      "completed": 46543,
+      "incomplete": 133457,
+      "failed": 138502,
+      "started_rps": 100.0,
+      "completed_in_window_rps": 25.851111111111113,
+      "successful_order_tps": 4.596111111111111,
+      "successful_by_operation": {
+        "menu": 29058,
+        "history": 4167,
+        "order": 8273
+      },
+      "pooled_success_p95_ms": {
+        "menu": 1905.56,
+        "history": 2192.93,
+        "order": 2211.83
+      },
+      "failures": {
+        "timeout": {
+          "count": 133457,
+          "p95_ms": 4001.68
+        },
+        "HTTP 502": {
+          "count": 5045,
+          "p95_ms": 2008.7
+        }
+      },
+      "success_per_minute_all_trials": [
+        9000,
+        9000,
+        9000,
+        9111,
+        5256,
+        131,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "apps_3": {
+      "trials": 3,
+      "common_seconds_each": 600,
+      "started": 180000,
+      "successful": 180000,
+      "success_ratio": 1.0,
+      "completed": 180000,
+      "incomplete": 0,
+      "failed": 0,
+      "started_rps": 100.0,
+      "completed_in_window_rps": 99.97888888888889,
+      "successful_order_tps": 20.0,
+      "successful_by_operation": {
+        "menu": 126000,
+        "history": 18000,
+        "order": 36000
+      },
+      "pooled_success_p95_ms": {
+        "menu": 275.2,
+        "history": 764.54,
+        "order": 774.17
+      },
+      "failures": {},
+      "success_per_minute_all_trials": [
+        18000,
+        18000,
+        18000,
+        18000,
+        18000,
+        18000,
+        18000,
+        18000,
+        18000,
+        18000
+      ]
+    },
+    "success_delta_pp": 76.94555555555556
+  },
+  "trial_3_continuous_30min": {
+    "scheduled": 180000,
+    "started": 180000,
+    "successful": 180000,
+    "unsent_in_window": 0,
+    "completed": 180000,
+    "incomplete": 0,
+    "failed": 0,
+    "timeouts": 0,
+    "outcome_counts": {
+      "success": 180000
+    },
+    "authenticated_order_users_per_minute": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "started_rps": 100.0,
+    "completed_in_window_rps": 99.98055555555555,
+    "successful_order_tps": 20.0,
+    "observed_success_ratio": 1.0,
+    "status_counts": {
+      "200": 144000,
+      "201": 36000
+    },
+    "successful_p95_ms": {
+      "menu": 272.69,
+      "order": 762.79,
+      "history": 764.22
+    },
+    "valid_offered_load": true,
+    "latency_error_targets_met": false,
+    "slo_30min": true,
+    "failure_budget": 1800,
+    "budget_left": 1800,
+    "failure_rate_pass": true
+  },
+  "third_trial_overlap_seconds": 600
+}

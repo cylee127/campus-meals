@@ -1,0 +1,209 @@
+{
+ "warmup": {
+  "scheduled": 12000,
+  "started": 12000,
+  "successful": 12000,
+  "unsent_in_window": 0,
+  "completed": 12000,
+  "incomplete": 0,
+  "failed": 0,
+  "timeouts": 0,
+  "outcome_counts": {
+   "success": 12000
+  },
+  "authenticated_order_users_per_minute": [
+   1000,
+   1000
+  ],
+  "started_rps": 100.0,
+  "completed_in_window_rps": 99.96666666666667,
+  "successful_order_tps": 20.0,
+  "observed_success_ratio": 1.0,
+  "status_counts": {
+   "200": 9600,
+   "201": 2400
+  },
+  "successful_p95_ms": {
+   "menu": 141.42,
+   "order": 315.47,
+   "history": 577.8
+  },
+  "valid_offered_load": true,
+  "latency_error_targets_met": true,
+  "slo_30min": null,
+  "seconds": 120,
+  "rps": 100,
+  "csv_gzip_sha256": "b858964e8118f5868c7d2e7ceb776b4e17ef229bdfdf97b781bae6021cbb0574",
+  "file": "cloud13-confirm-100-warm.csv.gz",
+  "observed_utc": "2026-12-13T04:33:00.129626+00:00"
+ },
+ "measurement": {
+  "scheduled": 60000,
+  "started": 60000,
+  "successful": 60000,
+  "unsent_in_window": 0,
+  "completed": 60000,
+  "incomplete": 0,
+  "failed": 0,
+  "timeouts": 0,
+  "outcome_counts": {
+   "success": 60000
+  },
+  "authenticated_order_users_per_minute": [
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000,
+   1000
+  ],
+  "started_rps": 100.0,
+  "completed_in_window_rps": 99.99666666666667,
+  "successful_order_tps": 20.0,
+  "observed_success_ratio": 1.0,
+  "status_counts": {
+   "200": 48000,
+   "201": 12000
+  },
+  "successful_p95_ms": {
+   "menu": 117.82,
+   "order": 326.34,
+   "history": 543.35
+  },
+  "valid_offered_load": true,
+  "latency_error_targets_met": true,
+  "slo_30min": null,
+  "seconds": 600,
+  "rps": 100,
+  "csv_gzip_sha256": "bd522352277bda6c68f210209e5bf5c3213137ad41402bc531fff8f96800f3b8",
+  "file": "cloud13-confirm-100.csv.gz",
+  "observed_utc": "2026-12-13T04:35:00.952398+00:00"
+ },
+ "ledger": {
+  "raw_verified": true,
+  "valid_load": true,
+  "committed": 14400,
+  "acknowledged": 14400,
+  "ledger_match": true,
+  "work_preserved": true,
+  "late_or_unconfirmed": 0,
+  "not_committed": 0
+ },
+ "resources": {
+  "seconds": 600,
+  "node_cpu_pct": {
+   "app-03": 66.33,
+   "db-primary": 15.0258,
+   "db-replica": 3.2317,
+   "edge-app-01": 71.8445,
+   "edge-app-02": 58.0045,
+   "ops-01": 6.372
+  },
+  "memory_pct": {
+   "edge-app-01": 28.7981,
+   "edge-app-02": 28.7992,
+   "app-03": 25.1698,
+   "db-primary": 29.1793,
+   "db-replica": 22.7054,
+   "ops-01": 27.0648
+  },
+  "loadgen": {
+   "phase": "measurement",
+   "measurement_only": true,
+   "samples": 599,
+   "cpu_busy_percent": {
+    "samples": 598,
+    "mean": 19.324,
+    "p95": 32.1244,
+    "max": 90.4523
+   },
+   "memory_used_percent": {
+    "samples": 599,
+    "mean": 16.9298,
+    "p95": 20.3035,
+    "max": 20.4725
+   },
+   "network_deltas": {
+    "ens3": {
+     "rx_bytes": 979190874,
+     "tx_bytes": 96267731,
+     "rx_drops": 0,
+     "tx_drops": 0
+    }
+   },
+   "collector_stop_flag": true,
+   "collector_stop_reason": "Controller intentionally terminates the collector after the trial."
+  },
+  "app_samples": {
+   "edge-app-01": {
+    "count": 8,
+    "span_seconds": 528.74,
+    "max_backlog": 0,
+    "max_connections": 6,
+    "first_1000_seconds": null,
+    "cpu_pct_core": {
+     "/campus-meals-web": 52.68,
+     "/campus-meals-redis": 0.98,
+     "/campus-meals-ingress": 11.95
+    }
+   },
+   "edge-app-02": {
+    "count": 8,
+    "span_seconds": 531.76,
+    "max_backlog": 0,
+    "max_connections": 6,
+    "first_1000_seconds": null,
+    "cpu_pct_core": {
+     "/campus-meals-web": 52.86,
+     "/campus-meals-redis": 1.17,
+     "/campus-meals-ingress": 0.0
+    }
+   },
+   "app-03": {
+    "count": 8,
+    "span_seconds": 529.97,
+    "max_backlog": 0,
+    "max_connections": 5,
+    "first_1000_seconds": null,
+    "cpu_pct_core": {
+     "/campus-meals-web": 63.22,
+     "/campus-meals-redis": 1.28
+    }
+   }
+  },
+  "database": {
+   "observed_seconds": 529.49,
+   "max_lag": 0,
+   "delta": {
+    "Slow_queries": 0,
+    "Questions": 258374,
+    "Connections": 23726,
+    "Innodb_row_lock_waits": 160,
+    "Innodb_row_lock_time": 864,
+    "Aborted_connects": 0,
+    "Innodb_buffer_pool_reads": 0
+   },
+   "max_sampled": {
+    "Threads_connected": 5,
+    "Threads_running": 3,
+    "Innodb_row_lock_current_waits": 0
+   }
+  },
+  "observed_timer_triggers": {
+   "campus-meals-backup.timer": 2,
+   "campus-meals-backup-benchmark.timer": 2
+  },
+  "ingress_mean_rates": {
+   "app-03": 33.672,
+   "edge-app-01": 33.6735,
+   "edge-app-02": 33.6595,
+   "none": 0.0
+  },
+  "menu_hit_pct": 94.5,
+  "alerts": []
+ }
+}

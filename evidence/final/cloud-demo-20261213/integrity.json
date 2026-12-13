@@ -1,0 +1,76 @@
+{
+  "earlier_cleanup_check": {
+    "first_immediate_stop_check": "failed",
+    "delayed_check": {
+      "ok": true,
+      "profiles": {
+        "work": true,
+        "benchmark": true
+      },
+      "keydir_absent": true,
+      "leftover": 0
+    }
+  },
+  "rechecked_backup": {
+    "ok": true,
+    "details": {
+      "work": {
+        "archive_bytes": 5430,
+        "manifest_verified": true,
+        "encrypted": true,
+        "rows_match": true,
+        "restore_verified": true,
+        "violations": 0
+      },
+      "benchmark": {
+        "archive_bytes": 2671844,
+        "manifest_verified": true,
+        "encrypted": true,
+        "rows_match": true,
+        "restore_verified": true,
+        "violations": 0
+      }
+    },
+    "network": "none",
+    "production_mounts": 0,
+    "archive_export": false,
+    "isolated_instance_removed": true,
+    "ephemeral_key_removed": true,
+    "elapsed_s": 16.1,
+    "finished": "2026-12-12T23:41:36.783430+00:00"
+  },
+  "work_and_benchmark_inserted_utc": "2026-12-13T00:03:10.063280+00:00",
+  "counts_after_day_insert": {
+    "work": {
+      "daily_inventory": 133,
+      "idempotency_requests": 11,
+      "menus": 66,
+      "order_events": 30,
+      "orders": 11,
+      "restaurants": 5,
+      "sessions": 0,
+      "users": 2
+    },
+    "benchmark": {
+      "daily_inventory": 335,
+      "idempotency_requests": 100000,
+      "menus": 66,
+      "order_events": 400000,
+      "orders": 100000,
+      "restaurants": 5,
+      "sessions": 0,
+      "users": 1002
+    }
+  },
+  "replica_and_source_ledger_match_all_three_phases": true,
+  "prior_row_hashes_unchanged": {
+    "work": 8,
+    "benchmark": 8
+  },
+  "benchmark_unchanged_during_orders": true,
+  "new_orders_verified_on_both_hosts": 10,
+  "stock_mismatch_after": {
+    "work": 0,
+    "benchmark": 0
+  }
+}

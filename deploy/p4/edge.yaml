@@ -1,0 +1,43 @@
+name: campus-meals-edge
+services:
+  redis:
+    image: redis:7.4.7-alpine
+    container_name: campus-meals-redis
+    network_mode: host
+    restart: unless-stopped
+    # Cache only. No persistence or external Redis listener.
+    command: ["redis-server", "--bind", "127.0.0.1", "--save", "", "--appendonly", "no", "--maxmemory", "96mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+  web:
+    image: campus-meals-app:${APP_VERSION:?}
+    pull_policy: never
+    container_name: campus-meals-web
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      DB_HOST: ${PRIMARY_IP:?}
+      DB_NAME: campus_meals
+      DB_USER: meals_runtime
+      DB_PASSWORD_FILE: /run/secrets/runtime-db
+      REDIS_URL: redis://127.0.0.1:6379/0
+      APP_VERSION: ${APP_VERSION:?}
+      APP_NODE: ${APP_NODE:?}
+      TRUST_EDGE_PROXY: "1"
+      SESSION_COOKIE_SECURE: "1"
+    volumes:
+      - /etc/campus-meals/p4/runtime-db:/run/secrets/runtime-db:ro
+    command: ["gunicorn", "--bind", "${NODE_IP:?}:15050", "--workers", "2", "--threads", "4", "app:create_app()"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://${NODE_IP:?}:15050/readyz', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 15

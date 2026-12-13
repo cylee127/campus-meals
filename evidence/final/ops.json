@@ -1,0 +1,1720 @@
+{
+  "workload_started": false,
+  "reads": [
+    {
+      "start_utc": "2026-12-12T14:27:27.903009+00:00",
+      "end_utc": "2026-12-12T14:27:50.107774+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 148.239,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 147.422,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "all_vms_running": true
+    },
+    {
+      "start_utc": "2026-12-12T15:02:06.050375+00:00",
+      "end_utc": "2026-12-12T15:02:29.789895+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 126.264,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 125.161,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "inventory_2026_12_13": {
+        "work": 0,
+        "benchmark": 0
+      },
+      "trial_ready": false,
+      "all_vms_running": true
+    },
+    {
+      "start_utc": "2026-12-12T17:39:19.640989+00:00",
+      "end_utc": "2026-12-12T17:39:44.838242+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 260.58,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 259.721,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "inventory_2026_12_13": {
+        "work": 0,
+        "benchmark": 0
+      },
+      "trial_ready": false,
+      "all_vms_running": true
+    },
+    {
+      "start_utc": "2026-12-12T18:13:13.169675+00:00",
+      "end_utc": "2026-12-12T18:13:36.779234+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 193.849,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 193.262,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "inventory_2026_12_13": {
+        "work": 0,
+        "benchmark": 0
+      },
+      "trial_ready": false,
+      "all_vms_running": true
+    },
+    {
+      "start_utc": "2026-12-12T19:43:31.449808+00:00",
+      "end_utc": "2026-12-12T19:43:56.130986+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 211.934,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 211.092,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "inventory_2026_12_13": {
+        "work": 0,
+        "benchmark": 0
+      },
+      "trial_ready": false,
+      "all_vms_running": true
+    },
+    {
+      "start_utc": "2026-12-12T20:14:10.149755+00:00",
+      "end_utc": "2026-12-12T20:14:35.206384+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 250.683,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 249.87,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "inventory_2026_12_13": {
+        "work": 0,
+        "benchmark": 0
+      },
+      "trial_ready": false,
+      "all_vms_running": true
+    },
+    {
+      "start_utc": "2026-12-12T21:36:50.372674+00:00",
+      "end_utc": "2026-12-12T21:37:15.691067+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 110.848,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 110.033,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "inventory_2026_12_13": {
+        "work": 0,
+        "benchmark": 0
+      },
+      "trial_ready": false,
+      "all_vms_running": true
+    },
+    {
+      "start_utc": "2026-12-12T22:25:02.033148+00:00",
+      "end_utc": "2026-12-12T22:25:24.137333+00:00",
+      "scope": "API list operations plus read-only queries on project nodes",
+      "all_resources": {
+        "networks": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 15,
+          "after": 15,
+          "unchanged": 15,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 8,
+          "after": 8,
+          "unchanged": 8,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "egress": {
+          "before": 3,
+          "after": 3,
+          "unchanged": 3,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "protected_only": {
+        "networks": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "public_ips": {
+          "before": 1,
+          "after": 1,
+          "unchanged": 1,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "rules": {
+          "before": 2,
+          "after": 2,
+          "unchanged": 2,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        },
+        "vms": {
+          "changed": 0,
+          "missing": 0,
+          "new": 0,
+          "inventory_preserved": true
+        },
+        "volumes": {
+          "before": 7,
+          "after": 7,
+          "unchanged": 7,
+          "changed": 0,
+          "missing": 0,
+          "new": 0
+        }
+      },
+      "resource_mutations": 0,
+      "apps": {
+        "edge-app-01": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "edge-app-02": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        },
+        "app-03": {
+          "work": true,
+          "same_images": true,
+          "local_web_ready": true,
+          "compose_matches": true,
+          "redis_ok": true,
+          "measurement_disabled": true,
+          "temporary_grants_absent": true
+        }
+      },
+      "two_ingresses_three_backends": true,
+      "temporary_vip_inactive": true,
+      "service_nodes_verified": 6,
+      "recovery_files_verified": 439,
+      "generator": {
+        "identity_verified": true,
+        "temporary_authentication_absent": true,
+        "generator_process_absent": true,
+        "no_active_trial_units": true,
+        "ntp_synchronized": true,
+        "boot_preserved": true
+      },
+      "dbs_match_replica": {
+        "work": {
+          "counts": {
+            "daily_inventory": 67,
+            "idempotency_requests": 11,
+            "menus": 66,
+            "order_events": 30,
+            "orders": 11,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 2
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        },
+        "benchmark": {
+          "counts": {
+            "daily_inventory": 269,
+            "idempotency_requests": 100000,
+            "menus": 66,
+            "order_events": 400000,
+            "orders": 100000,
+            "restaurants": 5,
+            "sessions": 0,
+            "users": 1002
+          },
+          "expected": true,
+          "ledger_match": true,
+          "inventory_mismatches": 0
+        }
+      },
+      "replica": {
+        "io": true,
+        "apply": true,
+        "lag": "0",
+        "source": true,
+        "filters": true,
+        "no_errors": true,
+        "caught_up": true,
+        "read_only": true
+      },
+      "backups": {
+        "work": {
+          "age_s": 2.502,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        },
+        "benchmark": {
+          "age_s": 1.629,
+          "ok": true,
+          "retained": 4,
+          "timer_active": true,
+          "success": true,
+          "profile": true
+        }
+      },
+      "monitor": {
+        "up": 6,
+        "rules": {
+          "healthy": 25,
+          "alerts_active_or_pending": 0,
+          "ingress_coverage": 1,
+          "ingress_collectors": 2
+        },
+        "grafana_queries": 14,
+        "unchanged": true
+      },
+      "historical_benchmark_rows": {
+        "2026-12-12": 66
+      },
+      "inventory_2026_12_13": {
+        "work": 0,
+        "benchmark": 0
+      },
+      "trial_ready": false,
+      "all_vms_running": true
+    }
+  ]
+}

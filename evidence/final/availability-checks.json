@@ -1,0 +1,965 @@
+{
+  "deployment": "isolated local Docker",
+  "production_mutations": 0,
+  "sources": {
+    "client": "4b84d29889d63d81ab2cd4f283eef7449e4bd3bb2ae29f81b46fcf4304f128f2",
+    "driver": "de01c80e9d6c57f46cafc94a61726c2093b265a3268796d18a5bde76db975fe6",
+    "ops_input": "373c5f699592c149906cdbbcdd921aa8f2348975f40807b84d7fb183ae19cbf5"
+  },
+  "plans": {
+    "create": {
+      "action": "create",
+      "changes": 0,
+      "drift": 0,
+      "identities": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "replacements": 0,
+      "sha256": "1910065a07e64b474c3f7339cba248eb6585062f460cc48a615e8a6ae13cac81",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T08:48:29.459639+00:00"
+    },
+    "no-op": {
+      "action": "no-op",
+      "changes": 0,
+      "drift": 0,
+      "identities": "5377e8a9a8f8a4842cde35fa280c765dfdec5b16b073a5684cb2c1909430d103",
+      "replacements": 0,
+      "sha256": "8426fa8c1ee778f0c4e5ed1f14178cb5e8d4d908ad6f29d6f0ab32e8c582a70f",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T08:49:00.332395+00:00"
+    },
+    "delete": {
+      "action": "delete",
+      "changes": 0,
+      "drift": 0,
+      "identities": "5377e8a9a8f8a4842cde35fa280c765dfdec5b16b073a5684cb2c1909430d103",
+      "replacements": 0,
+      "sha256": "999c59158eaf93bc1d0b6c189e33fa92b24ab5bbc607d65505b43380cdb0c3e2",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T08:53:24.422263+00:00"
+    }
+  },
+  "creation_s": 4.108,
+  "initial": {
+    "campus_meals": {
+      "events": 6,
+      "orders": 2,
+      "requests": 2,
+      "sessions": 2,
+      "sha256": "4e10eb106e7b0d9b0a563d0c0c2a5b5e8e4ad5e51b918f5e1ec4ec1db0b1d329",
+      "tables": 8,
+      "used": 1
+    },
+    "campus_meals_bench": {
+      "events": 0,
+      "orders": 0,
+      "requests": 0,
+      "sessions": 0,
+      "sha256": "f7a9cbfc16aa682f31d4714fca04112a9eada69593f849c3ce2bb56c498e0611",
+      "tables": 8,
+      "used": 0
+    }
+  },
+  "cases": [
+    {
+      "before_probe_ns": 373896700,
+      "complete_utc": "2026-12-13T08:50:30.281666+00:00",
+      "down_ns": 373859800,
+      "health": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "http": {
+        "apps": [
+          "app1",
+          "app2"
+        ],
+        "ended_ns": [
+          52860839,
+          86073833,
+          88508180,
+          155037839,
+          216726033,
+          274862387,
+          342156065,
+          405383941,
+          470413581,
+          537392127
+        ],
+        "first_failed_connections": 1,
+        "observed_unix_ns": [
+          1797151825063290839,
+          1797151825096503781,
+          1797151825098937732,
+          1797151825165467270,
+          1797151825227155634,
+          1797151825285291863,
+          1797151825352585512,
+          1797151825415813701,
+          1797151825480843419,
+          1797151825547822473
+        ],
+        "order": 3,
+        "path": "edge2",
+        "result": [
+          201,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "sessions": true,
+        "staff_read": true,
+        "total_failed_connections": 10
+      },
+      "index": 2,
+      "ledger": {
+        "campus_meals": {
+          "events": 7,
+          "orders": 3,
+          "requests": 3,
+          "sessions": 2,
+          "sha256": "143669e008b50b9419297cbb25d21eaa43b08f4ad4e2f20b4dcbf9c004cea321",
+          "tables": 8,
+          "used": 2
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "f7a9cbfc16aa682f31d4714fca04112a9eada69593f849c3ce2bb56c498e0611",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "observed_utc": "2026-12-13T08:50:25.633718+00:00",
+      "preflight": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "probe_utc": "2026-12-13T08:50:24.250847+00:00",
+      "restarted_utc": "2026-12-13T08:50:26.009661+00:00",
+      "start_utc": "2026-12-13T08:50:23.876947+00:00",
+      "stop": [
+        "edge1"
+      ],
+      "through_ten_ns": 1756734500
+    },
+    {
+      "before_probe_ns": 452810500,
+      "complete_utc": "2026-12-13T08:50:41.554550+00:00",
+      "down_ns": 452770100,
+      "health": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "http": {
+        "apps": [
+          "app1",
+          "app2"
+        ],
+        "ended_ns": [
+          51905730,
+          88115586,
+          92088243,
+          158633896,
+          224938223,
+          284501521,
+          348406116,
+          420479843,
+          483324998,
+          545982477
+        ],
+        "first_failed_connections": 1,
+        "observed_unix_ns": [
+          1797151836685273982,
+          1797151836721484546,
+          1797151836725456172,
+          1797151836792001687,
+          1797151836858306098,
+          1797151836917870484,
+          1797151836981774176,
+          1797151837053847770,
+          1797151837116692852,
+          1797151837179350283
+        ],
+        "order": 4,
+        "path": "edge2",
+        "result": [
+          201,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "sessions": true,
+        "staff_read": true,
+        "total_failed_connections": 10
+      },
+      "index": 3,
+      "ledger": {
+        "campus_meals": {
+          "events": 8,
+          "orders": 4,
+          "requests": 4,
+          "sessions": 2,
+          "sha256": "d6d0ad9a15f1956fde2536baccaedb48d48f3dbf749564db4b90314eae9e10df",
+          "tables": 8,
+          "used": 3
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "f7a9cbfc16aa682f31d4714fca04112a9eada69593f849c3ce2bb56c498e0611",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "observed_utc": "2026-12-13T08:50:37.244548+00:00",
+      "preflight": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "probe_utc": "2026-12-13T08:50:35.761544+00:00",
+      "restarted_utc": "2026-12-13T08:50:37.623202+00:00",
+      "start_utc": "2026-12-13T08:50:35.308733+00:00",
+      "stop": [
+        "edge1"
+      ],
+      "through_ten_ns": 1935783600
+    },
+    {
+      "before_probe_ns": 414509400,
+      "complete_utc": "2026-12-13T08:50:51.705243+00:00",
+      "down_ns": 414470300,
+      "health": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "http": {
+        "apps": [
+          "app1",
+          "app2"
+        ],
+        "ended_ns": [
+          51128493,
+          88430546,
+          90862725,
+          147254057,
+          205193600,
+          263603435,
+          321124060,
+          376546811,
+          443367792,
+          503200789
+        ],
+        "first_failed_connections": 1,
+        "observed_unix_ns": [
+          1797151847432583266,
+          1797151847469885060,
+          1797151847472316766,
+          1797151847528708285,
+          1797151847586647954,
+          1797151847645057534,
+          1797151847702578011,
+          1797151847758001143,
+          1797151847824822169,
+          1797151847884654924
+        ],
+        "order": 5,
+        "path": "edge2",
+        "result": [
+          201,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "sessions": true,
+        "staff_read": true,
+        "total_failed_connections": 10
+      },
+      "index": 4,
+      "ledger": {
+        "campus_meals": {
+          "events": 9,
+          "orders": 5,
+          "requests": 5,
+          "sessions": 2,
+          "sha256": "a50624adb88aa5b9200d40e0254d66bc152a1058898b3e827f2b5b1af786c883",
+          "tables": 8,
+          "used": 4
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "f7a9cbfc16aa682f31d4714fca04112a9eada69593f849c3ce2bb56c498e0611",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "observed_utc": "2026-12-13T08:50:47.921850+00:00",
+      "preflight": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "probe_utc": "2026-12-13T08:50:46.650430+00:00",
+      "restarted_utc": "2026-12-13T08:50:48.239469+00:00",
+      "start_utc": "2026-12-13T08:50:46.235893+00:00",
+      "stop": [
+        "edge1"
+      ],
+      "through_ten_ns": 1685897500
+    },
+    {
+      "before_probe_ns": 1104389400,
+      "complete_utc": "2026-12-13T08:51:04.028710+00:00",
+      "down_ns": 1104371700,
+      "health": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "http": {
+        "apps": [
+          "app2"
+        ],
+        "ended_ns": [
+          54543128,
+          2089405835,
+          2119781267,
+          2170117588,
+          2219649214,
+          2268291138,
+          2319199415,
+          2370515554,
+          2421701565,
+          2477072060
+        ],
+        "first_failed_connections": 1,
+        "observed_unix_ns": [
+          1797151857657173889,
+          1797151859690237172,
+          1797151859720612519,
+          1797151859770948819,
+          1797151859820480362,
+          1797151859869122157,
+          1797151859920030366,
+          1797151859971346790,
+          1797151860022533059,
+          1797151860077903227
+        ],
+        "order": 6,
+        "path": "edge2",
+        "result": [
+          201,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "sessions": true,
+        "staff_read": true,
+        "total_failed_connections": 10
+      },
+      "index": 5,
+      "ledger": {
+        "campus_meals": {
+          "events": 10,
+          "orders": 6,
+          "requests": 6,
+          "sessions": 2,
+          "sha256": "f637db7b82e72233e7e50181c5a9662602879630a253b88ce818be04d7f97e48",
+          "tables": 8,
+          "used": 5
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "f7a9cbfc16aa682f31d4714fca04112a9eada69593f849c3ce2bb56c498e0611",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "observed_utc": "2026-12-13T08:51:00.116168+00:00",
+      "preflight": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "probe_utc": "2026-12-13T08:50:56.947310+00:00",
+      "restarted_utc": "2026-12-13T08:51:00.700174+00:00",
+      "start_utc": "2026-12-13T08:50:55.842913+00:00",
+      "stop": [
+        "edge1",
+        "app1"
+      ],
+      "through_ten_ns": 4273230000
+    },
+    {
+      "before_probe_ns": 2739872600,
+      "closed": {
+        "accepted": false,
+        "failed_connections": 2,
+        "failed_ns": 3806040,
+        "ledger_unchanged": true
+      },
+      "complete_utc": "2026-12-13T08:51:15.641236+00:00",
+      "down_ns": 745474800,
+      "health": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "http": {
+        "apps": [
+          "app1",
+          "app2"
+        ],
+        "ended_ns": [
+          51680118,
+          87659572,
+          117421508,
+          170533239,
+          224003804,
+          289611239,
+          341646823,
+          405520859,
+          471334076,
+          532820469
+        ],
+        "first_failed_connections": 0,
+        "observed_unix_ns": [
+          1797151871464142949,
+          1797151871500122716,
+          1797151871529884317,
+          1797151871582995901,
+          1797151871636467303,
+          1797151871702073939,
+          1797151871754109492,
+          1797151871817983681,
+          1797151871883796943,
+          1797151871945283234
+        ],
+        "order": 7,
+        "path": "edge1",
+        "result": [
+          201,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "sessions": true,
+        "staff_read": true,
+        "total_failed_connections": 0
+      },
+      "index": 6,
+      "ledger": {
+        "campus_meals": {
+          "events": 11,
+          "orders": 7,
+          "requests": 7,
+          "sessions": 2,
+          "sha256": "a17bbcd9bd728c60619c2fd754cc3ae478d943aaffbe6dd8c0209bda758f7507",
+          "tables": 8,
+          "used": 6
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "f7a9cbfc16aa682f31d4714fca04112a9eada69593f849c3ce2bb56c498e0611",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "observed_utc": "2026-12-13T08:51:11.985338+00:00",
+      "preflight": {
+        "both_apps": true,
+        "both_edges": true,
+        "sessions": true
+      },
+      "probe_utc": "2026-12-13T08:51:10.680719+00:00",
+      "restart_first_utc": "2026-12-13T08:51:10.296125+00:00",
+      "restarted_utc": "2026-12-13T08:51:12.434902+00:00",
+      "start_utc": "2026-12-13T08:51:07.940845+00:00",
+      "stop": [
+        "edge1",
+        "edge2"
+      ],
+      "through_ten_ns": 4044467900
+    }
+  ],
+  "interrupted": {
+    "failed_refresh": "a0435928030cd1c745861f3d71ebfa69fbf831232278a861369d9f16714d988c",
+    "permutation": [
+      "app1",
+      "edge1"
+    ],
+    "utc": "2026-12-13T08:52:57.824206+00:00"
+  },
+  "restore": {
+    "exact_ips": true,
+    "health": {
+      "both_apps": true,
+      "both_edges": true,
+      "sessions": true
+    },
+    "ledger_verified": true,
+    "utc": "2026-12-13T08:53:04.259929+00:00"
+  },
+  "gates": {
+    "allowed": 1,
+    "real_promotion": false,
+    "table": [
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": true,
+        "inputs": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "allowed": false,
+        "inputs": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "archive": {
+    "backup_s": 1.025,
+    "bytes": 21661,
+    "checked_plaintext": true,
+    "ledger": {
+      "campus_meals": {
+        "events": 11,
+        "orders": 7,
+        "requests": 7,
+        "sessions": 2,
+        "sha256": "a17bbcd9bd728c60619c2fd754cc3ae478d943aaffbe6dd8c0209bda758f7507",
+        "tables": 8,
+        "used": 6
+      },
+      "campus_meals_bench": {
+        "events": 0,
+        "orders": 0,
+        "requests": 0,
+        "sessions": 0,
+        "sha256": "f7a9cbfc16aa682f31d4714fca04112a9eada69593f849c3ce2bb56c498e0611",
+        "tables": 8,
+        "used": 0
+      }
+    },
+    "sha256": "0eccce9926361194ad49c723aa8c28478963c026b563618a313f12e4d1fa60dd",
+    "tamper_blocked": true,
+    "unchanged": true,
+    "utc": "2026-12-13T08:53:17.201895+00:00"
+  },
+  "interface_macs_refreshed": 3,
+  "post_recovery_no_change_plan": "a997791615b884f9c561cd833ed9a886cc0735366d70397d79b9bc7899d093ed",
+  "retirement": {
+    "executed": true,
+    "approved_after_plan": true,
+    "managed_after": 0,
+    "prior_resources_equal": true,
+    "started_utc": "2026-12-13T09:47:23.915552+00:00",
+    "utc": "2026-12-13T09:47:48.217112+00:00",
+    "plan": "999c59158eaf93bc1d0b6c189e33fa92b24ab5bbc607d65505b43380cdb0c3e2",
+    "apply_s": 22.785
+  },
+  "ops": {
+    "rounds": 254,
+    "ready_gets": 508,
+    "through_ssh": 11,
+    "through_checks": 17
+  }
+}

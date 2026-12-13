@@ -1,0 +1,24 @@
+name: Infrastructure checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  terraform:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.5
+          terraform_wrapper: false
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.59.1
+      - run: terraform fmt -check -recursive
+      - run: terraform init -input=false -no-color
+      - run: terraform validate -no-color
+      - run: tflint --no-color
+      - run: terraform test -no-color

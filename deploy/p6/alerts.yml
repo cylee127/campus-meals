@@ -1,0 +1,160 @@
+groups:
+  - name: campus
+    rules:
+      - alert: CampusNodeMissing
+        expr: up{job="campus"} == 0
+        for: 1m
+        labels: {severity: page}
+        annotations:
+          summary: "Exporter unavailable on {{ $labels.node }}"
+      - alert: CampusMemoryLow
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+        for: 3m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Less than 10% memory available on {{ $labels.node }}"
+      - alert: CampusDataDiskLow
+        expr: (node_filesystem_avail_bytes{node="ops-01",mountpoint="/"} / node_filesystem_size_bytes{node="ops-01",mountpoint="/"} < 0.15) or (node_filesystem_avail_bytes{node="ops-01",mountpoint="/"} < 4294967296)
+        for: 3m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Ops root storage has less than 4 GiB or 15% available space"
+      - alert: CampusBackupStale
+        expr: (time() - campus_meals_backup_snapshot_started_seconds{node="ops-01"} > 900) and on(node) node_filesystem_size_bytes{node="ops-01",mountpoint="/"}
+        labels: {severity: page}
+        annotations:
+          summary: "Latest completed backup snapshot is older than 15 minutes"
+      - alert: CampusBackupMissing
+        expr: node_filesystem_size_bytes{node="ops-01",mountpoint="/"} unless on(node) campus_meals_backup_snapshot_started_seconds{node="ops-01"}
+        for: 10m
+        labels: {severity: page}
+        annotations:
+          summary: "Ops root storage has no completed backup metric"
+  # W13 principles applied to the project: these are 5-minute HTTP symptom
+  # alerts, not the course's 14.4x burn-rate example or the 30-minute business SLO.
+  - name: campus-service-sli
+    rules:
+      - record: campus:ingress_discarded_events:increase5m
+        expr: |
+          sum by(job,instance,node) (increase(campus_ingress_collector_events_total{job="campus",node=~"edge-app-0[12]",result=~"invalid|legacy"}[5m]))
+      - record: campus:ingress_log_quality_ok
+        expr: |
+          (campus:ingress_discarded_events:increase5m == bool 0)
+          and on(job,instance,node)
+          (count by(job,instance,node) (campus_ingress_collector_events_total{job="campus",node=~"edge-app-0[12]",result=~"accepted|invalid|legacy"}) == 3)
+      - record: campus:ingress_collection_coverage:ratio
+        expr: |
+          (count(count by(node) (
+            ((time() - campus_ingress_collector_last_success_timestamp_seconds{job="campus",node=~"edge-app-0[12]"}) >= 0)
+            and
+            ((time() - campus_ingress_collector_last_success_timestamp_seconds{job="campus",node=~"edge-app-0[12]"}) <= 30)
+            and on(job,instance) (up{job="campus",node=~"edge-app-0[12]"} == 1)
+            and on(job,instance) (campus:ingress_log_quality_ok == 1)
+          )) or vector(0)) / 2
+      - record: campus:ingress_collection_complete
+        expr: |
+          ((count(count by(node) (up{job="campus",node=~"edge-app-0[12]"} == 1)) or vector(0)) == bool 2)
+          *
+          ((count(count by(node) (
+            ((time() - campus_ingress_collector_last_success_timestamp_seconds{job="campus",node=~"edge-app-0[12]"}) >= 0)
+            and
+            ((time() - campus_ingress_collector_last_success_timestamp_seconds{job="campus",node=~"edge-app-0[12]"}) <= 30)
+            and on(job,instance) (up{job="campus",node=~"edge-app-0[12]"} == 1)
+            and on(job,instance) (campus:ingress_log_quality_ok == 1)
+          )) or vector(0)) == bool 2)
+      - record: campus:operation_requests:rate5m
+        expr: |
+          sum by(operation) (rate(campus_ingress_requests_total{job="campus",operation=~"menu_api|order_create|order_history|order_detail|order_cancel"}[5m]))
+      - record: campus:operation_requests:increase5m
+        expr: |
+          sum by(operation) (increase(campus_ingress_requests_total{job="campus",operation=~"menu_api|order_create|order_history|order_detail|order_cancel"}[5m]))
+      - record: campus:business_requests:rate5m
+        expr: sum(campus:operation_requests:rate5m)
+      - record: campus:business_requests:increase5m
+        expr: sum(campus:operation_requests:increase5m)
+      - record: campus:operation_5xx_ratio:rate5m
+        expr: |
+          (
+            (sum by(operation) (rate(campus_ingress_requests_total{job="campus",operation=~"menu_api|order_create|order_history|order_detail|order_cancel",code_class="5xx"}[5m]))
+             or (0 * campus:operation_requests:rate5m))
+            / campus:operation_requests:rate5m
+          )
+          and on(operation) (campus:operation_requests:increase5m >= 100)
+          and on() (campus:ingress_collection_complete == 1)
+      - record: campus:business_5xx_ratio:rate5m
+        expr: |
+          (
+            (sum(rate(campus_ingress_requests_total{job="campus",operation=~"menu_api|order_create|order_history|order_detail|order_cancel",code_class="5xx"}[5m]))
+             or (0 * campus:business_requests:rate5m))
+            / campus:business_requests:rate5m
+          )
+          and on() (campus:business_requests:increase5m >= 100)
+          and on() (campus:ingress_collection_complete == 1)
+      - record: campus:operation_success_samples:increase5m
+        expr: |
+          sum by(operation) (increase(campus_ingress_duration_seconds_count{job="campus",operation=~"menu_api|order_create",outcome="success"}[5m]))
+      - record: campus:operation_success_latency:p95_5m
+        expr: |
+          histogram_quantile(0.95,
+            sum by(le,operation) (rate(campus_ingress_duration_seconds_bucket{job="campus",operation=~"menu_api|order_create",outcome="success"}[5m]))
+          )
+          and on(operation) (campus:operation_success_samples:increase5m >= 100)
+          and on() (campus:ingress_collection_complete == 1)
+  - name: campus-service-alerts
+    rules:
+      - alert: CampusBusinessHttpErrors
+        expr: (campus:business_5xx_ratio:rate5m > 0.01) and on() (campus:business_requests:increase5m >= 100)
+        for: 1m
+        labels: {severity: page}
+        annotations:
+          summary: "Business API HTTP 5xx ratio exceeds 1%"
+          description: "Five-minute HTTP responses, at least 100 samples, sustained for one minute. Inspect both ingress nodes and application readiness; verify business results separately."
+      - alert: CampusMenuLatency
+        expr: (campus:operation_success_latency:p95_5m{operation="menu_api"} > 0.3) and on(operation) (campus:operation_success_samples:increase5m{operation="menu_api"} >= 100)
+        for: 3m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Menu API successful HTTP p95 exceeds 300ms"
+          description: "Five-minute successful HTTP responses, at least 100 samples, sustained for three minutes. Check cache and database latency; HTTP success is not a business-integrity verdict."
+      - alert: CampusOrderCreateLatency
+        expr: (campus:operation_success_latency:p95_5m{operation="order_create"} > 0.7) and on(operation) (campus:operation_success_samples:increase5m{operation="order_create"} >= 100)
+        for: 3m
+        labels: {severity: ticket}
+        annotations:
+          summary: "New order HTTP 201 p95 exceeds 700ms"
+          description: "Five-minute first-acceptance HTTP 201 responses, at least 100 samples, sustained for three minutes. Inspect writer contention and application latency; replay responses are excluded."
+      - alert: CampusIngressCollectorStale
+        expr: (time() - campus_ingress_collector_last_success_timestamp_seconds{job="campus",node=~"edge-app-0[12]"} > 30) and on(job,instance) (up{job="campus",node=~"edge-app-0[12]"} == 1)
+        for: 1m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Ingress log collection is stale on {{ $labels.node }}"
+          description: "Exporter responds but successful log collection has not advanced for more than 30 seconds. Inspect collector service, journal cursor and textfile output; no traffic alone does not cause this alert."
+      - alert: CampusIngressCollectorMissing
+        expr: (up{job="campus",node=~"edge-app-0[12]"} == 1) unless on(job,instance) campus_ingress_collector_last_success_timestamp_seconds{job="campus",node=~"edge-app-0[12]"}
+        for: 1m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Ingress collector metric is missing on {{ $labels.node }}"
+          description: "Exporter responds without the collector heartbeat. Check schema migration and textfile collector setup before trusting HTTP panels."
+      - alert: CampusIngressTargetMissing
+        expr: absent(up{job="campus",node="edge-app-01"}) or absent(up{job="campus",node="edge-app-02"})
+        for: 1m
+        labels: {severity: page}
+        annotations:
+          summary: "Expected ingress target is missing for {{ $labels.node }}"
+          description: "An expected ingress scrape target has disappeared. Check the configured target inventory; this is different from an existing target reporting up=0."
+      - alert: CampusIngressLogRejected
+        expr: campus:ingress_discarded_events:increase5m > 0
+        for: 1m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Ingress logs were rejected on {{ $labels.node }}"
+          description: "Invalid or legacy events appeared in the last five minutes. Service SLI panels remain no-data until a clean five-minute window; inspect log schema and migration evidence without resetting counters."
+      - alert: CampusIngressLogMetricsMissing
+        expr: (up{job="campus",node=~"edge-app-0[12]"} == 1) unless on(job,instance) (count by(job,instance) (campus_ingress_collector_events_total{job="campus",node=~"edge-app-0[12]",result=~"accepted|invalid|legacy"}) == 3)
+        for: 1m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Ingress event quality counters are missing on {{ $labels.node }}"
+          description: "All three accepted, invalid and legacy counters must exist, including zero values. Check collector schema and textfile parsing before trusting HTTP panels."

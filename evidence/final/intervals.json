@@ -1,0 +1,240 @@
+{
+  "growth-3": {
+    "rps": 100,
+    "seconds": 1800,
+    "all_requests": 180000,
+    "order_tps": 20.0,
+    "menu_p95_ms": 272.69,
+    "order": {
+      "orders": 36000,
+      "p95_ms": 762.79,
+      "p99_ms": 1241.74,
+      "above_700_ms": 2287,
+      "above_pct": 6.35
+    },
+    "five_minute_windows": [
+      {
+        "orders": 6000,
+        "p95_ms": 765.57,
+        "p99_ms": 1193.58,
+        "above_700_ms": 364,
+        "above_pct": 6.07
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 716.16,
+        "p99_ms": 1216.09,
+        "above_700_ms": 322,
+        "above_pct": 5.37
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 768.02,
+        "p99_ms": 1586.8,
+        "above_700_ms": 373,
+        "above_pct": 6.22
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 809.21,
+        "p99_ms": 1357.28,
+        "above_700_ms": 453,
+        "above_pct": 7.55
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 813.45,
+        "p99_ms": 1199.7,
+        "above_700_ms": 495,
+        "above_pct": 8.25
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 681.33,
+        "p99_ms": 1015.75,
+        "above_700_ms": 280,
+        "above_pct": 4.67
+      }
+    ]
+  },
+  "local-peak-10": {
+    "rps": 10,
+    "seconds": 300,
+    "all_requests": 3000,
+    "order_tps": 2.0,
+    "menu_p95_ms": 37.63,
+    "order": {
+      "orders": 600,
+      "p95_ms": 43.7,
+      "p99_ms": 62.25,
+      "above_700_ms": 0,
+      "above_pct": 0.0
+    },
+    "five_minute_windows": [
+      {
+        "orders": 600,
+        "p95_ms": 43.7,
+        "p99_ms": 62.25,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      }
+    ]
+  },
+  "local-peak-25": {
+    "rps": 25,
+    "seconds": 300,
+    "all_requests": 7500,
+    "order_tps": 5.0,
+    "menu_p95_ms": 28.18,
+    "order": {
+      "orders": 1500,
+      "p95_ms": 42.02,
+      "p99_ms": 67.29,
+      "above_700_ms": 0,
+      "above_pct": 0.0
+    },
+    "five_minute_windows": [
+      {
+        "orders": 1500,
+        "p95_ms": 42.02,
+        "p99_ms": 67.29,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      }
+    ]
+  },
+  "local-peak-50": {
+    "rps": 50,
+    "seconds": 300,
+    "all_requests": 15000,
+    "order_tps": 10.0,
+    "menu_p95_ms": 11.64,
+    "order": {
+      "orders": 3000,
+      "p95_ms": 38.48,
+      "p99_ms": 54.54,
+      "above_700_ms": 0,
+      "above_pct": 0.0
+    },
+    "five_minute_windows": [
+      {
+        "orders": 3000,
+        "p95_ms": 38.48,
+        "p99_ms": 54.54,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      }
+    ]
+  },
+  "local-peak-100": {
+    "rps": 100,
+    "seconds": 300,
+    "all_requests": 30000,
+    "order_tps": 20.0,
+    "menu_p95_ms": 7.81,
+    "order": {
+      "orders": 6000,
+      "p95_ms": 53.59,
+      "p99_ms": 79.02,
+      "above_700_ms": 0,
+      "above_pct": 0.0
+    },
+    "five_minute_windows": [
+      {
+        "orders": 6000,
+        "p95_ms": 53.59,
+        "p99_ms": 79.02,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      }
+    ]
+  },
+  "local-confirm-100": {
+    "rps": 100,
+    "seconds": 600,
+    "all_requests": 60000,
+    "order_tps": 20.0,
+    "menu_p95_ms": 7.61,
+    "order": {
+      "orders": 12000,
+      "p95_ms": 51.05,
+      "p99_ms": 76.51,
+      "above_700_ms": 0,
+      "above_pct": 0.0
+    },
+    "five_minute_windows": [
+      {
+        "orders": 6000,
+        "p95_ms": 50.78,
+        "p99_ms": 76.45,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 51.19,
+        "p99_ms": 76.6,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      }
+    ]
+  },
+  "local-after-3": {
+    "rps": 100,
+    "seconds": 1800,
+    "all_requests": 180000,
+    "order_tps": 20.0,
+    "menu_p95_ms": 7.64,
+    "order": {
+      "orders": 36000,
+      "p95_ms": 50.95,
+      "p99_ms": 77.37,
+      "above_700_ms": 0,
+      "above_pct": 0.0
+    },
+    "five_minute_windows": [
+      {
+        "orders": 6000,
+        "p95_ms": 48.67,
+        "p99_ms": 76.16,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 51.52,
+        "p99_ms": 78.56,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 50.47,
+        "p99_ms": 76.94,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 50.17,
+        "p99_ms": 78.14,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 51.17,
+        "p99_ms": 76.42,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      },
+      {
+        "orders": 6000,
+        "p95_ms": 53.25,
+        "p99_ms": 77.5,
+        "above_700_ms": 0,
+        "above_pct": 0.0
+      }
+    ]
+  }
+}

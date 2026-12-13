@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: campus-meals
+    folder: Campus Meals
+    type: file
+    options:
+      path: /etc/grafana/campus-dashboards

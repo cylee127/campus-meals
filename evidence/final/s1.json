@@ -1,0 +1,68 @@
+{
+  "app": {
+    "total": 150,
+    "success": 150,
+    "accepted_trial": false
+  },
+  "app-retry": {
+    "total": 150,
+    "success": 150,
+    "accepted_trial": true,
+    "injected_utc": "2026-12-11T10:02:24.409012+00:00",
+    "first_of_ten_s": 0.15709543228149414,
+    "tenth_confirmed_s": 9.192029476165771,
+    "goal_met": true,
+    "committed_orders": 150,
+    "failed_samples": 0,
+    "duplicate_orders": 0,
+    "fault_to_restore_command_s": 16.343658924102783,
+    "restore_command_utc": "2026-12-11T10:02:40.752671+00:00"
+  },
+  "baseline": {
+    "total": 150,
+    "success": 32,
+    "accepted_trial": true,
+    "injected_utc": "2026-12-11T10:09:04.895648+00:00",
+    "first_of_ten_s": null,
+    "tenth_confirmed_s": null,
+    "goal_met": false,
+    "committed_orders": 32,
+    "failed_samples": 118,
+    "duplicate_orders": 0,
+    "fault_to_restore_command_s": 118.05251598358154,
+    "restore_command_utc": "2026-12-11T10:11:02.948164+00:00"
+  },
+  "improved": {
+    "total": 150,
+    "success": 147,
+    "accepted_trial": false
+  },
+  "improved-retry": {
+    "total": 150,
+    "success": 147,
+    "accepted_trial": true,
+    "injected_utc": "2026-12-11T10:30:11.884324+00:00",
+    "first_of_ten_s": 4.100967168807983,
+    "tenth_confirmed_s": 13.073739051818848,
+    "goal_met": true,
+    "committed_orders": 147,
+    "failed_samples": 3,
+    "duplicate_orders": 0,
+    "fault_to_restore_command_s": 18.05407691001892,
+    "restore_command_utc": "2026-12-11T10:30:29.938401+00:00"
+  },
+  "external": {
+    "total": 150,
+    "success": 146,
+    "accepted_trial": true,
+    "injected_utc": "2026-12-11T10:36:09.463832+00:00",
+    "first_of_ten_s": 5.109170436859131,
+    "tenth_confirmed_s": 14.118510484695435,
+    "goal_met": true,
+    "committed_orders": 146,
+    "failed_samples": 4,
+    "duplicate_orders": 0,
+    "fault_to_restore_command_s": 18.908244132995605,
+    "restore_command_utc": "2026-12-11T10:36:28.372076+00:00"
+  }
+}

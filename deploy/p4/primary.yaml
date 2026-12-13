@@ -1,0 +1,31 @@
+name: campus-meals-primary
+services:
+  db:
+    image: mariadb:11.4.8
+    container_name: campus-meals-primary
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/primary-root
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_DATABASE: campus_meals
+    command:
+      - --bind-address=${NODE_IP:?}
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --expire-logs-days=7
+      - --max-connections=250
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - data:/var/lib/mysql
+      - /etc/campus-meals/p4/primary-root:/run/secrets/primary-root:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+volumes:
+  data:
+    name: campus-meals-primary-data

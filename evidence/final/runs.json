@@ -1,0 +1,222 @@
+{
+  "r10-1": {
+    "group": "cloud-2-low",
+    "rps": 10,
+    "seconds": 1800,
+    "samples_sha256": "f8eb261c046713246fe076b23d7368daf9d6bb9cd3b759238289965d7402d0bc",
+    "csv_gzip_sha256": "3a7cc9048f395708c52dd79ec937093527e4ddaf41dc38082c9c38eda68003dd",
+    "successful": 18000,
+    "started": 18000,
+    "failed": 0,
+    "completed": 18000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 53.34,
+      "order": 162.88,
+      "history": 165.74
+    },
+    "successful_order_tps": 2.0,
+    "latency_error_targets_met": true,
+    "slo_30min": true
+  },
+  "r10-2": {
+    "group": "cloud-2-low",
+    "rps": 10,
+    "seconds": 600,
+    "samples_sha256": "f115ba64497723ee23759d49aa0c3605e6a0daef810e50a6f1fefe3862e5cc3b",
+    "csv_gzip_sha256": "78d9ca512c4895d54372cd2ad813c19f45a491e1e9ef5b5af221bcbebb179c39",
+    "successful": 6000,
+    "started": 6000,
+    "failed": 0,
+    "completed": 6000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 53.83,
+      "order": 162.57,
+      "history": 167.79
+    },
+    "successful_order_tps": 2.0,
+    "latency_error_targets_met": true,
+    "slo_30min": null
+  },
+  "r10-3": {
+    "group": "cloud-2-low",
+    "rps": 10,
+    "seconds": 600,
+    "samples_sha256": "bf8b688c91e55a26f239d18c19da0d4dbb816aa0a9a0c0afe9e5034a6a5d46f4",
+    "csv_gzip_sha256": "a69d39fe31d73249bf77ab24db8a43bb0b814b8bdc272eaeded21748b758b97e",
+    "successful": 6000,
+    "started": 6000,
+    "failed": 0,
+    "completed": 6000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 53.26,
+      "order": 163.89,
+      "history": 172.99
+    },
+    "successful_order_tps": 2.0,
+    "latency_error_targets_met": true,
+    "slo_30min": null
+  },
+  "r100-1": {
+    "group": "cloud-2",
+    "rps": 100,
+    "seconds": 600,
+    "samples_sha256": "091339e8e60cc091b8309804cdd7cbb589075b69c8bfe0208845ecae5b97c098",
+    "csv_gzip_sha256": "9883c8ed7bf28a59bda1fa83a3b1f6df575d34081e45c5c2a2256ba1c1e74e53",
+    "successful": 14992,
+    "started": 60000,
+    "failed": 45008,
+    "completed": 16299,
+    "incomplete": 43701,
+    "successful_p95_ms": {
+      "menu": 2038.71,
+      "order": 2438.92,
+      "history": 2383.63
+    },
+    "successful_order_tps": 4.986666666666666,
+    "latency_error_targets_met": false,
+    "slo_30min": null
+  },
+  "r100-2": {
+    "group": "cloud-2",
+    "rps": 100,
+    "seconds": 600,
+    "samples_sha256": "acf0cadc836b70e8e4f56e90812197d592060241460535aacbf23de0a6527395",
+    "csv_gzip_sha256": "b06739c38c573de2bfa92a888ac58f0027f782a9de81e8e57fb24406a3b95149",
+    "successful": 12111,
+    "started": 60000,
+    "failed": 47889,
+    "completed": 14272,
+    "incomplete": 45728,
+    "successful_p95_ms": {
+      "menu": 1596.38,
+      "order": 1865.4,
+      "history": 1866.89
+    },
+    "successful_order_tps": 4.015,
+    "latency_error_targets_met": false,
+    "slo_30min": null
+  },
+  "r100-3": {
+    "group": "cloud-2",
+    "rps": 100,
+    "seconds": 600,
+    "samples_sha256": "bee3854c75e3ff7d4a81cf8ebad09635456e54ef44dbaf0ecbcecaea2b92fd20",
+    "csv_gzip_sha256": "9ce823815cf76883843fc99d71bbd76783503bb8dfdeebf91a2e3a2e8b83109e",
+    "successful": 14395,
+    "started": 60000,
+    "failed": 45605,
+    "completed": 15972,
+    "incomplete": 44028,
+    "successful_p95_ms": {
+      "menu": 1956.51,
+      "order": 2097.79,
+      "history": 2189.53
+    },
+    "successful_order_tps": 4.786666666666667,
+    "latency_error_targets_met": false,
+    "slo_30min": null
+  },
+  "growth-1": {
+    "group": "cloud-3",
+    "rps": 100,
+    "seconds": 600,
+    "samples_sha256": "25b7b834c127c160078743e8bed7d3877ba1f551cf2d7a16cb3c741f6aaab901",
+    "csv_gzip_sha256": "fe6c6e88262c92565177c097387718f03685a56c3ba4b9c8ff7a4a0b377fc1ff",
+    "successful": 60000,
+    "started": 60000,
+    "failed": 0,
+    "completed": 60000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 285.54,
+      "order": 793.14,
+      "history": 764.11
+    },
+    "successful_order_tps": 20.0,
+    "latency_error_targets_met": false,
+    "slo_30min": null
+  },
+  "growth-2": {
+    "group": "cloud-3",
+    "rps": 100,
+    "seconds": 600,
+    "samples_sha256": "e36ec009e33446398feb7a25b92d3b19a9cbffebfe60c07aaa9dd319fd0bbcf7",
+    "csv_gzip_sha256": "79075ceabc538b19bfa837197dff70d7664b1065707677bd9e68f2c19fefdb0c",
+    "successful": 60000,
+    "started": 60000,
+    "failed": 0,
+    "completed": 60000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 284.57,
+      "order": 786.86,
+      "history": 782.71
+    },
+    "successful_order_tps": 20.0,
+    "latency_error_targets_met": false,
+    "slo_30min": null
+  },
+  "growth-3": {
+    "group": "cloud-3",
+    "rps": 100,
+    "seconds": 1800,
+    "samples_sha256": "b6ac939220655a6319e91e9426e2c644b79287579195f726d8d79414f52e8211",
+    "csv_gzip_sha256": "c2ef4c32760d408e1a1260f31861aa95656e1227e7ae6d097dcb4ad06c191dda",
+    "successful": 180000,
+    "started": 180000,
+    "failed": 0,
+    "completed": 180000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 272.69,
+      "order": 762.79,
+      "history": 764.22
+    },
+    "successful_order_tps": 20.0,
+    "latency_error_targets_met": false,
+    "slo_30min": true
+  },
+  "off": {
+    "group": "cloud-probe",
+    "rps": 100,
+    "seconds": 600,
+    "samples_sha256": "ddf1a0ac41f984e9a49d3b987b87a5137e3b901a5fd4e10ebf91108a57d0cab0",
+    "csv_gzip_sha256": "5bf0dc5f3c411788ec4afce7751e541c33aefd89db599c5c4103b069c4da1f27",
+    "successful": 60000,
+    "started": 60000,
+    "failed": 0,
+    "completed": 60000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 265.92,
+      "order": 776.08,
+      "history": 807.89
+    },
+    "successful_order_tps": 20.0,
+    "latency_error_targets_met": false,
+    "slo_30min": null
+  },
+  "on": {
+    "group": "cloud-probe",
+    "rps": 100,
+    "seconds": 600,
+    "samples_sha256": "df411b6ebae59f520e323c7c3d312cd8827aabf32a87a69fbea17bc2b87c34b8",
+    "csv_gzip_sha256": "05e3a3b873bb445551938c00f1ad64170be5f4a3ae6fd205a8fb977c561f5f74",
+    "successful": 60000,
+    "started": 60000,
+    "failed": 0,
+    "completed": 60000,
+    "incomplete": 0,
+    "successful_p95_ms": {
+      "menu": 243.79,
+      "order": 731.27,
+      "history": 727.22
+    },
+    "successful_order_tps": 20.0,
+    "latency_error_targets_met": false,
+    "slo_30min": null
+  }
+}

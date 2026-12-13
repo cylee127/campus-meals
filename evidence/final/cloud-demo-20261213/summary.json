@@ -1,0 +1,29 @@
+{
+  "started": "2026-12-13T00:04:12.055395+00:00",
+  "finished": "2026-12-13T00:04:22.778595+00:00",
+  "ingress": {
+    "443": 60,
+    "8443": 31
+  },
+  "nodes": [
+    "app-03",
+    "edge-app-01",
+    "edge-app-02"
+  ],
+  "created_201": 10,
+  "replayed_200": 10,
+  "cancellations": 5,
+  "repeated_cancellations": 5,
+  "pickups": 5,
+  "staff_transitions": 15,
+  "session_logouts": 2,
+  "post_logout_denials_401": 2,
+  "new_rows_both_hosts_verified": {
+    "ok": true,
+    "orders": 10,
+    "event_rows": 30,
+    "keys_match": true,
+    "sessions": 0
+  },
+  "role_denials_403": 2
+}

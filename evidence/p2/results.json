@@ -1,0 +1,110 @@
+{
+  "demo": {
+    "checked_kst": "2026-11-28T18:36:20+09:00",
+    "versions": {
+      "python": "3.13.9",
+      "mariadb": "11.4.8-MariaDB-ubu2404",
+      "redis": "7.4.7"
+    },
+    "menus_by_corner": {
+      "51장국밥": 20,
+      "경성카츠": 7,
+      "포포 420": 19,
+      "광뚝": 10,
+      "비비고고": 10
+    },
+    "pickup": {
+      "id": 1,
+      "corner": "51장국밥",
+      "menu": "고기만국밥",
+      "quantity": 1,
+      "unit_price_won": 6500,
+      "status": "PICKED_UP",
+      "service_date": "2026-11-28",
+      "supply": 30,
+      "remaining": 29,
+      "events": [
+        "PLACED",
+        "PREPARING",
+        "READY",
+        "PICKED_UP"
+      ]
+    },
+    "inventory_rows_checked": 66,
+    "inventory_mismatches": 0
+  },
+  "test": {
+    "finished_kst": "2026-11-28T18:35:31+09:00",
+    "source": "bash scripts/local.sh test",
+    "concurrent_http_and_sql": [
+      {
+        "http_statuses": {
+          "201": 30,
+          "409": 70
+        },
+        "menu": {
+          "corner": "51장국밥",
+          "menu": "고기만국밥"
+        },
+        "orders": 30,
+        "placed_events": 30,
+        "remaining": 0,
+        "request_keys": 30,
+        "requests": 100,
+        "sold": 30,
+        "students": 100,
+        "supply": 30,
+        "unique_order_numbers": 30
+      },
+      {
+        "http_statuses": {
+          "200": 19,
+          "201": 1
+        },
+        "menu": {
+          "corner": "51장국밥",
+          "menu": "고기만국밥"
+        },
+        "orders": 1,
+        "placed_events": 1,
+        "remaining": 0,
+        "request_keys": 1,
+        "requests": 20,
+        "sold": 1,
+        "students": 1,
+        "supply": 1,
+        "unique_order_numbers": 1
+      }
+    ],
+    "reconciliation": [
+      {
+        "phase": "full_suite",
+        "mismatches": 0,
+        "broken_orders": 0,
+        "orphan_keys": 0,
+        "duplicate_events": 0
+      },
+      {
+        "phase": "redis_stopped",
+        "mismatches": 0,
+        "broken_orders": 0,
+        "orphan_keys": 0,
+        "duplicate_events": 0
+      }
+    ],
+    "commands": [
+      "All checks passed!",
+      "14 files already formatted",
+      "Success: no issues found in 6 source files",
+      "22 passed in 15.92s",
+      "1 passed in 3.49s"
+    ]
+  },
+  "protection": {
+    "original_containers_with_unchanged_identity_state_and_restart_count": 8,
+    "previous_volumes_preserved": 5,
+    "previous_networks_preserved": 5,
+    "test_projects_left": 0,
+    "cloud_vm_operations": 0
+  }
+}

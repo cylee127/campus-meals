@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Campus Meals</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename=config.STYLESHEET) }}">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ url_for('meals.home') }}" aria-label="Campus Meals 홈">Campus Meals</a>
+    <nav aria-label="주 메뉴">
+      <a href="{{ url_for('meals.home') }}">메뉴</a>
+      {% if user and user.role == 'STUDENT' %}
+        <a href="{{ url_for('meals.my_orders') }}">내 주문</a>
+      {% elif user and user.role == 'STAFF' %}
+        <a href="{{ url_for('meals.staff_orders') }}">주문 관리</a>
+        <a href="{{ url_for('meals.staff_menus') }}">메뉴 관리</a>
+      {% endif %}
+    </nav>
+    <div class="account">
+      {% if user %}
+        <span>{{ user.username }}</span>
+        <form action="{{ url_for('meals.logout') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
+          <button class="text-button">로그아웃</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('meals.login_page') }}">로그인</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap main">{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,416 @@
+{
+  "title": "Campus Meals 운영 관측 · 업무 API 분리",
+  "uid": "campus-meals",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "노드 CPU 사용률",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100*(1-avg by(node)(rate(node_cpu_seconds_total{mode=\"idle\"}[2m])))",
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "노드 메모리 사용률",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100*(1-node_memory_MemAvailable_bytes/node_memory_MemTotal_bytes)",
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "업무 API HTTP 5xx 비율 · 5분",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "campus:business_5xx_ratio:rate5m",
+          "legendFormat": "5xx/업무 API 전체 응답"
+        }
+      ],
+      "description": "운영 HTTP 관측값입니다. 30분 업무 SLO는 부하 원자료·응답 본문·주문 원장으로 별도 판정합니다. 건강 점검·정적 파일·HTML 화면은 분모에서 제외합니다. 무트래픽 또는 수집 불완전은 0%로 채우지 않습니다."
+    },
+    {
+      "id": 4,
+      "title": "메뉴 API 성공 HTTP 응답 p95 · 5분",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "campus:operation_success_latency:p95_5m{operation=\"menu_api\"}",
+          "legendFormat": "메뉴 200"
+        }
+      ],
+      "description": "운영 HTTP 관측값입니다. 30분 업무 SLO는 부하 원자료·응답 본문·주문 원장으로 별도 판정합니다. GET /api/menus의 HTTP 200만 포함합니다. 최소 100건이며 원표본 p95와 histogram 근삿값은 다를 수 있습니다."
+    },
+    {
+      "id": 5,
+      "title": "메뉴 API 캐시 결과",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(app,result)(rate(campus_ingress_menu_cache_total{operation=\"menu_api\"}[5m]))",
+          "legendFormat": "{{app}} {{result}}"
+        }
+      ],
+      "description": "메뉴 API의 HIT/MISS/BYPASS. 사용자·주문·인증 응답은 공용 캐시에 포함하지 않습니다."
+    },
+    {
+      "id": 6,
+      "title": "앱별 업무 API 요청 분포",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(app)(rate(campus_ingress_requests_total{operation=~\"menu_api|order_create|order_history|order_detail|order_cancel\",app!=\"none\"}[5m]))",
+          "legendFormat": "{{app}}"
+        }
+      ],
+      "description": "운영 HTTP 관측값입니다. 30분 업무 SLO는 부하 원자료·응답 본문·주문 원장으로 별도 판정합니다. "
+    },
+    {
+      "id": 7,
+      "title": "업무 API 작업별 응답 등급",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(operation,code_class)(increase(campus_ingress_requests_total{operation=~\"menu_api|order_create|order_history|order_detail|order_cancel\"}[5m]))",
+          "legendFormat": "{{operation}} {{code_class}}"
+        }
+      ],
+      "description": "4xx와5xx를 함께 봅니다. 인증 실패·품절 등을 HTTP 5xx만으로 업무 성공 여부를 판단하지 않습니다."
+    },
+    {
+      "id": 8,
+      "title": "메뉴 목록 SQL 조회 추정량 (MISS, BYPASS)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(app)(rate(campus_ingress_menu_cache_total{operation=\"menu_api\",result=~\"MISS|BYPASS\"}[5m]))",
+          "legendFormat": "{{app}}"
+        }
+      ],
+      "description": "캐시 결과 기반 추정량이며 실제 DB SQL 계측값과 구분합니다."
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "title": "신규 주문 최초 접수 HTTP 응답 p95 · 5분",
+      "description": "운영 HTTP 관측값입니다. 30분 업무 SLO는 부하 원자료·응답 본문·주문 원장으로 별도 판정합니다. POST /api/orders의 201만 포함합니다. 200 멱등 재시도와 오류 응답은 제외하고 별도 패널에서 봅니다. 최소 100건입니다.",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "campus:operation_success_latency:p95_5m{operation=\"order_create\"}",
+          "legendFormat": "주문 201 최초 접수"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "title": "신규 주문 최초 접수와 멱등 재시도 · 초당 응답",
+      "description": "success=201 최초 접수, replay=200 멱등 재시도. HTTP 응답률이며 DB 원장의 고유 주문 TPS는 별도 대조합니다.",
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(outcome)(rate(campus_ingress_requests_total{operation=\"order_create\",outcome=~\"success|replay\"}[5m]))",
+          "legendFormat": "{{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "title": "업무 API 작업별 요청률 · 5분",
+      "description": "운영 HTTP 관측값입니다. 30분 업무 SLO는 부하 원자료·응답 본문·주문 원장으로 별도 판정합니다. ",
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "campus:operation_requests:rate5m",
+          "legendFormat": "{{operation}}"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "title": "작업별 성공 표본 수 · 5분",
+      "description": "지연 판정은 해당 5분 성공 표본 100건 이상일 때만 합니다. 표본 부족을 빠른 응답으로 표시하지 않습니다.",
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "campus:operation_success_samples:increase5m",
+          "legendFormat": "{{operation}}"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "title": "Ingress 수집기 마지막 성공 이후 시간",
+      "description": "이벤트가 없어도 정상 수집이면 시각이 갱신됩니다. 로그가 없는 것과 수집기가 멈춘 것을 구분합니다.",
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time()-campus_ingress_collector_last_success_timestamp_seconds{job=\"campus\",node=~\"edge-app-0[12]\"}",
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "campus-prom"
+      },
+      "title": "Ingress 수집 범위 · 기대 2대",
+      "description": "두 ingress의 exporter UP과 30초 이내 collector 갱신을 확인합니다. 불완전한 수집으로 전체 성능이 정상이라고 판정하지 않습니다.",
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "자료 없음"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "campus:ingress_collection_coverage:ratio",
+          "legendFormat": "정상 수집 비율"
+        }
+      ]
+    }
+  ],
+  "description": "운영 HTTP 관측값입니다. 30분 업무 SLO는 부하 원자료·응답 본문·주문 원장으로 별도 판정합니다. 지표 schema 2. 수집 누락·무트래픽·표본 부족은 성공으로 환산하지 않습니다.",
+  "version": 1
+}

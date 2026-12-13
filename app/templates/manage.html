@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}메뉴 관리{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">식당 직원</p><h1>메뉴 관리</h1></div></div>
+{% include '_restaurants.html' %}
+{% if selected %}<h2>{{ places[selected] }}</h2>{% endif %}
+<div class="manage-list">
+  {% for menu in items %}
+  <details class="manage-item">
+    <summary>{{ menu.name }} <span>{{ "{:,}".format(menu.price_won) }}원 · {{ '판매 중' if menu.is_available else '판매 중지' }}</span></summary>
+    <div class="manage-forms">
+      <form method="post" action="{{ url_for('meals.staff_update_menu', menu_id=menu.id) }}" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
+        <h3>메뉴 정보</h3>
+        <label>메뉴 설명<input name="description" value="{{ menu.description }}" maxlength="500"></label>
+        <label>단가 (원)<input name="price_won" type="number" min="0" value="{{ menu.price_won }}" required></label>
+        <label>판매 상태<select name="is_available"><option value="1" {{ 'selected' if menu.is_available }}>판매 중</option><option value="0" {{ 'selected' if not menu.is_available }}>판매 중지</option></select></label>
+        <button>메뉴 저장</button>
+      </form>
+      <form method="post" action="{{ url_for('meals.staff_set_supply', menu_id=menu.id) }}" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
+        <h3>영업 전 공급량 설정</h3>
+        <label>영업일<input name="service_date" type="date" value="{{ tomorrow.isoformat() }}" required></label>
+        <label>공급 수량<input name="supply" type="number" min="0" step="1" required></label>
+        <button>공급량 저장</button>
+      </form>
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endblock %}

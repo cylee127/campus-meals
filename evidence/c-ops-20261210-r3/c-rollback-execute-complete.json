@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "operation": "rollback",
+  "run_id": "c-rollback-20261210-r3",
+  "release_status": "rolled_back",
+  "transport_status": "complete",
+  "rpc_calls": 137,
+  "confirmed_calls": 137,
+  "automatic_retries": 0
+}

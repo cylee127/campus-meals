@@ -1,0 +1,112 @@
+{
+  "comparable_properties_match": true,
+  "fresh_copies": 2,
+  "hash_checked_each": 18,
+  "identity_generated_by_mock_provider_compared": false,
+  "ingress_read_only_data_sources": 1,
+  "live_infrastructure_actions": 0,
+  "negative_policy_cases_each": 13,
+  "passes_each": 23,
+  "positive_cases_compared": 10,
+  "profiles": {
+    "app03_ntp_does_not_enable_other_rules": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_egress_firewall": 1,
+        "cloudstack_instance": 6,
+        "cloudstack_network": 1
+      },
+      "managed": 9,
+      "structure_sha256": "64c72fa1ee0170213a7e60a2b6c86b557f6f6f98949a279cb33ec2c4d0d7bf62"
+    },
+    "db_ntp_opt_in_adds_only_primary_and_replica_sources": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_egress_firewall": 1,
+        "cloudstack_instance": 7,
+        "cloudstack_network": 1
+      },
+      "managed": 10,
+      "structure_sha256": "dbec58058c54ff722ddd26cab7e6476716a9d5550a7769eb99872c118b9be5b0"
+    },
+    "five_new_nodes_on_one_guest_network": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_instance": 5,
+        "cloudstack_network": 1
+      },
+      "managed": 7,
+      "structure_sha256": "65d7f6fd93813d10cdc2aa0a4be1cec02c237ffa5a77085243a04f7900010bee"
+    },
+    "growth_preserves_base_and_generator_ntp": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_egress_firewall": 3,
+        "cloudstack_instance": 7,
+        "cloudstack_network": 1
+      },
+      "managed": 12,
+      "structure_sha256": "19d17ef5bf24b4bc61de051b0f07658efa41c50d9302e12af413fd51bd4f8365"
+    },
+    "growth_profile": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_instance": 7,
+        "cloudstack_network": 1
+      },
+      "managed": 9,
+      "structure_sha256": "2d1adf01f63ef5ad5fac7424904a099914956f917621322dec712a7e75eed4be"
+    },
+    "independent_restore": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_instance": 6,
+        "cloudstack_network": 1
+      },
+      "managed": 8,
+      "structure_sha256": "30da863e78c21df4592eb44e71525a80f9a6dfb0eb57c9e15fe7514193774da6"
+    },
+    "loadgen_has_separate_ntp_and_preserves_base_sources": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_egress_firewall": 2,
+        "cloudstack_instance": 6,
+        "cloudstack_network": 1
+      },
+      "managed": 10,
+      "structure_sha256": "12a0af7b84274c9578486cc25d2afbf33af9454f8f67485d9cc38447017f4213"
+    },
+    "loadgen_ntp_is_disabled_by_default": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_instance": 6,
+        "cloudstack_network": 1
+      },
+      "managed": 8,
+      "structure_sha256": "46f47a48fbb4b0f863901e09b59a93c347b784b1f724610ad718a0fd8ab93c49"
+    },
+    "ntp_egress_is_opt_in_and_limited_to_observers": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_egress_firewall": 1,
+        "cloudstack_instance": 5,
+        "cloudstack_network": 1
+      },
+      "managed": 8,
+      "structure_sha256": "b4747ca7692acd67a0d0f869676a6f6adb03f95fef0c6125f4f13b6902552042"
+    },
+    "verified_ingress_targets_only_project_nodes": {
+      "categories": {
+        "cloudstack_disk": 1,
+        "cloudstack_firewall": 1,
+        "cloudstack_instance": 5,
+        "cloudstack_network": 1,
+        "cloudstack_port_forward": 1
+      },
+      "managed": 9,
+      "structure_sha256": "2a0898a59ebdd5dcb9ed7855c7d8ddc73892ca4a670b0038a2c9ccd84b0a1a4b"
+    }
+  },
+  "raw_state_collected": false,
+  "scope": "Terraform tests, two fresh local copies, synthetic provider, command=plan only"
+}

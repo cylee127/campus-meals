@@ -1,0 +1,14 @@
+VPN TCP 3000 blocked
+VPN TCP 3306 blocked
+VPN TCP 6379 blocked
+VPN TCP 9090 blocked
+VPN TCP 9100 blocked
+VPN TCP 15050 blocked
+edge-app-01 -> project TCP 15050: allow
+edge-app-02 -> project TCP 15050: allow
+edge-app-01 -> project TCP 3306: allow
+ops-01 -> project TCP 15050: deny
+db-primary -> project TCP 15050: deny
+edge-app-02 -> project TCP 6379: deny
+ops-01 -> project TCP 9100: allow
+edge-app-02 -> project TCP 9100: deny

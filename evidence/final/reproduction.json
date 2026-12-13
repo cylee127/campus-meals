@@ -1,0 +1,385 @@
+{
+  "scope": "Solid Cloud / independent W9 guest, loopback probe with disposable SQLite data",
+  "terraform": "1.13.5",
+  "cloudstack_provider": "0.5.0",
+  "source_sha256": "f8b23dbeb406c9fc83a98536ae548251c1a820f3c260ba1dc83b10a05e189569",
+  "protected": {
+    "networks": 3,
+    "volumes": 14,
+    "public_ips": 2,
+    "rules": 8,
+    "egress": 7,
+    "vm_delta": 0
+  },
+  "project_vms": 7,
+  "production_state_digest_equal": true,
+  "lab_config": {
+    "vm": "campus-meals-repro-01",
+    "network": "campus-meals-repro-net",
+    "vcpu": 1,
+    "ram_mib": 2048,
+    "root_gib": 20,
+    "isolated": true,
+    "expunge": true
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "plans": [
+        {
+          "utc": "2026-12-13T06:22:52.455611+00:00",
+          "sha256": "cc9431afb5074f2926165e57054d2792731e4da72ae2cc8be48c3bd5f67ccfbc",
+          "actions": {
+            "cloudstack_instance.lab": "create",
+            "cloudstack_network.lab": "create"
+          },
+          "protected": 0,
+          "drift": 0,
+          "replacements": 0,
+          "updates": 0,
+          "start": "2026-12-13T06:23:46.528890+00:00",
+          "end": "2026-12-13T06:25:05.743335+00:00",
+          "elapsed_s": 79.214,
+          "guest_payload_sha256": "96d96b3055fa3f3c0948a6007891c4ab377ffebcc781216ec2f3137f466c47d1",
+          "pre": {
+            "utc": "2026-12-13T06:22:51.754919+00:00",
+            "existing_changed": 0,
+            "existing_missing": 0,
+            "total": {
+              "networks": 3,
+              "volumes": 14,
+              "public_ips": 2,
+              "rules": 8,
+              "egress": 7,
+              "vm_delta": 0
+            },
+            "used": {
+              "cpu": 19,
+              "memory": 38912,
+              "primarystorage": 280,
+              "volume": 14,
+              "network": 2,
+              "ip": 2,
+              "vm_delta": 0
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T06:25:24.482904+00:00",
+          "sha256": "219ec8a36bd3beb204f41948804a1ade233b10cd4557a5996ee980378a495659",
+          "actions": {
+            "cloudstack_instance.lab": "no-op",
+            "cloudstack_network.lab": "no-op"
+          },
+          "protected": 0,
+          "drift": 0,
+          "replacements": 0,
+          "updates": 0
+        },
+        {
+          "utc": "2026-12-13T06:25:27.072001+00:00",
+          "sha256": "f6bc3bbdd2aaff9cd12a29ffbb46cd23484f0ab2842f03e137bb48d2e00d0f54",
+          "actions": {
+            "cloudstack_instance.lab": "delete",
+            "cloudstack_network.lab": "delete"
+          },
+          "protected": 0,
+          "drift": 0,
+          "replacements": 0,
+          "updates": 0,
+          "start": "2026-12-13T06:32:54.367173+00:00",
+          "end": "2026-12-13T06:33:33.120424+00:00",
+          "elapsed_s": 38.753,
+          "operator_approved_after_plan": true,
+          "pre": {
+            "utc": "2026-12-13T06:32:54.364601+00:00",
+            "existing_changed": 0,
+            "existing_missing": 0,
+            "total": {
+              "networks": 4,
+              "volumes": 15,
+              "public_ips": 3,
+              "rules": 8,
+              "egress": 7,
+              "vm_delta": 1
+            },
+            "used": {
+              "cpu": 20,
+              "memory": 40960,
+              "primarystorage": 300,
+              "volume": 15,
+              "network": 3,
+              "ip": 3,
+              "vm_delta": 1
+            }
+          }
+        }
+      ],
+      "live": {
+        "utc": "2026-12-13T06:25:07.288865+00:00",
+        "existing_changed": 0,
+        "existing_missing": 0,
+        "total": {
+          "networks": 4,
+          "volumes": 15,
+          "public_ips": 3,
+          "rules": 8,
+          "egress": 7,
+          "vm_delta": 1
+        },
+        "used": {
+          "cpu": 20,
+          "memory": 40960,
+          "primarystorage": 300,
+          "volume": 15,
+          "network": 3,
+          "ip": 3,
+          "vm_delta": 1
+        }
+      },
+      "identity_digest": {
+        "vms": "a40ce07c6e858665936ed0e8cbe3928492b71316756503865fa4cca1df02c958",
+        "networks": "202c57e0b0d27ac48e9ec29e72532985c03c745f6f9ef8a4a398105d4f5fe939",
+        "volumes": "611ac1c4f51e4d3636acc15cbd109f0be1d1221868a1e309b466599189279746"
+      },
+      "console": {
+        "file": "repro-console-1.png",
+        "sha256": "3873d236aa1c9c43ee0506b4a8de60567f5dae7735c106dd477d42254d5ee87c",
+        "record": "operator screenshot, transcribed",
+        "status": "PASS",
+        "boot_sha256_prefix": "b550d6484b04",
+        "uptime_s": 79.12,
+        "cloud_init_done": true,
+        "healthz": 200,
+        "menu": 200,
+        "order": 201,
+        "retry": 200,
+        "empty": 409,
+        "stock": 0,
+        "orders": 1
+      },
+      "returned": {
+        "utc": "2026-12-13T06:33:34.506436+00:00",
+        "existing_changed": 0,
+        "existing_missing": 0,
+        "total": {
+          "networks": 3,
+          "volumes": 14,
+          "public_ips": 2,
+          "rules": 8,
+          "egress": 7,
+          "vm_delta": 0
+        },
+        "used": {
+          "cpu": 19,
+          "memory": 38912,
+          "primarystorage": 280,
+          "volume": 14,
+          "network": 2,
+          "ip": 2,
+          "vm_delta": 0
+        }
+      },
+      "empty_lab_state": true,
+      "check_complete_s": 40.141
+    },
+    {
+      "cycle": 2,
+      "plans": [
+        {
+          "utc": "2026-12-13T06:33:52.772796+00:00",
+          "sha256": "ea76a4d4c7a8bd7ac7978ab07a5c617449e1b731767ef1bb64bb14224209e997",
+          "actions": {
+            "cloudstack_instance.lab": "create",
+            "cloudstack_network.lab": "create"
+          },
+          "protected": 0,
+          "drift": 0,
+          "replacements": 0,
+          "updates": 0,
+          "start": "2026-12-13T06:34:02.533218+00:00",
+          "end": "2026-12-13T06:35:09.688252+00:00",
+          "elapsed_s": 67.155,
+          "guest_payload_sha256": "96d96b3055fa3f3c0948a6007891c4ab377ffebcc781216ec2f3137f466c47d1",
+          "pre": {
+            "utc": "2026-12-13T06:33:52.082664+00:00",
+            "existing_changed": 0,
+            "existing_missing": 0,
+            "total": {
+              "networks": 3,
+              "volumes": 14,
+              "public_ips": 2,
+              "rules": 8,
+              "egress": 7,
+              "vm_delta": 0
+            },
+            "used": {
+              "cpu": 19,
+              "memory": 38912,
+              "primarystorage": 280,
+              "volume": 14,
+              "network": 2,
+              "ip": 2,
+              "vm_delta": 0
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T06:35:19.261140+00:00",
+          "sha256": "d478607d5e9a7adc7b32d6d6d72bee04fd2ea0b925241bf529332c19b1510bb0",
+          "actions": {
+            "cloudstack_instance.lab": "no-op",
+            "cloudstack_network.lab": "no-op"
+          },
+          "protected": 0,
+          "drift": 0,
+          "replacements": 0,
+          "updates": 0
+        },
+        {
+          "utc": "2026-12-13T06:35:21.803293+00:00",
+          "sha256": "68bbc54baa978506afcd448687c2341621f3e49aba620e4433b659310373bc31",
+          "actions": {
+            "cloudstack_instance.lab": "delete",
+            "cloudstack_network.lab": "delete"
+          },
+          "protected": 0,
+          "drift": 0,
+          "replacements": 0,
+          "updates": 0,
+          "start": "2026-12-13T06:37:42.990452+00:00",
+          "end": "2026-12-13T06:38:25.816258+00:00",
+          "elapsed_s": 42.825,
+          "operator_approved_after_plan": true,
+          "pre": {
+            "utc": "2026-12-13T06:37:42.988200+00:00",
+            "existing_changed": 0,
+            "existing_missing": 0,
+            "total": {
+              "networks": 4,
+              "volumes": 15,
+              "public_ips": 3,
+              "rules": 8,
+              "egress": 7,
+              "vm_delta": 1
+            },
+            "used": {
+              "cpu": 20,
+              "memory": 40960,
+              "primarystorage": 300,
+              "volume": 15,
+              "network": 3,
+              "ip": 3,
+              "vm_delta": 1
+            }
+          }
+        }
+      ],
+      "live": {
+        "utc": "2026-12-13T06:35:11.175737+00:00",
+        "existing_changed": 0,
+        "existing_missing": 0,
+        "total": {
+          "networks": 4,
+          "volumes": 15,
+          "public_ips": 3,
+          "rules": 8,
+          "egress": 7,
+          "vm_delta": 1
+        },
+        "used": {
+          "cpu": 20,
+          "memory": 40960,
+          "primarystorage": 300,
+          "volume": 15,
+          "network": 3,
+          "ip": 3,
+          "vm_delta": 1
+        }
+      },
+      "identity_digest": {
+        "vms": "ad1ea4a88256a2e254c448305ebca1204169fb5df696292d4cdb7d0e30e1f3ef",
+        "networks": "8b7faeba2051034147244e56028f2bd2d542b632dd223288bc9b9fe270aaf557",
+        "volumes": "d4009ca84f91ff6b95b077b8ee08491ae2e282aa123f14c3772d69bfc5e397f9"
+      },
+      "console": {
+        "file": "repro-console-2.png",
+        "sha256": "0d54bb4090e71c92fc4af2fa826eeea7b213bcaa78fddc31a94c1e9f4549dd79",
+        "record": "operator screenshot, transcribed",
+        "status": "PASS",
+        "boot_sha256_prefix": "1357eb4c7a2b",
+        "uptime_s": 74.92,
+        "cloud_init_done": true,
+        "healthz": 200,
+        "menu": 200,
+        "order": 201,
+        "retry": 200,
+        "empty": 409,
+        "stock": 0,
+        "orders": 1
+      },
+      "returned": {
+        "utc": "2026-12-13T06:38:27.181904+00:00",
+        "existing_changed": 0,
+        "existing_missing": 0,
+        "total": {
+          "networks": 3,
+          "volumes": 14,
+          "public_ips": 2,
+          "rules": 8,
+          "egress": 7,
+          "vm_delta": 0
+        },
+        "used": {
+          "cpu": 19,
+          "memory": 38912,
+          "primarystorage": 280,
+          "volume": 14,
+          "network": 2,
+          "ip": 2,
+          "vm_delta": 0
+        }
+      },
+      "empty_lab_state": true,
+      "check_complete_s": 44.194
+    }
+  ],
+  "source_manifest": [
+    {
+      "path": ".terraform.lock.hcl",
+      "sha256": "f0d8a761294ca1e56867c575bbc57e53d5345efef94a1dbc9fc7f146670df66d"
+    },
+    {
+      "path": "credentials.tf",
+      "sha256": "2b763c65676c886465d26b7fb9065a43f640b20dc272b176308ffe2676659994"
+    },
+    {
+      "path": "main.tf",
+      "sha256": "801c616f9f880a8268ef254977184145bf0f0aa0cd41b0ef7d05dbad4113cd42"
+    },
+    {
+      "path": "terraform.tfvars.example",
+      "sha256": "c59a80cbe18535e39d3a30ea8db81c5686cd9a93b10ad6e9ca7050b3847cd386"
+    },
+    {
+      "path": "guest/probe.py",
+      "sha256": "e5ccb6a1787e8ea878bd83ec32375d72c1039b6d892520aa0ce1bfce0d5275d6"
+    },
+    {
+      "path": "guest/report.py",
+      "sha256": "c6a9ca36ee8edf08a83ac543d201e0e34b917b1cae92e709dd579b20b9994e37"
+    },
+    {
+      "path": "guest/repro-check.service",
+      "sha256": "bee0ad0b81934d99ec1a67244eea8766b4ccdd3eff80c99a80a74373adb371da"
+    },
+    {
+      "path": "guest/repro.service",
+      "sha256": "18536e9c9659de47f7d52d62951dda699df2ef00b4a09a4241d6e1b0065d8348"
+    },
+    {
+      "path": "tests/repro.tftest.hcl",
+      "sha256": "05c5c465ee53bf6dfbd3c2fbe48aca6520ac79c06e1c1981e1e94fb8d1242e2c"
+    }
+  ]
+}

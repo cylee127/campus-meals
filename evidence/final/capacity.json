@@ -1,0 +1,242 @@
+{
+  "r10": {
+    "apps": 2,
+    "rps": 10,
+    "seconds_each": 600,
+    "individual": [
+      {
+        "offered": 6000,
+        "successes": 6000,
+        "successful_p95_ms": {
+          "menu": 53.61,
+          "order": 164.54,
+          "history": 163.08
+        },
+        "offered_orders": 1200,
+        "order_responses_ok": 1200,
+        "order_responses_missing_or_failed": 0,
+        "successful_orders_above_700_ms": 0,
+        "timely_successes": 1200,
+        "order_success_tps": 2.0,
+        "order_timely_success_tps": 2.0,
+        "shortfall_to_p95_count_at_fixed_successes": 0,
+        "latency_and_error_targets_met": true
+      },
+      {
+        "offered": 6000,
+        "successes": 6000,
+        "successful_p95_ms": {
+          "menu": 53.83,
+          "order": 162.57,
+          "history": 167.79
+        },
+        "offered_orders": 1200,
+        "order_responses_ok": 1200,
+        "order_responses_missing_or_failed": 0,
+        "successful_orders_above_700_ms": 0,
+        "timely_successes": 1200,
+        "order_success_tps": 2.0,
+        "order_timely_success_tps": 2.0,
+        "shortfall_to_p95_count_at_fixed_successes": 0,
+        "latency_and_error_targets_met": true
+      },
+      {
+        "offered": 6000,
+        "successes": 6000,
+        "successful_p95_ms": {
+          "menu": 53.26,
+          "order": 163.89,
+          "history": 172.99
+        },
+        "offered_orders": 1200,
+        "order_responses_ok": 1200,
+        "order_responses_missing_or_failed": 0,
+        "successful_orders_above_700_ms": 0,
+        "timely_successes": 1200,
+        "order_success_tps": 2.0,
+        "order_timely_success_tps": 2.0,
+        "shortfall_to_p95_count_at_fixed_successes": 0,
+        "latency_and_error_targets_met": true
+      }
+    ],
+    "pooled": {
+      "offered": 18000,
+      "successes": 18000,
+      "successful_p95_ms": {
+        "menu": 53.59,
+        "order": 164.07,
+        "history": 168.67
+      },
+      "offered_orders": 3600,
+      "order_responses_ok": 3600,
+      "order_responses_missing_or_failed": 0,
+      "successful_orders_above_700_ms": 0,
+      "timely_successes": 3600,
+      "order_success_tps": 2.0,
+      "order_timely_success_tps": 2.0,
+      "shortfall_to_p95_count_at_fixed_successes": 0,
+      "latency_and_error_targets_met": true
+    },
+    "all_three_meet_targets": true
+  },
+  "r100": {
+    "apps": 2,
+    "rps": 100,
+    "seconds_each": 600,
+    "individual": [
+      {
+        "offered": 60000,
+        "successes": 14992,
+        "successful_p95_ms": {
+          "menu": 2038.71,
+          "order": 2438.92,
+          "history": 2383.63
+        },
+        "offered_orders": 12000,
+        "order_responses_ok": 2992,
+        "order_responses_missing_or_failed": 9008,
+        "successful_orders_above_700_ms": 1284,
+        "timely_successes": 1708,
+        "order_success_tps": 4.9867,
+        "order_timely_success_tps": 2.8467,
+        "shortfall_to_p95_count_at_fixed_successes": 1135,
+        "latency_and_error_targets_met": false
+      },
+      {
+        "offered": 60000,
+        "successes": 12111,
+        "successful_p95_ms": {
+          "menu": 1596.38,
+          "order": 1865.4,
+          "history": 1866.89
+        },
+        "offered_orders": 12000,
+        "order_responses_ok": 2409,
+        "order_responses_missing_or_failed": 9591,
+        "successful_orders_above_700_ms": 803,
+        "timely_successes": 1606,
+        "order_success_tps": 4.015,
+        "order_timely_success_tps": 2.6767,
+        "shortfall_to_p95_count_at_fixed_successes": 683,
+        "latency_and_error_targets_met": false
+      },
+      {
+        "offered": 60000,
+        "successes": 14395,
+        "successful_p95_ms": {
+          "menu": 1956.51,
+          "order": 2097.79,
+          "history": 2189.53
+        },
+        "offered_orders": 12000,
+        "order_responses_ok": 2872,
+        "order_responses_missing_or_failed": 9128,
+        "successful_orders_above_700_ms": 872,
+        "timely_successes": 2000,
+        "order_success_tps": 4.7867,
+        "order_timely_success_tps": 3.3333,
+        "shortfall_to_p95_count_at_fixed_successes": 729,
+        "latency_and_error_targets_met": false
+      }
+    ],
+    "pooled": {
+      "offered": 180000,
+      "successes": 41498,
+      "successful_p95_ms": {
+        "menu": 1905.56,
+        "order": 2211.83,
+        "history": 2192.93
+      },
+      "offered_orders": 36000,
+      "order_responses_ok": 8273,
+      "order_responses_missing_or_failed": 27727,
+      "successful_orders_above_700_ms": 2959,
+      "timely_successes": 5314,
+      "order_success_tps": 4.5961,
+      "order_timely_success_tps": 2.9522,
+      "shortfall_to_p95_count_at_fixed_successes": 2546,
+      "latency_and_error_targets_met": false
+    },
+    "all_three_meet_targets": false
+  },
+  "growth": {
+    "apps": 3,
+    "rps": 100,
+    "seconds_each": 600,
+    "individual": [
+      {
+        "offered": 60000,
+        "successes": 60000,
+        "successful_p95_ms": {
+          "menu": 285.54,
+          "order": 793.14,
+          "history": 764.11
+        },
+        "offered_orders": 12000,
+        "order_responses_ok": 12000,
+        "order_responses_missing_or_failed": 0,
+        "successful_orders_above_700_ms": 776,
+        "timely_successes": 11224,
+        "order_success_tps": 20.0,
+        "order_timely_success_tps": 18.7067,
+        "shortfall_to_p95_count_at_fixed_successes": 176,
+        "latency_and_error_targets_met": false
+      },
+      {
+        "offered": 60000,
+        "successes": 60000,
+        "successful_p95_ms": {
+          "menu": 284.57,
+          "order": 786.86,
+          "history": 782.71
+        },
+        "offered_orders": 12000,
+        "order_responses_ok": 12000,
+        "order_responses_missing_or_failed": 0,
+        "successful_orders_above_700_ms": 823,
+        "timely_successes": 11177,
+        "order_success_tps": 20.0,
+        "order_timely_success_tps": 18.6283,
+        "shortfall_to_p95_count_at_fixed_successes": 223,
+        "latency_and_error_targets_met": false
+      },
+      {
+        "offered": 60000,
+        "successes": 60000,
+        "successful_p95_ms": {
+          "menu": 256.54,
+          "order": 744.42,
+          "history": 736.46
+        },
+        "offered_orders": 12000,
+        "order_responses_ok": 12000,
+        "order_responses_missing_or_failed": 0,
+        "successful_orders_above_700_ms": 686,
+        "timely_successes": 11314,
+        "order_success_tps": 20.0,
+        "order_timely_success_tps": 18.8567,
+        "shortfall_to_p95_count_at_fixed_successes": 86,
+        "latency_and_error_targets_met": false
+      }
+    ],
+    "pooled": {
+      "offered": 180000,
+      "successes": 180000,
+      "successful_p95_ms": {
+        "menu": 275.2,
+        "order": 774.17,
+        "history": 764.54
+      },
+      "offered_orders": 36000,
+      "order_responses_ok": 36000,
+      "order_responses_missing_or_failed": 0,
+      "successful_orders_above_700_ms": 2285,
+      "timely_successes": 33715,
+      "order_success_tps": 20.0,
+      "order_timely_success_tps": 18.7306,
+      "shortfall_to_p95_count_at_fixed_successes": 485,
+      "latency_and_error_targets_met": false
+    },
+    "all_three_meet_targets": false
+  }
+}

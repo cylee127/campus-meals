@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "role": "ops-01",
+  "action": "cleanup",
+  "observed_utc": "2026-12-09T05:45:13.604005+00:00",
+  "boot_sha256": "37aeef2e383080ae708054eddfa775d0a11eeebe9dc707428477264a819e3e88",
+  "temporary_account_group_home_grant_helper_absent": true,
+  "active_auth_files_restored_verified_on_guest": true,
+  "console_verified_before_cleanup": true,
+  "operation_lock_released": true
+}

@@ -1,0 +1,394 @@
+{
+  "schema": 1,
+  "project": "campus-meals",
+  "date_kst": "2026-12-12",
+  "condition": {
+    "rps": 100,
+    "seed": 731,
+    "users": 1000,
+    "menu_order_history_pct": [
+      70,
+      20,
+      10
+    ],
+    "warmup_s": 120,
+    "measurement_s": 600,
+    "timeout_s": 4,
+    "automatic_retries": 0,
+    "benchmark_only": true,
+    "app_count": 3,
+    "workers_per_app": 2,
+    "threads_per_worker": 4
+  },
+  "trials": {
+    "off": {
+      "start_utc": "2026-12-12T13:21:30.214200+00:00",
+      "samples_sha256": "ddf1a0ac41f984e9a49d3b987b87a5137e3b901a5fd4e10ebf91108a57d0cab0",
+      "calls": 60000,
+      "successful": 60000,
+      "failed": 0,
+      "tps": 20.0,
+      "latency_ms": {
+        "menu": {
+          "p50": 13.34,
+          "p95": 265.92,
+          "p99": 732.38
+        },
+        "order": {
+          "p50": 131.93,
+          "p95": 776.08,
+          "p99": 1310.61
+        },
+        "history": {
+          "p50": 131.12,
+          "p95": 807.89,
+          "p99": 1277.03
+        }
+      },
+      "orders_over_700": 764,
+      "slow_during_slow_menu_seconds": 675,
+      "cpu_1m": {
+        "app-03": {
+          "n": 36,
+          "mean": 65.82,
+          "peak": 77.9
+        },
+        "db-primary": {
+          "n": 36,
+          "mean": 18.46,
+          "peak": 20.32
+        },
+        "db-replica": {
+          "n": 36,
+          "mean": 3.14,
+          "peak": 4.28
+        },
+        "edge-app-01": {
+          "n": 36,
+          "mean": 84.1,
+          "peak": 90.1
+        },
+        "edge-app-02": {
+          "n": 36,
+          "mean": 70.12,
+          "peak": 77.18
+        },
+        "ops-01": {
+          "n": 36,
+          "mean": 6.5,
+          "peak": 10.66
+        }
+      },
+      "primary_interval_seconds": 555.5,
+      "primary_deltas": {
+        "Connections": 35975,
+        "Innodb_row_lock_waits": 172,
+        "Innodb_row_lock_time": 924,
+        "Slow_queries": 0,
+        "Aborted_connects": 0
+      },
+      "total_committed_including_warmup": 14400,
+      "raw_bundle_sha256": "77bc01c31e730d3ed5dfc01e438baf763c8d85faa792de5e09db8e2a1fa2fa80",
+      "warmup_successful": 12000,
+      "ordered_per_measurement": 12000,
+      "loadgen_requests_including_login": 73001
+    },
+    "on": {
+      "start_utc": "2026-12-12T13:56:30.217854+00:00",
+      "samples_sha256": "df411b6ebae59f520e323c7c3d312cd8827aabf32a87a69fbea17bc2b87c34b8",
+      "calls": 60000,
+      "successful": 60000,
+      "failed": 0,
+      "tps": 20.0,
+      "latency_ms": {
+        "menu": {
+          "p50": 13.15,
+          "p95": 243.79,
+          "p99": 682.35
+        },
+        "order": {
+          "p50": 124.4,
+          "p95": 731.27,
+          "p99": 1206.42
+        },
+        "history": {
+          "p50": 121.16,
+          "p95": 727.22,
+          "p99": 1258.84
+        }
+      },
+      "orders_over_700": 674,
+      "slow_during_slow_menu_seconds": 584,
+      "cpu_1m": {
+        "app-03": {
+          "n": 36,
+          "mean": 62.7,
+          "peak": 72.86
+        },
+        "db-primary": {
+          "n": 36,
+          "mean": 18.35,
+          "peak": 19.87
+        },
+        "db-replica": {
+          "n": 36,
+          "mean": 3.28,
+          "peak": 4.3
+        },
+        "edge-app-01": {
+          "n": 36,
+          "mean": 83.94,
+          "peak": 87.82
+        },
+        "edge-app-02": {
+          "n": 36,
+          "mean": 68.11,
+          "peak": 71.58
+        },
+        "ops-01": {
+          "n": 36,
+          "mean": 6.33,
+          "peak": 10.42
+        }
+      },
+      "primary_interval_seconds": 542.8,
+      "primary_deltas": {
+        "Connections": 35078,
+        "Innodb_row_lock_waits": 216,
+        "Innodb_row_lock_time": 1074,
+        "Slow_queries": 0,
+        "Aborted_connects": 0
+      },
+      "total_committed_including_warmup": 14400,
+      "raw_bundle_sha256": "c971632589ff8de35b590844a46b30dfc006dba57de7b91dfb201298d7cc1c3a",
+      "warmup_successful": 12000,
+      "ordered_per_measurement": 12000,
+      "loadgen_requests_including_login": 73001
+    }
+  },
+  "diagnostic": {
+    "total": 12000,
+    "handler_over_700": 198,
+    "connect_fraction_pct": 91.24,
+    "slow_connect_fraction_pct": 93.12,
+    "sql_calls": 132000,
+    "write_retries": 0,
+    "rollbacks": 0,
+    "timings": {
+      "auth_connect": {
+        "calls": 12000,
+        "mean_ms": 88.9,
+        "p95_lower_exclusive": 200,
+        "p95_upper_inclusive": 300,
+        "slow_handler_mean_ms": 379.874
+      },
+      "session_read": {
+        "calls": 12000,
+        "mean_ms": 0.984,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 2.723
+      },
+      "auth_commit": {
+        "calls": 12000,
+        "mean_ms": 1.007,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 3.789
+      },
+      "auth": {
+        "calls": 12000,
+        "mean_ms": 92.195,
+        "p95_lower_exclusive": 200,
+        "p95_upper_inclusive": 300,
+        "slow_handler_mean_ms": 392.262
+      },
+      "write_connect": {
+        "calls": 12000,
+        "mean_ms": 87.412,
+        "p95_lower_exclusive": 200,
+        "p95_upper_inclusive": 300,
+        "slow_handler_mean_ms": 360.622
+      },
+      "key_reserve": {
+        "calls": 12000,
+        "mean_ms": 0.899,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 2.014
+      },
+      "key_lock": {
+        "calls": 12000,
+        "mean_ms": 0.873,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 2.259
+      },
+      "menu_lookup": {
+        "calls": 12000,
+        "mean_ms": 0.846,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 2.87
+      },
+      "menu_lock": {
+        "calls": 12000,
+        "mean_ms": 1.091,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 3.583
+      },
+      "stock_lock": {
+        "calls": 12000,
+        "mean_ms": 0.884,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 2.687
+      },
+      "stock_update": {
+        "calls": 12000,
+        "mean_ms": 0.991,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 3.235
+      },
+      "order_insert": {
+        "calls": 12000,
+        "mean_ms": 0.868,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 2.138
+      },
+      "key_link": {
+        "calls": 12000,
+        "mean_ms": 0.809,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 1.957
+      },
+      "event_insert": {
+        "calls": 12000,
+        "mean_ms": 0.731,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 1.809
+      },
+      "order_read": {
+        "calls": 12000,
+        "mean_ms": 0.936,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 2.144
+      },
+      "write_commit": {
+        "calls": 12000,
+        "mean_ms": 1.898,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 4.79
+      },
+      "write": {
+        "calls": 12000,
+        "mean_ms": 99.572,
+        "p95_lower_exclusive": 200,
+        "p95_upper_inclusive": 300,
+        "slow_handler_mean_ms": 394.8
+      },
+      "response": {
+        "calls": 12000,
+        "mean_ms": 0.329,
+        "p95_lower_exclusive": 1,
+        "p95_upper_inclusive": 5,
+        "slow_handler_mean_ms": 1.702
+      },
+      "handler": {
+        "calls": 12000,
+        "mean_ms": 193.238,
+        "p95_lower_exclusive": 500,
+        "p95_upper_inclusive": 600,
+        "slow_handler_mean_ms": 795.221
+      }
+    },
+    "window_start_utc": "2026-12-12T13:56:00+00:00",
+    "complete_minutes": 12,
+    "workers": 6,
+    "worker_minutes": 72,
+    "orders_by_app": {
+      "edge-app-02": 4035,
+      "app-03": 3942,
+      "edge-app-01": 4023
+    }
+  },
+  "phases_completed_utc": {
+    "setup": "2026-12-12T12:48:31.541250+00:00",
+    "to-benchmark": "2026-12-12T12:51:29.334485+00:00",
+    "reset-growth-1": "2026-12-12T12:54:17.309712+00:00",
+    "growth-1": "2026-12-12T13:35:19.940018+00:00",
+    "reset-growth-2": "2026-12-12T13:38:07.796866+00:00",
+    "growth-2": "2026-12-12T14:11:11.253360+00:00",
+    "reset-final": "2026-12-12T14:13:55.143401+00:00",
+    "to-work": "2026-12-12T14:16:47.998552+00:00",
+    "finish": "2026-12-12T14:17:16.451453+00:00"
+  },
+  "after": {
+    "observed_utc": "2026-12-12T14:17:51.578532+00:00",
+    "counts": {
+      "networks": 3,
+      "volumes": 15,
+      "public_ips": 2,
+      "rules": 8,
+      "egress": 3
+    },
+    "project_unchanged_in_cloud_inventory": 7,
+    "boot_preserved": 7,
+    "profile": "work",
+    "original_images": 3,
+    "measured_apps": 0,
+    "loadgen_auth_removed": true,
+    "db_match": true,
+    "replication_lag_s": 0,
+    "work_orders": 11,
+    "benchmark_orders": 100000,
+    "periodic_backup_timers_ok": 2,
+    "healthy_prometheus_targets": 6,
+    "healthy_rules": 25,
+    "alerts": 0,
+    "grafana_query_checks": 14,
+    "internal_recovery_files_verified": 439,
+    "protected_vm_inventory_preserved": true
+  },
+  "first_stop": {
+    "stage": "preload",
+    "reason": "FileExistsError",
+    "http": 0,
+    "orders": 0,
+    "reverse_restore": true,
+    "ownership_checked": true
+  },
+  "local_regression": {
+    "ruff": true,
+    "format_files": 183,
+    "mypy_groups": 9,
+    "passed": 2528,
+    "skipped": 4,
+    "separate_mariadb_passed": 4,
+    "separate_redis_offline_passed": 1
+  },
+  "original_connections_local": {
+    "201": {
+      "physical_connections": 2,
+      "commits": 2,
+      "closed": true
+    },
+    "200": {
+      "physical_connections": 2,
+      "commits": 2,
+      "closed": true
+    },
+    "403": {
+      "physical_connections": 1,
+      "commits": 1,
+      "closed": true
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+ "service_date": "2026-12-13",
+ "app_count": 3,
+ "scope": "isolated benchmark on three project VMs",
+ "growth_reference_workload": {
+  "seed": 731,
+  "target_rps": 100,
+  "active_students": 1000,
+  "mix_percent": {
+   "menu": 70,
+   "order": 20,
+   "history": 10
+  },
+  "warmup_seconds": 120,
+  "measurement_seconds": 600
+ },
+ "cache": {
+  "enabled": true,
+  "ttl_ms": 2000,
+  "reset": "benchmark-namespace-only"
+ },
+ "backup": {
+  "required": true,
+  "interval_seconds": 300,
+  "phase_seconds": 0,
+  "retain_latest": 3,
+  "retain_days": 2
+ },
+ "changed": [
+  "image_id",
+  "baseline"
+ ],
+ "phase_utc": {
+  "setup": "2026-12-13T01:04:59.962654+00:00",
+  "to-benchmark": "2026-12-13T01:07:55.485592+00:00",
+  "reset-final": "2026-12-13T04:50:36.194330+00:00",
+  "to-work": "2026-12-13T04:53:16.503761+00:00",
+  "finish": "2026-12-13T04:53:44.297774+00:00"
+ },
+ "first_reset_stopped_before_restore": {
+  "format": 1,
+  "profile": "benchmark",
+  "status": "failed_blocked",
+  "events": [
+   "preflight_verified",
+   "traffic_blocked",
+   "operator_review_required"
+  ],
+  "error_type": "RemoteError",
+  "maintenance_confirmed": true
+ },
+ "managed_files_before_after": [
+  439,
+  439
+ ],
+ "temporary_db_transfer_auth_removed": true,
+ "temporary_generator_auth_removed": true,
+ "no_running_units": true,
+ "reboot": false,
+ "prior_images_restored": true,
+ "work_and_benchmark_equal_to_start": true,
+ "row_counts_before_and_after": {
+  "work": {
+   "daily_inventory": 133,
+   "idempotency_requests": 21,
+   "menus": 66,
+   "order_events": 60,
+   "orders": 21,
+   "restaurants": 5,
+   "sessions": 0,
+   "users": 2
+  },
+  "benchmark": {
+   "daily_inventory": 335,
+   "idempotency_requests": 100000,
+   "menus": 66,
+   "order_events": 400000,
+   "orders": 100000,
+   "restaurants": 5,
+   "sessions": 0,
+   "users": 1002
+  }
+ },
+ "work_and_benchmark_grants_checked": 6,
+ "final_reset": {
+  "result": "committed",
+  "cleared_apps": [
+   "edge-app-01",
+   "edge-app-02",
+   "app-03"
+  ],
+  "baseline_match": true,
+  "work_preserved": true,
+  "replica_match": true,
+  "backup_active": true,
+  "finished": "2026-12-13T04:50:36.194330+00:00"
+ },
+ "ordered_trials": [
+  "growth-1",
+  "growth-2",
+  "growth-3",
+  "peak-10",
+  "peak-25",
+  "peak-50",
+  "peak-100",
+  "confirm-100"
+ ],
+ "inputs": 121
+}

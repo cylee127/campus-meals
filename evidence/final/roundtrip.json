@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "sequence": [
+    [
+      "app-03",
+      "off"
+    ],
+    [
+      "edge-app-02",
+      "off"
+    ],
+    [
+      "edge-app-01",
+      "off"
+    ],
+    [
+      "app-03",
+      "on"
+    ],
+    [
+      "edge-app-02",
+      "on"
+    ],
+    [
+      "edge-app-01",
+      "on"
+    ],
+    [
+      "edge-app-01",
+      "original"
+    ],
+    [
+      "edge-app-02",
+      "original"
+    ],
+    [
+      "app-03",
+      "original"
+    ]
+  ],
+  "unchanged_support": 7,
+  "original": "p4-3ab24cba1bff709e",
+  "candidate": "p4-10cf68007c35b191",
+  "off_records": 0,
+  "on_records": 6,
+  "created_connections": {
+    "opened": 3,
+    "reused": 3
+  },
+  "on_workers": 6,
+  "stages": 19,
+  "sql_calls": 45,
+  "on_created": 3,
+  "on_replays": 3,
+  "total_created": 6,
+  "total_replays": 6,
+  "orders": 6,
+  "events": 6,
+  "idempotency": 6,
+  "stock_used": 6,
+  "inventory_mismatches": 0,
+  "work_tables_unchanged": true,
+  "benchmark_preserved_across_each_change": true,
+  "restored": true,
+  "removed": true
+}

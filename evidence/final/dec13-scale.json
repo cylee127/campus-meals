@@ -1,0 +1,252 @@
+{
+ "started": "2026-12-13T04:55:21.501746+00:00",
+ "before": {
+  "work": {
+   "daily_inventory": 133,
+   "idempotency_requests": 21,
+   "menus": 66,
+   "order_events": 60,
+   "orders": 21,
+   "restaurants": 5,
+   "sessions": 0,
+   "users": 2
+  },
+  "benchmark": {
+   "daily_inventory": 335,
+   "idempotency_requests": 100000,
+   "menus": 66,
+   "order_events": 400000,
+   "orders": 100000,
+   "restaurants": 5,
+   "sessions": 0,
+   "users": 1002
+  }
+ },
+ "before_monitor": {
+  "up": 6,
+  "rules": {
+   "healthy": 25,
+   "alerts_active_or_pending": 0,
+   "ingress_coverage": 1,
+   "ingress_collectors": 2
+  },
+  "grafana_queries": 14
+ },
+ "three_before": {
+  "backends": {
+   "edge-app-01": {
+    "edge-app-01": 10,
+    "edge-app-02": 10,
+    "app-03": 10
+   },
+   "edge-app-02": {
+    "edge-app-01": 10,
+    "edge-app-02": 10,
+    "app-03": 10
+   }
+  },
+  "monitor": {
+   "up": 6,
+   "rules": {
+    "healthy": 25,
+    "alerts_active_or_pending": 0,
+    "ingress_coverage": 1,
+    "ingress_collectors": 2
+   },
+   "grafana_queries": 14
+  },
+  "orders_visible": 21,
+  "one_session": true,
+  "at": "2026-12-13T04:56:02.309526+00:00"
+ },
+ "two": {
+  "backends": {
+   "edge-app-01": {
+    "edge-app-02": 15,
+    "edge-app-01": 15
+   },
+   "edge-app-02": {
+    "edge-app-02": 15,
+    "edge-app-01": 15
+   }
+  },
+  "monitor": {
+   "up": 6,
+   "rules": {
+    "healthy": 25,
+    "alerts_active_or_pending": 0,
+    "ingress_coverage": 1,
+    "ingress_collectors": 2
+   },
+   "grafana_queries": 14
+  },
+  "orders_visible": 21,
+  "one_session": true,
+  "at": "2026-12-13T04:56:30.716397+00:00"
+ },
+ "three_after": {
+  "backends": {
+   "edge-app-01": {
+    "app-03": 10,
+    "edge-app-01": 10,
+    "edge-app-02": 10
+   },
+   "edge-app-02": {
+    "app-03": 10,
+    "edge-app-01": 10,
+    "edge-app-02": 10
+   }
+  },
+  "monitor": {
+   "up": 6,
+   "rules": {
+    "healthy": 25,
+    "alerts_active_or_pending": 0,
+    "ingress_coverage": 1,
+    "ingress_collectors": 2
+   },
+   "grafana_queries": 14
+  },
+  "orders_visible": 21,
+  "one_session": true,
+  "at": "2026-12-13T04:57:01.147362+00:00"
+ },
+ "after": {
+  "work": {
+   "daily_inventory": 133,
+   "idempotency_requests": 21,
+   "menus": 66,
+   "order_events": 60,
+   "orders": 21,
+   "restaurants": 5,
+   "sessions": 0,
+   "users": 2
+  },
+  "benchmark": {
+   "daily_inventory": 335,
+   "idempotency_requests": 100000,
+   "menus": 66,
+   "order_events": 400000,
+   "orders": 100000,
+   "restaurants": 5,
+   "sessions": 0,
+   "users": 1002
+  }
+ },
+ "original_hashes_restored": true,
+ "vm_membership_changed": false,
+ "logout_proved_401": true,
+ "ended": "2026-12-13T04:57:12.648445+00:00",
+ "configuration_checks": [
+  {
+   "ok": true,
+   "phase": "check",
+   "role": "edge-app-01",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": false,
+   "at": 1797137735.5203881
+  },
+  {
+   "ok": true,
+   "phase": "check",
+   "role": "edge-app-02",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": false,
+   "at": 1797137737.3773756
+  },
+  {
+   "ok": true,
+   "phase": "save",
+   "role": "edge-app-01",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137738.8587399
+  },
+  {
+   "ok": true,
+   "phase": "save",
+   "role": "edge-app-02",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137739.7265882
+  },
+  {
+   "ok": true,
+   "phase": "shrink",
+   "role": "edge-app-02",
+   "nginx_test": true,
+   "members": 2,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137765.3546937
+  },
+  {
+   "ok": true,
+   "phase": "shrink",
+   "role": "edge-app-01",
+   "nginx_test": true,
+   "members": 2,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137768.6434095
+  },
+  {
+   "ok": true,
+   "phase": "expand",
+   "role": "edge-app-01",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137793.604416
+  },
+  {
+   "ok": true,
+   "phase": "expand",
+   "role": "edge-app-02",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137796.7225652
+  },
+  {
+   "ok": true,
+   "phase": "verify",
+   "role": "edge-app-01",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137797.8657448
+  },
+  {
+   "ok": true,
+   "phase": "verify",
+   "role": "edge-app-02",
+   "nginx_test": true,
+   "members": 3,
+   "web_unchanged": true,
+   "hash_matches": true,
+   "backup_verified": true,
+   "at": 1797137798.9677098
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "work": {
+    "tables": {
+      "daily_inventory": 67,
+      "idempotency_requests": 11,
+      "menus": 66,
+      "order_events": 30,
+      "orders": 11,
+      "restaurants": 5,
+      "sessions": 0,
+      "users": 2
+    },
+    "service_date": "2026-12-13",
+    "today": 0,
+    "inventory_mismatches": 0,
+    "supply": 0,
+    "remaining": 0,
+    "ordered_today_net": 0
+  },
+  "benchmark": {
+    "tables": {
+      "daily_inventory": 269,
+      "idempotency_requests": 100000,
+      "menus": 66,
+      "order_events": 400000,
+      "orders": 100000,
+      "restaurants": 5,
+      "sessions": 0,
+      "users": 1002
+    },
+    "service_date": "2026-12-13",
+    "today": 0,
+    "inventory_mismatches": 0,
+    "supply": 0,
+    "remaining": 0,
+    "ordered_today_net": 0
+  }
+}

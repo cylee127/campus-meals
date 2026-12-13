@@ -1,0 +1,107 @@
+{
+  "scope": "isolated local Docker only",
+  "previous_success": {
+    "rpo_ms": 2344,
+    "rto_ms": 15507
+  },
+  "attempts": [
+    {
+      "case": "a",
+      "status": "REJECTED status table",
+      "milestones_ms": {
+        "orders_placed": 19373,
+        "backends_2": 37101,
+        "backends_3": 46803,
+        "snapshot_start": 47535,
+        "snapshot_finish": 47805,
+        "impact": 49764,
+        "both_blocked": 50462,
+        "restored": 52262
+      }
+    },
+    {
+      "case": "b",
+      "status": "REJECTED column labels",
+      "milestones_ms": {
+        "orders_placed": 19092,
+        "backends_2": 36660,
+        "backends_3": 46362,
+        "snapshot_start": 47101,
+        "snapshot_finish": 47351,
+        "impact": 49255,
+        "both_blocked": 49972,
+        "restored": 51674
+      }
+    },
+    {
+      "case": "c",
+      "status": "PASS previous implementation",
+      "milestones_ms": {
+        "orders_placed": 18795,
+        "backends_2": 36401,
+        "backends_3": 46701,
+        "snapshot_start": 47631,
+        "snapshot_finish": 47958,
+        "impact": 49975,
+        "both_blocked": 50768,
+        "restored": 52652,
+        "replication": 54522,
+        "reopened": 61013,
+        "checked": 65482,
+        "backup_verified": 65628
+      }
+    },
+    {
+      "case": "d",
+      "status": "FAILED recovery client, cause undetermined",
+      "milestones_ms": {
+        "orders_placed": 19966,
+        "backends_2": 43399,
+        "backends_3": 54580,
+        "snapshot_start": 55292,
+        "snapshot_finish": 55663,
+        "impact": 57906,
+        "both_blocked": 58756,
+        "restored": 60728,
+        "replication": 62535,
+        "reopened": 70633
+      }
+    },
+    {
+      "case": "e",
+      "status": "PASS gated",
+      "milestones_ms": {
+        "orders_placed": 20182,
+        "backends_2": 38717,
+        "backends_3": 48959,
+        "snapshot_start": 49691,
+        "snapshot_finish": 49972,
+        "impact": 52009,
+        "both_blocked": 52801,
+        "restored": 54613,
+        "replication": 56273,
+        "reopened": 67115,
+        "checked": 71828,
+        "backup_verified": 71971
+      }
+    },
+    {
+      "case": "f",
+      "status": "PASS gated in extracted copy",
+      "milestones_ms": {
+        "orders_placed": 20342,
+        "backends_2": 40094,
+        "backends_3": 53503,
+        "snapshot_start": 54402,
+        "snapshot_finish": 54773,
+        "impact": 57230,
+        "both_blocked": 57957,
+        "restored": 59763,
+        "replication": 61670,
+        "reopened": 72849,
+        "checked": 77695,
+        "backup_verified": 77855
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img" aria-labelledby="name"><title id="name">같은 진입점으로 보낸 조회 60건의 분산 결과</title>
+<defs><marker id="arr" markerWidth="9" markerHeight="8" refX="8.4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="#222" d="M0,0 L9,4 L0,8 Z"/></marker></defs>
+<rect width="1080" height="360" fill="#fff"/>
+<g font-family="Malgun Gothic, Noto Sans KR, sans-serif">
+<text x="4" y="26" font-size="22" font-weight="700" fill="#161616" text-anchor="start">로컬 주문 조회 응답 수 (건)</text>
+<rect x="408" y="11" width="27" height="19" stroke="#555555" stroke-width="1" fill="#e5e9ec"/>
+<text x="446" y="28" font-size="20" font-weight="400" fill="#161616" text-anchor="start">edge-app-01</text>
+<rect x="632" y="11" width="27" height="19" stroke="#555555" stroke-width="1" fill="#a8b7be"/>
+<text x="670" y="28" font-size="20" font-weight="400" fill="#161616" text-anchor="start">edge-app-02</text>
+<rect x="856" y="11" width="27" height="19" stroke="#555555" stroke-width="1" fill="#4b5b64"/>
+<text x="894" y="28" font-size="20" font-weight="400" fill="#161616" text-anchor="start">app-03</text>
+<text x="137" y="86" font-size="21" font-weight="400" fill="#161616" text-anchor="end">기본 3대</text>
+<rect x="161" y="59" width="266" height="38" stroke="#555555" stroke-width="1.4" fill="#e5e9ec"/>
+<text x="294.0" y="85" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">20</text>
+<rect x="427" y="59" width="266" height="38" stroke="#555555" stroke-width="1.4" fill="#a8b7be"/>
+<text x="560.0" y="85" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">20</text>
+<rect x="693" y="59" width="266" height="38" stroke="#555555" stroke-width="1.4" fill="#4b5b64"/>
+<text x="826.0" y="85" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">20</text>
+<text x="1017" y="86" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">60건</text>
+<text x="137" y="157" font-size="21" font-weight="400" fill="#161616" text-anchor="end">축소 2대</text>
+<rect x="161" y="130" width="399" height="38" stroke="#555555" stroke-width="1.4" fill="#e5e9ec"/>
+<text x="360.5" y="156" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">30</text>
+<rect x="560" y="130" width="399" height="38" stroke="#555555" stroke-width="1.4" fill="#a8b7be"/>
+<text x="759.5" y="156" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">30</text>
+<text x="1017" y="157" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">60건</text>
+<text x="137" y="228" font-size="21" font-weight="400" fill="#161616" text-anchor="end">복귀 3대</text>
+<rect x="161" y="201" width="266" height="38" stroke="#555555" stroke-width="1.4" fill="#e5e9ec"/>
+<text x="294.0" y="227" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">20</text>
+<rect x="427" y="201" width="266" height="38" stroke="#555555" stroke-width="1.4" fill="#a8b7be"/>
+<text x="560.0" y="227" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">20</text>
+<rect x="693" y="201" width="266" height="38" stroke="#555555" stroke-width="1.4" fill="#4b5b64"/>
+<text x="826.0" y="227" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">20</text>
+<text x="1017" y="228" font-size="20" font-weight="400" fill="#161616" text-anchor="middle">60건</text>
+<polyline points="161.0,256 161.0,264" stroke="#555555" stroke-width="1.8" fill="none"/>
+<text x="161.0" y="288" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">0</text>
+<polyline points="294.0,256 294.0,264" stroke="#555555" stroke-width="1.8" fill="none"/>
+<text x="294.0" y="288" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">10</text>
+<polyline points="427.0,256 427.0,264" stroke="#555555" stroke-width="1.8" fill="none"/>
+<text x="427.0" y="288" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">20</text>
+<polyline points="560.0,256 560.0,264" stroke="#555555" stroke-width="1.8" fill="none"/>
+<text x="560.0" y="288" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">30</text>
+<polyline points="693.0,256 693.0,264" stroke="#555555" stroke-width="1.8" fill="none"/>
+<text x="693.0" y="288" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">40</text>
+<polyline points="826.0,256 826.0,264" stroke="#555555" stroke-width="1.8" fill="none"/>
+<text x="826.0" y="288" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">50</text>
+<polyline points="959.0,256 959.0,264" stroke="#555555" stroke-width="1.8" fill="none"/>
+<text x="959.0" y="288" font-size="18" font-weight="400" fill="#161616" text-anchor="middle">60</text>
+<polyline points="161,256 959,256" stroke="#161616" stroke-width="1.8" fill="none"/>
+<text x="5" y="331" font-size="19" font-weight="400" fill="#161616" text-anchor="start">두 진입점의 분포는 같았다. 세 단계에서 받은 360건을 집계했고 변경 중 조회 25건은 별도로 기록했다.</text>
+</g></svg>

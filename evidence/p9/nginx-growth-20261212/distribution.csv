@@ -1,0 +1,7 @@
+ingress,backend,http_200,ingress_total,path
+edge-app-01,edge-app-01,10,30,/api/menus
+edge-app-01,edge-app-02,10,30,/api/menus
+edge-app-01,app-03,10,30,/api/menus
+edge-app-02,edge-app-01,10,30,/api/menus
+edge-app-02,edge-app-02,10,30,/api/menus
+edge-app-02,app-03,10,30,/api/menus

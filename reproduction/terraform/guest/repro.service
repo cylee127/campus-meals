@@ -1,0 +1,16 @@
+[Unit]
+Description=Campus Meals isolated reproduction probe
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -IB /opt/repro/probe.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

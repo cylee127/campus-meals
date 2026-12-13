@@ -1,0 +1,11 @@
+# W9. Keep actual credentials in a local, ignored tfvars file. Replace the catalog and route examples.
+api_key    = "<W9_API_KEY>"
+secret_key = "<W9_SECRET_KEY>"
+zone       = "00000000-0000-4000-8000-000000000001"
+catalog = {
+  ubuntu_2404      = "00000000-0000-4000-8000-000000000002"
+  small            = "00000000-0000-4000-8000-000000000003"
+  isolated_network = "00000000-0000-4000-8000-000000000004"
+}
+cidr     = "172.31.43.0/24"
+occupied = ["10.10.0.0/16", "172.31.42.0/24"]

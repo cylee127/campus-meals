@@ -1,0 +1,14 @@
+{
+  "services": {
+    "web": {
+      "image": "${TIMING_IMAGE:?}",
+      "environment": {
+        "APP_VERSION": "${TIMING_VERSION:?}",
+        "ORDER_TIMING": "${TIMING_ENABLED:?}",
+        "ORDER_TIMING_RUN": "${TIMING_RUN:?}",
+        "ORDER_TIMING_FROM": "${TIMING_FROM:?}",
+        "ORDER_TIMING_MINUTES": "${TIMING_MINUTES:?}"
+      }
+    }
+  }
+}

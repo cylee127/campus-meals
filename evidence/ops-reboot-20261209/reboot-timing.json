@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "requested_utc": "2026-12-09T05:38:31.086102+00:00",
+  "first_new_boot_ssh_observation_utc": "2026-12-09T05:38:56.440232+00:00",
+  "ssh_observed_return_seconds": 25.354,
+  "data_and_services_verified_utc": "2026-12-09T05:39:10.228321+00:00",
+  "post_verification_seconds": 39.142,
+  "exact_ssh_outage_measured": false,
+  "service_rto_claimed": false,
+  "reboot_requests_sent": 1
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Verify the local synthetic order after cloud-init
+Wants=repro.service
+After=cloud-final.service repro.service getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -IB /opt/repro/report.py
+TimeoutStartSec=55
+
+[Install]
+WantedBy=multi-user.target

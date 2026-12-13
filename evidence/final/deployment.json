@@ -1,0 +1,91 @@
+{
+  "source": "Applied project changes only. Account-specific addresses and identifiers omitted.",
+  "initial_20261128": {
+    "created": {
+      "isolated_network": 1,
+      "vm": 5,
+      "data_disk": 1
+    },
+    "changed": 0,
+    "deleted": 0,
+    "source": "evidence/p3/cloud-deployment.md"
+  },
+  "loadgen_20261211": {
+    "status": "PASS",
+    "apply_exit": 0,
+    "reviewed_plan_sha256": "725a4de8e6b65903187e7f96075dad27411998baf36da8b79eb3172916a24c5d",
+    "started_utc": "2026-12-11T13:07:10.247669+00:00",
+    "verified_utc": "2026-12-11T13:13:51.680924+00:00",
+    "create": 2,
+    "update": 0,
+    "replace": 0,
+    "delete": 0,
+    "existing_managed_state_resources_identical": 10,
+    "root_disk_gib": 20,
+    "postapply_plan_exit": 0,
+    "postapply_plan_changes": 0,
+    "approved_loadgen_inputs_persisted": true,
+    "nonproject_resources_changed": 0
+  },
+  "app03_20261212": {
+    "candidate": {
+      "observed_utc": "2026-12-12T01:11:24.734758+00:00",
+      "exit": 2,
+      "version": "1.13.5",
+      "app_count": 3,
+      "app03_ntp_egress_enabled": true,
+      "created": [
+        "cloudstack_egress_firewall.app03_ntp[0]",
+        "cloudstack_instance.node[\"app-03\"]"
+      ],
+      "existing_no_op": 12,
+      "existing_attributes_equal": true,
+      "update": 0,
+      "delete": 0,
+      "replace": 0,
+      "drift": 0,
+      "output_changes": [
+        "inventory"
+      ],
+      "inspected_plan_sha256": "b0ec7ba8cbf197ce393eb2812fc8aa7188c8315aa81e0030def34a0e7db1c113"
+    },
+    "apply": {
+      "started_utc": "2026-12-12T01:11:44.498148+00:00",
+      "plan_sha256": "b0ec7ba8cbf197ce393eb2812fc8aa7188c8315aa81e0030def34a0e7db1c113",
+      "approved_creation_count": 2,
+      "existing_no_op": 12,
+      "finished_utc": "2026-12-12T01:11:58.984527+00:00",
+      "exit": 0,
+      "summary": [
+        {
+          "add": 2,
+          "change": 0,
+          "import": 0,
+          "remove": 0,
+          "operation": "apply"
+        }
+      ],
+      "completed": [
+        "cloudstack_instance.node[\"app-03\"]",
+        "cloudstack_egress_firewall.app03_ntp[0]"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "summary": [
+        {
+          "add": 0,
+          "change": 0,
+          "import": 0,
+          "remove": 0,
+          "operation": "plan"
+        }
+      ],
+      "drift_count": 0,
+      "planned_changes": 0,
+      "state_unchanged": true,
+      "verified_utc": "2026-12-12T01:13:11.029181+00:00",
+      "managed_after": 14
+    }
+  }
+}

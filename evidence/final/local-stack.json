@@ -1,0 +1,635 @@
+{
+  "scope": "isolated local Docker",
+  "targets": [
+    "docker_container.node[\"app1\"]",
+    "docker_container.node[\"app2\"]",
+    "docker_container.node[\"cache\"]",
+    "docker_container.node[\"edge1\"]",
+    "docker_container.node[\"edge2\"]",
+    "docker_container.node[\"follower\"]",
+    "docker_container.node[\"probe\"]",
+    "docker_container.node[\"standby\"]",
+    "docker_container.node[\"writer\"]",
+    "docker_network.private",
+    "docker_volume.data[\"follower\"]",
+    "docker_volume.data[\"writer\"]"
+  ],
+  "configuration": {
+    ".terraform.lock.hcl": "b5f55b20251e0fd11f820ee6980e060f3244c98871e09a15c3cbb8ff3396f9eb",
+    "app/__init__.py": "fc368a916cc06888550628768025c165c18595a0c17debc1283d86a6ce14ea02",
+    "app/catalog.py": "d13bc6a5e47b88d0782fc6cfd5d9d4bd0b54c504d8e33c2fbe92f51e33bb56ff",
+    "app/data/active-corners.json": "c8eb9c1ec5f978c92990d9f7eb0528d8abf42110da1a2d2d6de4108ce7abacf5",
+    "app/data/jukjeon-menus.csv": "85e85fbeccf6504c15f89b223557c598042ab29f56208c8e2484ad559b7f7868",
+    "app/db.py": "9385f6dc688bdb2ff673b3b1a61f143839beef5f95ac18b67671be5afdac7986",
+    "app/order_timing.py": "059e3f6718e9c68e3b3bf720f71dbb35c3ae583731944aef8d0ae29657cdee17",
+    "app/orders.py": "24a940335fc99968ebe317ed299cf6ac5058dc485134e005a498e0d557ae5c2d",
+    "app/routes.py": "262cd045ee2d9316fc66a734a365d6fb0aedfda43a00b4d35610aa01786c97a0",
+    "app/schema.sql": "02c2749a670b1cb8bf659b5acc05235221806069854ed7b0d00adbd963c3584a",
+    "app/seed.py": "b6f01a0f23c7ec115b2b580c3ffbf588c37297e0f7d00d98aadabc83c99b01cc",
+    "app/static/meals.css": "67c7b58d40321e6a8a4543529a81ab57d26be97d0de5367ea90f8206ac09503a",
+    "app/templates/_restaurants.html": "9995e4748ec3fda81164bee845bbfc126136fd13580ae77a4b29d5962b2dbd9b",
+    "app/templates/base.html": "edadff1c277e891f5f5d2b11b9a03f2498edf5cce3cdd03558f2c2a29f0d9f1f",
+    "app/templates/error.html": "a6acfa4731f3abc22c8ebe120a691b1e35345f76e0e430b1e3334de94a376678",
+    "app/templates/login.html": "a439a22eaad7b95a926c5006ee34b78d7241172978026e98b1cb64bb0030e5c8",
+    "app/templates/manage.html": "312c906d27b88e8a0d10f055f80e995f1a3ef71c9133cb282e8aa6d9ce8f203a",
+    "app/templates/menu.html": "a9a588bf7a28f922012529ed486a081be3b2179df27d6146bfebf93f150cfbeb",
+    "app/templates/orders.html": "0ccab54597141565deef5ee3e9fece8447f8f5dd2964e78a0e36bace28b969e0",
+    "check/promotion.py": "162e7a59b293fada3748628936d3875aa6228ac7fb888edfe2125e7945f86f85",
+    "edge.conf": "74fa3bdf5f745f694409c8e908fc5ab430ad1f0274096abe16912f5a3becb8a5",
+    "main.tf": "edd26c94b136108e7a66484b17f7d1afc5ec2d7c4db35b56afae7b09db7bd75b"
+  },
+  "source_sha256": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+  "plans": [
+    {
+      "action": "create",
+      "changes": 0,
+      "drift": 0,
+      "identities": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "replacements": 0,
+      "sha256": "8e557ddccd0c20422cca7be31a7bc05bdca720784e7322261214b3f6fc11ac84",
+      "source": "b0beeb894a377bad09831beacedb7ac70f7746773e291ae6f798ac3a6c965e9f",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T07:32:24.798907+00:00"
+    },
+    {
+      "action": "no-op",
+      "changes": 0,
+      "drift": 0,
+      "identities": "e4977d303e8729a44ed3c04abd0ec396e951f10c143ce070337022e0a0206943",
+      "replacements": 0,
+      "sha256": "bf29768f5f8f0dd4ae87b3e6fec4af1214f387e20243215f99e69c8c8511a36d",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T07:35:26.278521+00:00"
+    },
+    {
+      "action": "delete",
+      "changes": 0,
+      "drift": 0,
+      "identities": "e4977d303e8729a44ed3c04abd0ec396e951f10c143ce070337022e0a0206943",
+      "replacements": 0,
+      "sha256": "fc8e04effe190f0a6874eadc10e11c48cc0125d5b44d4a00b91bbb67aa689a8c",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T07:37:10.229532+00:00"
+    },
+    {
+      "action": "create",
+      "changes": 0,
+      "drift": 0,
+      "identities": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "replacements": 0,
+      "sha256": "0417668cbafb1dd5a71893d0f62921df352afa753478d70b223c4b2d0235b202",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T07:38:55.368761+00:00"
+    },
+    {
+      "action": "no-op",
+      "changes": 0,
+      "drift": 0,
+      "identities": "2fd9c8b13a141b642dd5707ee5156b65e5a4ef5e408bbacbf5dd5e12326f5470",
+      "replacements": 0,
+      "sha256": "57d2a3ff522d195ffac71fcea1c7bfc7757a38b717a3c7b72081bd39a028cb87",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T07:39:27.636772+00:00"
+    },
+    {
+      "action": "delete",
+      "changes": 0,
+      "drift": 0,
+      "identities": "2fd9c8b13a141b642dd5707ee5156b65e5a4ef5e408bbacbf5dd5e12326f5470",
+      "replacements": 0,
+      "sha256": "46da0e009cbcd39d17baa53028dfea0c78fe518ad3db84a26a43d4b32c232d46",
+      "source": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+      "targets": [
+        "docker_container.node[\"app1\"]",
+        "docker_container.node[\"app2\"]",
+        "docker_container.node[\"cache\"]",
+        "docker_container.node[\"edge1\"]",
+        "docker_container.node[\"edge2\"]",
+        "docker_container.node[\"follower\"]",
+        "docker_container.node[\"probe\"]",
+        "docker_container.node[\"standby\"]",
+        "docker_container.node[\"writer\"]",
+        "docker_network.private",
+        "docker_volume.data[\"follower\"]",
+        "docker_volume.data[\"writer\"]"
+      ],
+      "utc": "2026-12-13T07:41:57.439136+00:00"
+    }
+  ],
+  "first_attempt": {
+    "exit": 1,
+    "created": 11,
+    "reason": "values for command may not be empty",
+    "windows_bind_normalization": 2,
+    "original_source": "b0beeb894a377bad09831beacedb7ac70f7746773e291ae6f798ac3a6c965e9f"
+  },
+  "repair": {
+    "source_sha256": "31458ac9e35683625e59a94572aa8e1bc930370c2de034701fa2b055b1121c67",
+    "create": [
+      "cache"
+    ],
+    "unchanged": 11,
+    "plan": "d785e0e1e26ef6e6a1865011c69e9616e750f0a90fc7fc2557a12578cd5d23c4",
+    "apply_s": 0.86
+  },
+  "deletions": [
+    {
+      "apply_s": 22.703,
+      "ids": {},
+      "plan": "fc8e04effe190f0a6874eadc10e11c48cc0125d5b44d4a00b91bbb67aa689a8c",
+      "utc": "2026-12-13T07:38:53.874032+00:00",
+      "started": "2026-12-13T07:38:30.430772+00:00",
+      "approved_after_plan": true
+    },
+    {
+      "apply_s": 22.936,
+      "ids": {},
+      "plan": "46da0e009cbcd39d17baa53028dfea0c78fe518ad3db84a26a43d4b32c232d46",
+      "utc": "2026-12-13T07:51:30.471834+00:00",
+      "started": "2026-12-13T07:51:07.535721+00:00",
+      "approved_after_plan": true
+    }
+  ],
+  "after_first_delete": 0,
+  "new_ids": {
+    "containers": 9,
+    "network": 1
+  },
+  "second_create_s": 3.76,
+  "first": {
+    "archive": {
+      "backup_s": 1.053,
+      "bytes": 20957,
+      "checked_plaintext": true,
+      "ledger": {
+        "campus_meals": {
+          "events": 6,
+          "orders": 2,
+          "requests": 2,
+          "sessions": 2,
+          "sha256": "ba8aeae6e7086cda1d7254112ac01accc284633d17fe7dc4dff535f691349e58",
+          "tables": 8,
+          "used": 1
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "sha256": "4470b04c1e281c93bf1d808029d232786b1b3540d3ba43897155f4fdf2c3674e",
+      "tamper_blocked": true,
+      "unchanged": true,
+      "utc": "2026-12-13T07:37:05.459688+00:00"
+    },
+    "utc": "2026-12-13T07:37:05.459721+00:00",
+    "workflow": {
+      "apps": [
+        "app1",
+        "app2"
+      ],
+      "cache": "HIT",
+      "edges": 2,
+      "ledger": {
+        "campus_meals": {
+          "events": 6,
+          "orders": 2,
+          "requests": 2,
+          "sessions": 2,
+          "sha256": "ba8aeae6e7086cda1d7254112ac01accc284633d17fe7dc4dff535f691349e58",
+          "tables": 8,
+          "used": 1
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "menu_corners": 5,
+      "new_order": 201,
+      "retry": 200,
+      "staff": true,
+      "states": {
+        "1": "CANCELLED",
+        "2": "PICKED_UP"
+      },
+      "student": true
+    }
+  },
+  "second": {
+    "restore_into_two_s": 2.304,
+    "restore_through_workflow_s": 3.655,
+    "restored": {
+      "campus_meals": {
+        "events": 6,
+        "orders": 2,
+        "requests": 2,
+        "sessions": 2,
+        "sha256": "ba8aeae6e7086cda1d7254112ac01accc284633d17fe7dc4dff535f691349e58",
+        "tables": 8,
+        "used": 1
+      },
+      "campus_meals_bench": {
+        "events": 0,
+        "orders": 0,
+        "requests": 0,
+        "sessions": 0,
+        "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+        "tables": 8,
+        "used": 0
+      }
+    },
+    "utc": "2026-12-13T07:39:39.375827+00:00",
+    "verified_tables": 16,
+    "workflow": {
+      "apps": [
+        "app1",
+        "app2"
+      ],
+      "cache": "HIT",
+      "edges": 2,
+      "ledger": {
+        "campus_meals": {
+          "events": 7,
+          "orders": 3,
+          "requests": 3,
+          "sessions": 4,
+          "sha256": "43536f1c67a9eabd4c3067036c5f55701a76fda299ffe0b7f44e97afa6f920cd",
+          "tables": 8,
+          "used": 2
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "menu_corners": 5,
+      "new_order": 201,
+      "retry": 200,
+      "staff": true,
+      "states": {
+        "1": "CANCELLED",
+        "2": "PICKED_UP",
+        "3": "PLACED"
+      },
+      "student": true
+    }
+  },
+  "faults": {
+    "app": {
+      "ledger_verified": true,
+      "recovery": {
+        "apps": [
+          "app1",
+          "app2"
+        ],
+        "cache": "HIT",
+        "edges": 2
+      },
+      "result": {
+        "remaining": "app2",
+        "requests": 6,
+        "retry": 200
+      },
+      "stop_through_check_s": 5.636,
+      "target": "app1",
+      "utc": "2026-12-13T07:40:29.302033+00:00"
+    },
+    "cache": {
+      "ledger_verified": true,
+      "recovery": {
+        "apps": [
+          "app1",
+          "app2"
+        ],
+        "cache": "HIT",
+        "edges": 2
+      },
+      "result": {
+        "cache": "",
+        "menus": 5,
+        "retry": 200
+      },
+      "stop_through_check_s": 1.282,
+      "target": "cache",
+      "utc": "2026-12-13T07:40:36.405244+00:00"
+    },
+    "edge": {
+      "ledger_verified": true,
+      "recovery": {
+        "apps": [
+          "app1",
+          "app2"
+        ],
+        "cache": "HIT",
+        "edges": 2
+      },
+      "result": {
+        "failed_connections": 1,
+        "fallback": "edge2",
+        "retry": 200,
+        "same_session": true
+      },
+      "stop_through_check_s": 1.203,
+      "target": "edge1",
+      "utc": "2026-12-13T07:40:17.976947+00:00"
+    },
+    "lag": {
+      "confirmed": 4,
+      "lag_refused": true,
+      "ledger": {
+        "campus_meals": {
+          "events": 8,
+          "orders": 4,
+          "requests": 4,
+          "sessions": 4,
+          "sha256": "66fed4dc9e820c57cdf25781990e4b1abe5f3ca9f93ae8f231472bb8078c7adb",
+          "tables": 8,
+          "used": 3
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "live_writer_refused": true,
+      "offset_match": true
+    },
+    "promoted": {
+      "checks": {
+        "after": {
+          "campus_meals": {
+            "events": 9,
+            "orders": 5,
+            "requests": 5,
+            "sessions": 4,
+            "sha256": "6b9b33fd29f68c5ba5dd878fef7b25cc08da44ba2ad9a0175e4f41f039b1fe00",
+            "tables": 8,
+            "used": 4
+          },
+          "campus_meals_bench": {
+            "events": 0,
+            "orders": 0,
+            "requests": 0,
+            "sessions": 0,
+            "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+            "tables": 8,
+            "used": 0
+          }
+        },
+        "all_confirmed": true,
+        "http": [
+          200,
+          201,
+          200
+        ],
+        "new_order_confirmed": true,
+        "old_unreachable": true,
+        "primary_http": 503,
+        "refenced": true,
+        "session": true
+      },
+      "upper_s": 2.337,
+      "utc": "2026-12-13T07:40:50.011923+00:00"
+    },
+    "handback": {
+      "after": {
+        "campus_meals": {
+          "events": 10,
+          "orders": 6,
+          "requests": 6,
+          "sessions": 4,
+          "sha256": "c36eb27aa65fe7f614db2363e33a3d321abb2a99c29de4f5cb32a55d51180d9b",
+          "tables": 8,
+          "used": 5
+        },
+        "campus_meals_bench": {
+          "events": 0,
+          "orders": 0,
+          "requests": 0,
+          "sessions": 0,
+          "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+          "tables": 8,
+          "used": 0
+        }
+      },
+      "former_read_only_rejected": 1290,
+      "forward_sync": true,
+      "http": [
+        200,
+        201,
+        200
+      ],
+      "reverse_sync": true,
+      "temporary_grant_removed": true
+    },
+    "cache_regression": {
+      "result": {
+        "cache": "BYPASS",
+        "menus": 5,
+        "retry": 200
+      },
+      "scope": "Flask real application client, unavailable loopback cache, same synthetic ledger",
+      "unchanged": true,
+      "utc": "2026-12-13T07:42:46.233699+00:00"
+    }
+  },
+  "final": {
+    "after": {
+      "campus_meals": {
+        "events": 10,
+        "orders": 6,
+        "requests": 6,
+        "sessions": 4,
+        "sha256": "c36eb27aa65fe7f614db2363e33a3d321abb2a99c29de4f5cb32a55d51180d9b",
+        "tables": 8,
+        "used": 5
+      },
+      "campus_meals_bench": {
+        "events": 0,
+        "orders": 0,
+        "requests": 0,
+        "sessions": 0,
+        "sha256": "24192ad41587f70181aa5ef5472aee828940c5f43c4b2d626c016bd2c3364531",
+        "tables": 8,
+        "used": 0
+      }
+    },
+    "changes": 0,
+    "drift": 0,
+    "health": {
+      "apps": [
+        "app1",
+        "app2"
+      ],
+      "cache": "HIT",
+      "edges": 2
+    },
+    "utc": "2026-12-13T07:41:52.392024+00:00"
+  },
+  "cloud": {
+    "project": 7,
+    "before": {
+      "networks": 3,
+      "volumes": 14,
+      "public_ips": 2,
+      "rules": 8,
+      "egress": 7,
+      "vm_delta": 0
+    },
+    "after": {
+      "networks": 3,
+      "volumes": 14,
+      "public_ips": 2,
+      "rules": 8,
+      "egress": 7,
+      "vm_delta": 0
+    },
+    "diff": 0,
+    "times_utc": [
+      "2026-12-13T07:27:35.212777+00:00",
+      "2026-12-13T07:51:42.268149+00:00"
+    ],
+    "scope": "list inventory and main state, no guest logins"
+  },
+  "interfaces": {
+    "ids_preserved": true,
+    "mac_only": 4,
+    "plan": "8b6a600c74e50521c5b96906851ed8bf80888edc4790d3df4f8f0357a9349970",
+    "state_only": true,
+    "utc": "2026-12-13T07:41:49.411484+00:00"
+  },
+  "retired": {
+    "managed": 0,
+    "protected_equal": true,
+    "external_files_removed": 0,
+    "local_archive_retained": true,
+    "private_inputs_in_archive": false
+  },
+  "test_builds": [
+    {
+      "name": "campus-meals-keepalived-config:local",
+      "previous": {
+        "attestation manifest": "sha256:40dba9ba14e235bee77c6f31390104458107fdaa3f7c481af9d751e3945bf549",
+        "config": "sha256:75baca2f47f2dd54a21c57624b4a03635fa6f6f5b062aed86ab946572ffde4ad",
+        "manifest": "sha256:893b0c713279245e2570ab0267e273cce69d4d5db3d02691b16a59a2bb862504",
+        "manifest list": "sha256:af7d2d530aca9694d2bbf20d0b8fc31d7af8805dcf98504725854d1cde45cdf7"
+      },
+      "current": {
+        "attestation manifest": "sha256:746239f496b7f107878afeb4d478ba97151937727803748a9fa2a303941a224d",
+        "config": "sha256:75baca2f47f2dd54a21c57624b4a03635fa6f6f5b062aed86ab946572ffde4ad",
+        "manifest": "sha256:893b0c713279245e2570ab0267e273cce69d4d5db3d02691b16a59a2bb862504",
+        "manifest list": "sha256:689f055ac73f5535549a0028989c512fc72cf01e0a76d0d494baa164bf3a9df1"
+      }
+    },
+    {
+      "name": "campus-meals-v22-checks:local",
+      "previous": {
+        "attestation manifest": "sha256:d53229b43e1cb60e548eb72e14970a9382100563c6df1cb1110f7b29fd688374",
+        "config": "sha256:7551d1dc490c92f2af2c67f020f37b22f997a9004b2138db9f848b5a189a7cd1",
+        "manifest": "sha256:85dcee4d27ecbabad3d2ef99d383b9f37a218bdbf98adc8cef00a442727e1f63",
+        "manifest list": "sha256:02bbf513e3fc8e1fada007d7fccff7bd6e21868ca079968a5af7fc38871b72f6"
+      },
+      "current": {
+        "attestation manifest": "sha256:73f1cf589855933c787e4ce6f8f9d39d5e49c72c741db03e7125b7cb25b44435",
+        "config": "sha256:7551d1dc490c92f2af2c67f020f37b22f997a9004b2138db9f848b5a189a7cd1",
+        "manifest": "sha256:85dcee4d27ecbabad3d2ef99d383b9f37a218bdbf98adc8cef00a442727e1f63",
+        "manifest list": "sha256:b0f855792c9c3102854d31a9f64d3d715c651604fb111237fd0e1709991589f9"
+      }
+    }
+  ],
+  "failures": [
+    "First create stopped at Redis empty argument. No existing object was replaced.",
+    "The first cache JSON field was overwritten by the later order response. The assertion passed. Rechecked separately with the real application client.",
+    "Four dynamic MAC changes stopped the post-incident comparison. Read back only those interfaces and verified zero drift.",
+    "Rebuilds in A/F changed two test image indexes. Runtime manifests and config were identical. Reconciled with both build logs before applying the reviewed delete plan."
+  ]
+}

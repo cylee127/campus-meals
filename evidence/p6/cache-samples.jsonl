@@ -1,0 +1,4 @@
+{"node": "edge-app-01", "mode": "OFF", "requests": 40, "catalog_sql": 40, "cache": {"BYPASS": 40}, "p50_ms": 24.76, "p95_ms": 28.63}
+{"node": "edge-app-01", "mode": "ON", "requests": 40, "catalog_sql": 1, "cache": {"MISS": 1, "HIT": 39}, "p50_ms": 0.52, "p95_ms": 0.61}
+{"node": "edge-app-02", "mode": "OFF", "requests": 40, "catalog_sql": 40, "cache": {"BYPASS": 40}, "p50_ms": 25.8, "p95_ms": 52.75}
+{"node": "edge-app-02", "mode": "ON", "requests": 40, "catalog_sql": 1, "cache": {"MISS": 1, "HIT": 39}, "p50_ms": 0.52, "p95_ms": 0.57}

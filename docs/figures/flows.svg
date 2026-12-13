@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="514" viewBox="0 0 1100 514" role="img" aria-labelledby="name"><title id="name">주문, 앱 교체, 장애 대응, 성장 시험의 실행 순서</title>
+<defs><marker id="arr" markerWidth="9" markerHeight="8" refX="8.4" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="#222" d="M0,0 L9,4 L0,8 Z"/></marker></defs>
+<rect width="1100" height="514" fill="#fff"/>
+<g font-family="Malgun Gothic, Noto Sans KR, sans-serif">
+<polyline points="3,6 1096,6" stroke="#161616" stroke-width="1.6" fill="none"/>
+<text x="72" y="75" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">주문과 수령</text>
+<rect x="161" y="28" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="265.0" y="64.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">세션과 CSRF</text>
+<text x="265.0" y="89.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">사용자 역할 확인</text>
+<polyline points="369,68 403,68" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="403" y="28" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="507.0" y="64.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">멱등 키</text>
+<text x="507.0" y="89.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">기존 응답 대조</text>
+<polyline points="611,68 645,68" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="645" y="28" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="749.0" y="64.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">주문·재고 저장</text>
+<text x="749.0" y="89.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">트랜잭션 커밋</text>
+<polyline points="853,68 887,68" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="887" y="28" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="991.0" y="64.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">직원 처리</text>
+<text x="991.0" y="89.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">조리 후 수령 완료</text>
+<polyline points="3,132 1096,132" stroke="#98a2a8" stroke-width="1.6" fill="none"/>
+<text x="72" y="201" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">앱 버전 교체</text>
+<rect x="161" y="154" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="265.0" y="190.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">이미지 검증</text>
+<text x="265.0" y="215.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">버전과 내용 확인</text>
+<polyline points="369,194 403,194" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="403" y="154" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="507.0" y="190.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">앱 한 대 제외</text>
+<text x="507.0" y="215.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">기존 요청 종료</text>
+<polyline points="611,194 645,194" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="645" y="154" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="749.0" y="190.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">교체 후 확인</text>
+<text x="749.0" y="215.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">준비 상태와 주문</text>
+<polyline points="853,194 887,194" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="887" y="154" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="991.0" y="190.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">다음 앱 교체</text>
+<text x="991.0" y="215.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">실패 시 역순 복귀</text>
+<polyline points="3,258 1096,258" stroke="#98a2a8" stroke-width="1.6" fill="none"/>
+<text x="72" y="327" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">S1 장애 대응</text>
+<rect x="161" y="280" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="265.0" y="316.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">기준 측정</text>
+<text x="265.0" y="341.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">정상 구간 30초</text>
+<polyline points="369,320 403,320" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="403" y="280" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="507.0" y="316.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">컨테이너 정지</text>
+<text x="507.0" y="341.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">앱 또는 진입점</text>
+<polyline points="611,320 645,320" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="645" y="280" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="749.0" y="316.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">우회 확인</text>
+<text x="749.0" y="341.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">주문 10건 연속 성공</text>
+<polyline points="853,320 887,320" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="887" y="280" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="991.0" y="316.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">원복과 대조</text>
+<text x="991.0" y="341.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">원장과 업무 확인</text>
+<polyline points="3,384 1096,384" stroke="#98a2a8" stroke-width="1.6" fill="none"/>
+<text x="72" y="453" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">S2 부하 증가</text>
+<rect x="161" y="406" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="265.0" y="442.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">기준 사본 복원</text>
+<text x="265.0" y="467.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">예열 후 10·100 RPS</text>
+<polyline points="369,446 403,446" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="403" y="406" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="507.0" y="442.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">병목 확인</text>
+<text x="507.0" y="467.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">CPU와 대기열</text>
+<polyline points="611,446 645,446" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="645" y="406" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="749.0" y="442.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">앱 2대에서 3대로</text>
+<text x="749.0" y="467.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">분산과 관측 편입</text>
+<polyline points="853,446 887,446" stroke="#161616" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="887" y="406" width="208" height="80" stroke="#161616" stroke-width="1.55" fill="#ffffff"/>
+<text x="991.0" y="442.0" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">동일 구간 비교</text>
+<text x="991.0" y="467.0" font-size="17.8" font-weight="400" fill="#161616" text-anchor="middle">600초씩 3회</text>
+<polyline points="3,510 1096,510" stroke="#161616" stroke-width="1.8" fill="none"/>
+</g></svg>

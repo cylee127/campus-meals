@@ -1,0 +1,220 @@
+--- a/app/db.py
++++ b/app/db.py
+@@ -51,11 +51,31 @@
+     )
+ 
+ 
++class OrderConnection:
++    """One committed authentication connection, owned by a single order view."""
++
++    def __init__(self) -> None:
++        self.pending: Connection | None = None
++
++    def take(self) -> Connection | None:
++        connection, self.pending = self.pending, None
++        return connection
++
++    def close(self) -> None:
++        connection = self.take()
++        if connection is not None:
++            connection.close()
++
++
+ @contextmanager
+-def transaction() -> Iterator[DictCursor]:
++def transaction(*, order_db: OrderConnection | None = None) -> Iterator[DictCursor]:
++    # The acquisition span includes checkout. Physical opens are counted separately.
+     with order_timing.phase("connect"):
+-        db = connect()
+-    with db as connection:
++        candidate = order_db.take() if order_db is not None else None
++        connection = candidate if candidate is not None else connect()
++        order_timing.acquired(reused=candidate is not None)
++    retained = False
++    try:
+         with connection.cursor(DictCursor) as cursor:
+             try:
+                 yield cursor
+@@ -65,6 +85,13 @@
+                 with order_timing.phase("rollback"):
+                     connection.rollback()
+                 raise
++        # Only a successful commit and cursor close may pass a connection on.
++        if order_db is not None and candidate is None:
++            order_db.pending = connection
++            retained = True
++    finally:
++        if not retained:
++            connection.close()
+ 
+ 
+ def init_schema() -> None:
+--- a/app/routes.py
++++ b/app/routes.py
+@@ -5,6 +5,7 @@
+ import json
+ import os
+ import secrets
++from contextlib import closing
+ from datetime import UTC, date, datetime, timedelta
+ from time import monotonic
+ from typing import Any
+@@ -31,7 +32,7 @@
+ 
+ from . import order_timing, orders
+ from .catalog import active_corners
+-from .db import KST, now_kst, transaction
++from .db import KST, OrderConnection, now_kst, transaction
+ 
+ bp = Blueprint("meals", __name__)
+ COOKIE = "meal_session"
+@@ -102,12 +103,12 @@
+     return hashlib.sha256(token.encode()).hexdigest()
+ 
+ 
+-def current_user() -> dict[str, Any] | None:
++def current_user(*, order_db: OrderConnection | None = None) -> dict[str, Any] | None:
+     if "meal_user" not in g:
+         token = request.cookies.get(COOKIE, "")
+         user = None
+         if token and len(token) <= 128:
+-            with transaction() as cur:
++            with transaction(order_db=order_db) as cur:
+                 order_timing.execute(
+                     cur,
+                     "session_read",
+@@ -122,8 +123,10 @@
+     return user_data
+ 
+ 
+-def require_user(role: str | None = None) -> dict[str, Any]:
+-    user = current_user()
++def require_user(
++    role: str | None = None, *, order_db: OrderConnection | None = None
++) -> dict[str, Any]:
++    user = current_user(order_db=order_db)
+     if user is None:
+         raise orders.DomainError("로그인이 필요합니다.", 401)
+     if role is not None and user["role"] != role:
+@@ -390,15 +393,24 @@
+ @bp.post("/api/orders", endpoint="api_place_order")
+ @order_timing.measure_submit
+ def submit_order() -> Response:
++    with closing(OrderConnection()) as order_db:
++        return _submit_order(order_db)
++
++
++def _submit_order(order_db: OrderConnection) -> Response:
+     with order_timing.phase("auth"):
+-        user = require_user("STUDENT")
++        user = require_user("STUDENT", order_db=order_db)
+     data = payload()
+     key = request.headers.get("Idempotency-Key") or data.get("request_key")
+     if not isinstance(key, str):
+         raise orders.DomainError("주문 요청 키가 필요합니다.", 400)
+     with order_timing.phase("write"):
+         order, created = orders.place_order(
+-            user["id"], integer(data, "inventory_id"), integer(data, "quantity"), key
++            user["id"],
++            integer(data, "inventory_id"),
++            integer(data, "quantity"),
++            key,
++            order_db=order_db,
+         )
+     with order_timing.phase("response"):
+         return result(".my_orders", {"order": order}, 201 if created else 200)
+--- a/app/orders.py
++++ b/app/orders.py
+@@ -8,7 +8,7 @@
+ 
+ from . import order_timing
+ from .catalog import active_corners, read_catalog
+-from .db import KST, now_kst, transaction
++from .db import KST, OrderConnection, now_kst, transaction
+ 
+ Row = dict[str, Any]
+ T = TypeVar("T")
+@@ -44,10 +44,12 @@
+ NEXT_STATUS = {"PLACED": "PREPARING", "PREPARING": "READY", "READY": "PICKED_UP"}
+ 
+ 
+-def _write(action: Callable[[DictCursor], T]) -> T:
++def _write(
++    action: Callable[[DictCursor], T], *, order_db: OrderConnection | None = None
++) -> T:
+     for attempt in range(3):
+         try:
+-            with transaction() as cur:
++            with transaction(order_db=order_db if attempt == 0 else None) as cur:
+                 return action(cur)
+         except OperationalError as exc:
+             if exc.args[0] not in (1205, 1213):
+@@ -145,7 +147,12 @@
+ 
+ 
+ def place_order(
+-    user_id: int, inventory_id: int, quantity: int, key: str
++    user_id: int,
++    inventory_id: int,
++    quantity: int,
++    key: str,
++    *,
++    order_db: OrderConnection | None = None,
+ ) -> tuple[Row, bool]:
+     if type(quantity) is not int or not 1 <= quantity <= 3:
+         raise DomainError("수량은 1~3개의 정수여야 합니다.")
+@@ -233,7 +240,7 @@
+         )
+         return _order(cur, order_id), True
+ 
+-    return _write(create)
++    return _write(create, order_db=order_db)
+ 
+ 
+ def change_status(order_id: int, target: str, actor_id: int, role: str) -> Row:
+--- a/app/order_timing.py
++++ b/app/order_timing.py
+@@ -73,6 +73,12 @@
+ _OFF = nullcontext()
+ 
+ 
++def acquired(*, reused: bool) -> None:
++    trace = _active.get()
++    if trace is not None:
++        trace.calls["db_reused" if reused else "db_opened"] += 1
++
++
+ def phase(name: Phase) -> AbstractContextManager[None]:
+     """Auth and write are inclusive; their nested DB spans are diagnostics."""
+     trace = _active.get()
+@@ -127,6 +133,8 @@
+     outcomes: Counter[str] = field(default_factory=Counter)
+     sql: Counter[str] = field(default_factory=Counter)
+     stages: dict[str, _Stage] = field(default_factory=dict)
++    db_opened: int = 0
++    db_reused: int = 0
+     slow_count: int = 0
+     slow_ns: Counter[str] = field(default_factory=Counter)
+     retries: int = 0
+@@ -139,6 +147,8 @@
+         self.retries += max(0, trace.calls["write_connect"] - 1)
+         if outcome != "created":
+             return
++        self.db_opened += trace.calls["db_opened"]
++        self.db_reused += trace.calls["db_reused"]
+         if trace.elapsed["handler"] > 700_000_000:
+             self.slow_count += 1
+             self.slow_ns.update(trace.elapsed)
+@@ -275,7 +285,11 @@
+         for window in ready:
+             report = window.report()
+             report.update(
+-                schema="order_timing_v2",
++                schema="order_timing_v3",
++                created_connections={
++                    "opened": window.db_opened,
++                    "reused": window.db_reused,
++                },
+                 node=self.node,
+                 run=self.plan.run,
+                 version=self.plan.version,

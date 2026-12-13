@@ -1,0 +1,81 @@
+{
+  "preparation": {
+    "first": "stopped in preflight, cause not established",
+    "second": "121 verified inputs, no workload in preparation"
+  },
+  "reconciliation": [
+    {
+      "phase": "reset-growth-1",
+      "where": "before initial reset",
+      "reason": "writer fence refused once; no restore sent; actual fence independently confirmed",
+      "phase_started_utc": "2026-12-13T01:07:56.791397+00:00",
+      "prior_status": "review_required",
+      "prior_exceptions": [
+        {
+          "role": "db-primary",
+          "action": "e.writer-fence",
+          "status": "rejected"
+        }
+      ],
+      "matched_pairs": 72,
+      "prior_receipts_retained": true,
+      "review_and_scope_unchanged": true,
+      "final_status": "complete",
+      "lock_release_confirmed": true,
+      "phase_closed_utc": "2026-12-13T01:18:10.124341+00:00",
+      "prior_state": "failed_blocked",
+      "restore_dispatched_before_stop": false
+    },
+    {
+      "phase": "peak-10",
+      "where": "collector validation",
+      "reason": "last replies before the window boundary; confirmed original samples and phase clock",
+      "phase_started_utc": "2026-12-13T02:56:08.112795+00:00",
+      "prior_status": "review_required",
+      "prior_exceptions": [],
+      "matched_pairs": 306,
+      "prior_receipts_retained": true,
+      "review_and_scope_unchanged": true,
+      "final_status": "complete",
+      "lock_release_confirmed": true,
+      "phase_closed_utc": "2026-12-13T03:19:37.540352+00:00",
+      "load_starts": 1,
+      "committed_including_warmup": 840,
+      "no_unacknowledged": true,
+      "work_preserved": true,
+      "returned_before_this_review": [
+        "app-03",
+        "edge-app-01",
+        "edge-app-02"
+      ]
+    },
+    {
+      "phase": "peak-100",
+      "where": "rollback before app-03",
+      "reason": "unconfirmed idle read; reconciled both DBs and blocked routes before last return",
+      "phase_started_utc": "2026-12-13T04:01:07.427559+00:00",
+      "prior_status": "uncertain",
+      "prior_exceptions": [
+        {
+          "role": "db-primary",
+          "action": "e.idle",
+          "status": "uncertain"
+        }
+      ],
+      "matched_pairs": 263,
+      "prior_receipts_retained": true,
+      "review_and_scope_unchanged": true,
+      "final_status": "complete",
+      "lock_release_confirmed": true,
+      "phase_closed_utc": "2026-12-13T04:22:46.312380+00:00",
+      "load_starts": 1,
+      "committed_including_warmup": 8400,
+      "no_unacknowledged": true,
+      "work_preserved": true,
+      "returned_before_this_review": [
+        "edge-app-01",
+        "edge-app-02"
+      ]
+    }
+  ]
+}

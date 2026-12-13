@@ -1,0 +1,88 @@
+name: campus-meals-v22-demo
+
+x-connection: &connection
+  DB_HOST: db
+  DB_PORT: "3306"
+  DB_NAME: ${MEALS_DB_NAME:?Use scripts/local.sh}
+  DB_USER: meals
+  DB_PASSWORD: ${DB_PASSWORD:?Use scripts/local.sh}
+  REDIS_URL: redis://redis:6379/0
+
+x-app: &app
+  image: campus-meals-v22-app:local
+  build:
+    context: .
+    target: runtime
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: mariadb:11.4.8
+    command:
+      - --max-connections=250
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MARIADB_DATABASE: ${MEALS_DB_NAME:?Use scripts/local.sh}
+      MARIADB_USER: meals
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Use scripts/local.sh}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Use scripts/local.sh}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  redis:
+    image: redis:7.4.7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+
+  web:
+    <<: *app
+    environment:
+      <<: *connection
+      SESSION_COOKIE_SECURE: "false"
+    ports:
+      - "127.0.0.1:${MEALS_PORT:-15050}:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/readyz', timeout=3).close()"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  seed:
+    <<: *app
+    profiles: ["tools"]
+    environment:
+      <<: *connection
+      DEMO_STUDENT_PASSWORD: ${DEMO_STUDENT_PASSWORD:?Use scripts/local.sh}
+      DEMO_STAFF_PASSWORD: ${DEMO_STAFF_PASSWORD:?Use scripts/local.sh}
+    command: ["python", "-m", "app.seed"]
+
+  checks:
+    image: campus-meals-v22-checks:local
+    build:
+      context: .
+      target: checks
+    profiles: ["test"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *connection
+      SESSION_COOKIE_SECURE: "false"
+
+volumes:
+  db-data:

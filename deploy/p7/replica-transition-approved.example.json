@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "reviewed": false,
+  "run_id": "align-YYYYMMDDTHHMMSSZ",
+  "primary_host": "REVIEWED_PRIVATE_IPV4",
+  "instance_id": "REVIEWED_REPLICA_INSTANCE_UUID",
+  "old_id": "REVIEWED_ORIGINAL_CONTAINER_ID",
+  "image_id": "REVIEWED_IMMUTABLE_LOCAL_IMAGE_ID",
+  "expires_at": 0,
+  "minimum_free_bytes": 0,
+  "maintenance": {
+    "both_ingresses_blocked": false,
+    "requests_drained": false,
+    "backup_timers_paused": false,
+    "source_ddl_and_writers_paused": false,
+    "primary_preflight_passed": false,
+    "project_operation_lock_held": false
+  }
+}
